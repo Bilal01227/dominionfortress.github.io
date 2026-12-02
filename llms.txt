@@ -10,6 +10,15 @@
 - Additional capabilities: data engineering, analytics, technical SEO, AI-search visibility and technology consulting.
 - Other services: owner-authorized account-recovery guidance and a digital software store. Check each service page for current scope and availability.
 
+## Flagship product: DF Assurance
+- Product page: https://dominion-fortress.com/df-assurance/
+- DF Assurance is Dominion Fortress's flagship cybersecurity product in development, currently at prototype and product-validation stage.
+- Product vision: an AI-driven security lifecycle connecting authorized asset and vulnerability discovery, evidence validation, contextual risk prioritization, remediation planning, policy-governed repair and patch orchestration, post-change verification, and reporting.
+- Autonomous end-to-end discovery, production patching, live integrations and automated reporting are target capabilities, not currently available production features.
+- Design principles include explicit customer authorization, scoped assets, least-privilege access, policy checks, change safeguards, recovery planning and evidence trails. These are design requirements, not claims that every control is already implemented.
+- Dominion Fortress is seeking qualified design-partner, technology-partner and strategic-investor conversations. Pilots, access, responsibilities and data handling would require a written scope.
+- No certification, independent audit, customer deployment, security guarantee or commercial general availability is claimed.
+
 ## Start and qualification
 - Homepage: https://dominion-fortress.com/
 - Request a project proposal: https://dominion-fortress.com/get-started/
