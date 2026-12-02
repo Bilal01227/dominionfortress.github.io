@@ -266,9 +266,6 @@
   var root=document.body;
   var button=document.getElementById('dfa-theme-toggle');
   if(!root||!button)return;
-  var saved=null;
-  try{saved=localStorage.getItem('df-assurance-theme')}catch(e){}
-  var preferred=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
   function apply(theme){
     var light=theme==='light';
     root.setAttribute('data-theme',light?'light':'dark');
@@ -279,7 +276,7 @@
     var meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.setAttribute('content',light?'#f5f7ff':'#080d1a');
   }
-  apply(saved==='light'||saved==='dark'?saved:preferred);
+  apply('dark');
   button.addEventListener('click',function(){
     var next=root.getAttribute('data-theme')==='light'?'dark':'light';
     apply(next);
