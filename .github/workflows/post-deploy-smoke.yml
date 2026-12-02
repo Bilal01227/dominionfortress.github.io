@@ -57,6 +57,13 @@ jobs:
           grep -q 'df-v2-hero' /tmp/home.html
           grep -q 'df-experience.css?v=20261126' /tmp/home.html
           grep -q 'df-experience.js?v=20261126' /tmp/home.html
+          fetch_retry "$base/assurance/" /tmp/assurance.html
+          fetch_retry "$base/df-assurance/" /tmp/assurance-legacy.html
+          grep -q '<link rel="canonical" href="https://dominion-fortress.com/assurance/">' /tmp/assurance.html
+          grep -q 'id="dfa-theme-toggle"' /tmp/assurance.html
+          grep -q 'prototype / validation' /tmp/assurance.html
+          grep -q 'content="0; url=/assurance/"' /tmp/assurance-legacy.html
+          grep -q 'href="/assurance/"' /tmp/assurance-legacy.html
           fetch_retry "$base/digital-store/" /tmp/digital-store.html
           fetch_retry "$base/industries/mining/" /tmp/mining.html
           fetch_retry "$base/get-started/" /tmp/get-started.html
