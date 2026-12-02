@@ -116,3 +116,100 @@
 .df-v2-assurance-actions a{background:linear-gradient(120deg,#536dfe,#7657e8 58%,#1bbfae);border-color:rgba(132,153,255,.45)}
 @media(max-width:700px){.dfa-page .dfa-top{align-items:stretch}.dfa-page .dfa-nav{align-items:center}.dfa-page .dfa-theme-toggle{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.dfa-page,.dfa-page *{transition:none!important}}
+
+
+/* DF ASSURANCE — FULL DARK EXPERIENCE OVERRIDES */
+html:has(body.dfa-page){background:#080d1a!important;color-scheme:dark!important}
+html:has(body.dfa-page) body.dfa-page{
+  min-height:100vh!important;
+  background:
+    radial-gradient(ellipse at 78% 0%,rgba(91,91,255,.20),transparent 35%),
+    radial-gradient(ellipse at 4% 28%,rgba(52,211,190,.09),transparent 31%),
+    #080d1a!important;
+  background-color:#080d1a!important;
+  color:#f7f8ff!important;
+  color-scheme:dark!important;
+}
+body.dfa-page .dfa-top,
+body.dfa-page .dfa-shell,
+body.dfa-page .dfa-footer{background-color:transparent!important;color:#f7f8ff!important}
+body.dfa-page .dfa-top{background:rgba(8,13,26,.94)!important;border-color:rgba(157,177,211,.2)!important}
+body.dfa-page .dfa-brand,
+body.dfa-page .dfa-nav a,
+body.dfa-page .dfa-hero h1,
+body.dfa-page .dfa-section h2,
+body.dfa-page .dfa-card h3,
+body.dfa-page .dfa-lifecycle-card h3,
+body.dfa-page .dfa-autonomy h3,
+body.dfa-page .dfa-faq summary,
+body.dfa-page .dfa-cta-card h3,
+body.dfa-page .dfa-footer strong{color:#f2f6ff!important}
+body.dfa-page .dfa-lead,
+body.dfa-page .dfa-section-intro,
+body.dfa-page .dfa-card p,
+body.dfa-page .dfa-lifecycle-card p,
+body.dfa-page .dfa-autonomy p,
+body.dfa-page .dfa-faq details p,
+body.dfa-page .dfa-cta-card p,
+body.dfa-page .dfa-footer,
+body.dfa-page .dfa-footer p{color:#aebbd0!important}
+body.dfa-page .dfa-console,
+body.dfa-page .dfa-card,
+body.dfa-page .dfa-lifecycle-card,
+body.dfa-page .dfa-autonomy,
+body.dfa-page .dfa-layer,
+body.dfa-page .dfa-guardrail-panel,
+body.dfa-page .dfa-guardrail,
+body.dfa-page .dfa-roadmap-item,
+body.dfa-page .dfa-cta-card,
+body.dfa-page .dfa-cta-card.secondary{
+  background-color:#101a2d!important;
+  border-color:rgba(157,177,211,.2)!important;
+  color:#f2f6ff!important;
+}
+body.dfa-page .dfa-flow-row,
+body.dfa-page .dfa-guardrail{background:rgba(255,255,255,.035)!important}
+body.dfa-page .dfa-flow-row strong,
+body.dfa-page .dfa-layer b,
+body.dfa-page .dfa-guardrail b,
+body.dfa-page .dfa-roadmap-item h3{color:#e7efff!important}
+body.dfa-page .dfa-flow-row small,
+body.dfa-page .dfa-layer span,
+body.dfa-page .dfa-guardrail span,
+body.dfa-page .dfa-roadmap-item p,
+body.dfa-page .dfa-roadmap-item small{color:#aebbd0!important}
+body.dfa-page .dfa-faq,
+body.dfa-page .dfa-faq details,
+body.dfa-page .dfa-footer{border-color:rgba(157,177,211,.2)!important}
+body.dfa-page .dfa-btn-secondary,
+body.dfa-page .dfa-theme-toggle{background:#17243a!important;color:#f2f6ff!important;border-color:rgba(129,140,248,.42)!important}
+body.dfa-page .dfa-concept-badge{background:rgba(231,184,90,.08)!important;color:#f0d18b!important}
+body.dfa-page[data-theme="light"]{
+  --dfa-bg:#080d1a!important;--dfa-panel:#101a2d!important;--dfa-panel2:#17243a!important;
+  --dfa-line:rgba(157,177,211,.18)!important;--dfa-text:#f7f8ff!important;--dfa-muted:#b2bdd1!important;
+  --dfa-blue:#5578ff!important;--dfa-cyan:#55e0d0!important;--dfa-violet:#a78bfa!important;
+  --dfa-green:#69e6bd!important;--dfa-red:#ff6b82!important;
+  color-scheme:dark!important;background-color:#080d1a!important;color:#f7f8ff!important
+}
+body.dfa-page[data-theme="light"] .dfa-top,
+body.dfa-page[data-theme="light"] .dfa-console,
+body.dfa-page[data-theme="light"] .dfa-card,
+body.dfa-page[data-theme="light"] .dfa-lifecycle-card,
+body.dfa-page[data-theme="light"] .dfa-autonomy,
+body.dfa-page[data-theme="light"] .dfa-layer,
+body.dfa-page[data-theme="light"] .dfa-guardrail-panel,
+body.dfa-page[data-theme="light"] .dfa-guardrail,
+body.dfa-page[data-theme="light"] .dfa-roadmap-item,
+body.dfa-page[data-theme="light"] .dfa-cta-card,
+body.dfa-page[data-theme="light"] .dfa-cta-card.secondary{
+  background:#101a2d!important;border-color:rgba(157,177,211,.2)!important;color:#f2f6ff!important
+}
+body.dfa-page[data-theme="light"] .dfa-brand,
+body.dfa-page[data-theme="light"] .dfa-nav a,
+body.dfa-page[data-theme="light"] .dfa-hero h1,
+body.dfa-page[data-theme="light"] .dfa-section h2,
+body.dfa-page[data-theme="light"] .dfa-card h3,
+body.dfa-page[data-theme="light"] .dfa-lifecycle-card h3,
+body.dfa-page[data-theme="light"] .dfa-autonomy h3,
+body.dfa-page[data-theme="light"] .dfa-faq summary,
+body.dfa-page[data-theme="light"] .dfa-cta-card h3{color:#f2f6ff!important}
