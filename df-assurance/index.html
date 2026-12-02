@@ -7,7 +7,7 @@
 <meta name="description" content="Meet DF Assurance, Dominion Fortress's flagship autonomous AI cybersecurity product in development: a vision for discovery, risk intelligence, controlled remediation, patch verification and reporting in one security loop.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://dominion-fortress.com/df-assurance/">
-<meta name="theme-color" content="#070a10">
+<meta name="theme-color" content="#080d1a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dominion Fortress">
 <meta property="og:title" content="DF Assurance | Autonomous AI Cybersecurity">
@@ -18,7 +18,7 @@
 <link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/df-experience.css?v=20261126">
-<link rel="stylesheet" href="/assets/df-assurance-flagship.css?v=20261202">
+<link rel="stylesheet" href="/assets/df-assurance-flagship.css?v=20261203">
 <script src="/assets/df-experience.js?v=20261126" defer></script>
 <script type="application/ld+json">
 {
@@ -73,6 +73,7 @@
     <a href="/ai/">AI &amp; Automation</a>
     <a href="/insights/">Insights</a>
     <a class="dfa-nav-cta" href="/get-started/?service=DF%20Assurance">Discuss the product ↗</a>
+    <button class="dfa-theme-toggle" id="dfa-theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="dfa-theme-icon" aria-hidden="true">☼</span><span class="dfa-theme-label">Light theme</span></button>
   </nav>
 </header>
 
@@ -259,5 +260,33 @@
     <div class="dfa-footer-links"><a href="/">Home</a><a href="/cybersecurity/">Cybersecurity services</a><a href="/methodology/">Delivery methodology</a><a href="/privacy/">Privacy notice</a><a href="/get-started/?service=DF%20Assurance">Discuss DF Assurance</a></div>
   </footer>
 </main>
+
+<script>
+(function(){
+  var root=document.body;
+  var button=document.getElementById('dfa-theme-toggle');
+  if(!root||!button)return;
+  var saved=null;
+  try{saved=localStorage.getItem('df-assurance-theme')}catch(e){}
+  var preferred=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  function apply(theme){
+    var light=theme==='light';
+    root.setAttribute('data-theme',light?'light':'dark');
+    button.setAttribute('aria-pressed',light?'true':'false');
+    button.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+    button.querySelector('.dfa-theme-icon').textContent=light?'☾':'☼';
+    button.querySelector('.dfa-theme-label').textContent=light?'Dark theme':'Light theme';
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute('content',light?'#f5f7ff':'#080d1a');
+  }
+  apply(saved==='light'||saved==='dark'?saved:preferred);
+  button.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    apply(next);
+    try{localStorage.setItem('df-assurance-theme',next)}catch(e){}
+  });
+})();
+</script>
+
 </body>
 </html>
