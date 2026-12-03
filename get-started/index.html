@@ -145,8 +145,37 @@
               <input id="name" name="name" required autocomplete="name" placeholder="Full name">
             </div>
             <div class="field">
-              <label for="email">Work email *</label>
+              <label for="email">Business email *</label>
               <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">
+              <small>Include country code if you would like a call.</small>
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp number</label>
+              <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">
+              <small>Include country code. Required if you prefer WhatsApp contact.</small>
+            </div>
+            <div class="field">
+              <label for="preferred_contact">Preferred contact method</label>
+              <select id="preferred_contact" name="preferred_contact">
+                <option>Email</option>
+                <option>WhatsApp</option>
+                <option>Phone call</option>
+                <option>Either email or WhatsApp</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="project_type">Enquiry type</label>
+              <select id="project_type" name="project_type">
+                <option>New project</option>
+                <option>Ongoing support / retainer</option>
+                <option>Agency / white-label partnership</option>
+                <option>Referral partnership</option>
+                <option>Product / design-partner discussion</option>
+              </select>
             </div>
             <div class="field">
               <label for="company">Company / organization</label>
@@ -219,10 +248,11 @@
               <label for="budget_range">Estimated budget</label>
               <select id="budget_range" name="budget_range">
                 <option>Not sure yet</option>
-                <option>Under $1,000</option>
-                <option>$1,000–$5,000</option>
-                <option>$5,000–$15,000</option>
-                <option>$15,000+</option>
+                <option>Under $500</option>
+                <option>$500–$1,000</option>
+                <option>$1,000–$3,000</option>
+                <option>$3,000–$5,000</option>
+                <option>$5,000+</option>
               </select>
             </div>
             <div class="field">
@@ -245,12 +275,13 @@
             <input id="privacy_acknowledged" type="checkbox" name="privacy_acknowledged" value="yes" required>
             <span>I have read the <a href="/privacy/">Privacy Notice</a> and understand how my project details will be used to respond to this enquiry.</span>
           </label>
-          <button class="submit-button" id="submit" type="submit">Send project brief <span aria-hidden="true">→</span></button>
+          <button class="submit-button" id="submit" type="submit">Send project enquiry <span aria-hidden="true">→</span></button>
+          <p class="form-footnote">By submitting, you agree that Dominion Fortress may contact you using your selected method. You can request no further contact at any time.</p>
           <p class="form-footnote">No payment is required to submit a brief. We will use the information to respond to your enquiry.</p>
         </form>
         <div class="form-message" id="success" role="status" aria-live="polite" tabindex="-1">
           <strong>Thank you. Your brief has been received.</strong>
-          <p>Your enquiry has been submitted for follow-up. If you would like to continue the conversation now, contact us on WhatsApp.</p>
+          <p>Your enquiry has been securely recorded for follow-up. If you selected WhatsApp, include your number above so we can contact you there.</p>
           <p><a href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20have%20just%20submitted%20a%20project%20brief." target="_blank" rel="noopener noreferrer">Continue on WhatsApp →</a></p>
         </div>
         <div class="form-message" id="error" role="alert" aria-live="assertive">We could not submit your brief just now. Please try again or contact us directly using WhatsApp or email.</div>
@@ -305,7 +336,10 @@
 
     <section class="closing" aria-label="Direct contact">
       <div><h2>Prefer a direct conversation?</h2><p>Message the team on WhatsApp or email your project details.</p></div>
-      <a class="button" href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Contact on WhatsApp ↗</a>
+      <div class="hero-actions">
+        <a class="button" href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Contact on WhatsApp ↗</a>
+        <a class="button secondary" href="mailto:contact.dominionfortress@gmail.com?subject=Project%20enquiry%20-%20Dominion%20Fortress">Email the team ↗</a>
+      </div>
     </section>
   </main>
 
@@ -313,6 +347,15 @@
     (function(){
       const form=document.getElementById('project-form');
       const serviceSelect=document.getElementById('service');
+      const preferredContact=document.getElementById('preferred_contact');
+      const whatsappInput=document.getElementById('whatsapp');
+      function syncWhatsAppRequirement(){
+        const needsWhatsApp=preferredContact&&preferredContact.value==='WhatsApp';
+        if(whatsappInput){whatsappInput.required=!!needsWhatsApp;whatsappInput.setCustomValidity(needsWhatsApp&&!whatsappInput.value.trim()?'Please enter your WhatsApp number or choose another contact method.':'');}
+      }
+      if(preferredContact){preferredContact.addEventListener('change',syncWhatsAppRequirement);}
+      if(whatsappInput){whatsappInput.addEventListener('input',syncWhatsAppRequirement);}
+      syncWhatsAppRequirement();
       const requestedService=new URLSearchParams(location.search).get('service');
       if(requestedService&&serviceSelect){
         const normalize=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -324,6 +367,8 @@
       }
       form.addEventListener('submit',async event=>{
         event.preventDefault();
+        syncWhatsAppRequirement();
+        if(!form.reportValidity())return;
         const data=Object.fromEntries(new FormData(form));
         data.source='website';
         data.landing_page=location.pathname;
