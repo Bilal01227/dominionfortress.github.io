@@ -10,7 +10,7 @@ const themeKey='df-theme';
 const setSiteTheme=(theme,persist=false)=>{
  const next=theme==='light'?'light':'dark';
  document.documentElement.dataset.dfTheme=next;body.dataset.theme=next;
- if(body.classList.contains('dfa-page')){
+ if(body.classList.contains('dfa-page')||location.pathname.replace(/\/+$/,'')==='/assurance'){
   if(next==='light'){
    body.style.setProperty('background','#f3f6fb','important');
    body.style.setProperty('background-color','#f3f6fb','important');
