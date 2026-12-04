@@ -77,6 +77,11 @@ jobs:
           ]) assert(sitemap.includes(url), 'Sitemap is missing: ' + url);
           assert(robots.includes('https://dominion-fortress.com/sitemap.xml'), 'robots.txt has no sitemap reference.');
           assert(llms.includes('## Primary buyer-intent destinations'), 'llms.txt is missing priority service destinations.');
+          const assurance = read('assurance/index.html');
+          const assuranceCss = read('assets/df-assurance-flagship.css');
+          assert(assurance.includes('df-assurance-flagship.css?v=20261206'), 'DF Assurance stylesheet cache version is stale.');
+          assert(assuranceCss.includes('html:has(body.dfa-page[data-theme="light"]) body.dfa-page'), 'DF Assurance light theme override is missing.');
+
           assert(!/finance capabilities/i.test(read('consulting/automation-consulting/index.html')), 'Consulting page still advertises finance services.');
           console.log('Buyer-intent SEO, service content, theme, internal links and crawler-file checks passed.');
           NODE
