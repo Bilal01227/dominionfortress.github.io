@@ -61,7 +61,7 @@ jobs:
           fetch_retry "$base/df-assurance/" /tmp/assurance-legacy.html
           grep -q '<link rel="canonical" href="https://dominion-fortress.com/assurance/">' /tmp/assurance.html
           grep -q 'id="dfa-theme-toggle"' /tmp/assurance.html
-          grep -q 'df-assurance-flagship.css?v=20261205' /tmp/assurance.html
+          grep -q 'df-assurance-flagship.css?v=20261206' /tmp/assurance.html
           grep -q 'prototype / validation' /tmp/assurance.html
           grep -q 'content="0; url=/assurance/"' /tmp/assurance-legacy.html
           grep -q 'href="/assurance/"' /tmp/assurance-legacy.html
@@ -85,8 +85,8 @@ jobs:
           fetch_retry "$base/scan/" /tmp/scan.html
           fetch_retry "$base/robots.txt" /tmp/robots.txt
           fetch_retry "$base/.well-known/security.txt" /tmp/security.txt
-          fetch_retry "$base/assets/df-assurance-flagship.css?v=20261205" /tmp/df-assurance.css
-          grep -Fq 'body.dfa-page[data-theme="light"]' /tmp/df-assurance.css
+          fetch_retry "$base/assets/df-assurance-flagship.css?v=20261206" /tmp/df-assurance.css
+          grep -Fq 'html:has(body.dfa-page[data-theme="light"]) body.dfa-page' /tmp/df-assurance.css
           fetch_retry "$base/assets/df-experience.css?v=20261205" /tmp/df-experience.css
           fetch_retry "$base/assets/df-experience.js?v=20261205" /tmp/df-experience.js
           fetch_retry "$base/assets/sales-machine.js?v=20261126" /tmp/sales-machine.js
