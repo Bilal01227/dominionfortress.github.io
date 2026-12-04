@@ -522,3 +522,21 @@ html[data-df-theme="light"] .dfa-page{background:#f3f6fb!important;color:#17213b
 html[data-df-theme="light"] .dfa-page .dfa-section p,html[data-df-theme="light"] .dfa-page .dfa-lead,html[data-df-theme="light"] .dfa-page .dfa-statusline{color:#42536b!important}
 @media(max-width:760px){.df-global-actions{gap:8px}.df-theme-toggle{min-height:39px;padding:7px 9px;font-size:10px}.df-v2-service-links{width:calc(100% - 36px);padding:42px 0}.df-v2-service-links-grid{grid-template-columns:1fr;gap:10px}.df-v2-service-link{min-height:0;padding:16px}.df-global-links.df-open{max-height:calc(100vh - 90px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.df-v2-faq{width:min(1000px,calc(100% - 64px));margin:0 auto;padding:46px 0 64px;color:var(--df-ui-text)}
+.df-v2-faq-list{display:grid;gap:10px}
+.df-v2-faq-list details{padding:18px 20px;border:1px solid var(--df-ui-line);border-radius:13px;background:var(--df-ui-surface);color:var(--df-ui-text)}
+.df-v2-faq-list summary{position:relative;padding-right:24px;font-size:14px;font-weight:800;color:var(--df-ui-text);cursor:pointer;list-style:none}
+.df-v2-faq-list summary::-webkit-details-marker{display:none}
+.df-v2-faq-list summary:after{content:"+";position:absolute;right:0;top:-2px;color:var(--df-ui-link);font-size:20px}
+.df-v2-faq-list details[open] summary:after{content:"−"}
+.df-v2-faq-list details p{margin:12px 0 0;color:var(--df-ui-muted);font-size:13px;line-height:1.7}
+.df-service-detail{margin-top:58px;padding-top:34px;border-top:1px solid var(--df-ui-line)}
+.df-service-detail h2{margin-top:40px;max-width:850px;font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2;color:var(--df-ui-text)}
+.df-service-detail h2:first-child{margin-top:0}
+.df-service-detail p{max-width:920px;color:var(--df-ui-muted);line-height:1.78}
+.df-service-detail .grid{margin:20px 0 28px}
+.df-service-detail .card{background:var(--df-ui-surface)!important;border:1px solid var(--df-ui-line)!important;border-radius:15px;padding:22px}
+.df-service-detail .card h3{color:var(--df-ui-text)!important;font-size:1.05rem}
+.df-service-detail .card p{margin-bottom:0;font-size:14px}
+@media(max-width:760px){.df-v2-faq{width:calc(100% - 36px);padding:34px 0 42px}.df-v2-faq-list details{padding:16px}.df-service-detail{margin-top:40px;padding-top:24px}.df-service-detail h2{margin-top:30px}}
