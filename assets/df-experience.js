@@ -9,7 +9,7 @@ const onReady=()=>{const body=document.body;if(!body)return;body.classList.add('
 const themeKey='df-theme';
 const setSiteTheme=(theme,persist=false)=>{
  const next=theme==='light'?'light':'dark';
- document.documentElement.dataset.dfTheme=next;body.dataset.theme=next;
+ document.documentElement.dataset.dfTheme=next;body.dataset.theme=next;const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute('content',next==='light'?'#f3f6fb':'#070b12');
  const toggle=document.querySelector('.df-theme-toggle');
  if(toggle){const light=next==='light';toggle.setAttribute('aria-pressed',String(light));toggle.setAttribute('aria-label','Switch to '+(light?'dark':'light')+' theme');toggle.title='Switch to '+(light?'dark':'light')+' theme';const icon=toggle.querySelector('.df-theme-icon');const label=toggle.querySelector('.df-theme-label');if(icon)icon.textContent=light?'☾':'☼';if(label)label.textContent=light?'Dark mode':'Light mode'}
  if(persist){try{localStorage.setItem(themeKey,next)}catch(_){}}
@@ -24,7 +24,7 @@ if(oldNav){
   oldNav.remove();
   if(parent&&parent.tagName==='HEADER'&&(parent.classList.contains('top')||parent.classList.contains('site-header'))){
     const remaining=[...parent.children].filter(el=>el.textContent.trim());
-    if(remaining.length<=1&&/DOMINION|FORTRESS/i.test(parent.textContent))parent.remove();
+    if((remaining.length<=1&&/DOMINION|FORTRESS/i.test(parent.textContent))||parent.classList.contains('dfa-top'))parent.remove();
   }
 }
 let nav=document.createElement('header');
