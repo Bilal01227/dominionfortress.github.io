@@ -314,3 +314,15 @@ body.dfa-page[data-theme="light"] .dfa-btn-secondary{
   border-color:#d6dced!important;
   background:#f3f5ff!important;
 }
+
+/* Higher-specificity light override for the legacy dark shell rules above. */
+html:has(body.dfa-page[data-theme="light"]) body.dfa-page{
+  min-height:100vh!important;
+  background:#f3f6fb!important;
+  background-image:
+    radial-gradient(ellipse at 82% 0%,rgba(83,109,254,.08),transparent 35%),
+    radial-gradient(ellipse at 4% 28%,rgba(27,191,174,.06),transparent 31%)!important;
+  background-color:#f3f6fb!important;
+  color:#17213b!important;
+  color-scheme:light!important;
+}
