@@ -115,6 +115,23 @@ jobs:
                 const dark = await page.evaluate(() => document.documentElement.dataset.dfTheme);
                 if (dark !== 'dark') throw new Error('Dark theme toggle did not restore dark mode');
                 console.log('THEME OK — dark default, light toggle and cross-page persistence');
+                await page.goto(base + '/assurance/?theme-check=' + Date.now(), { waitUntil: 'domcontentloaded' });
+                await page.waitForTimeout(700);
+                const assuranceToggle = page.locator('.df-theme-toggle');
+                await assuranceToggle.click();
+                const assuranceLight = await page.evaluate(() => ({
+                  theme: document.body.dataset.theme,
+                  color: getComputedStyle(document.body).color,
+                  background: getComputedStyle(document.body).backgroundColor
+                }));
+                if (assuranceLight.theme !== 'light' || assuranceLight.color !== 'rgb(23, 33, 59)') {
+                  throw new Error('DF Assurance did not fully enter the readable light theme: ' + JSON.stringify(assuranceLight));
+                }
+                await assuranceToggle.click();
+                const assuranceDark = await page.evaluate(() => document.body.dataset.theme);
+                if (assuranceDark !== 'dark') throw new Error('DF Assurance did not restore dark theme');
+                console.log('ASSURANCE THEME OK — shared theme toggle changes the product page as well');
+
               }
               await context.close();
             }
