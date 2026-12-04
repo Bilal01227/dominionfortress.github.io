@@ -213,3 +213,104 @@ body.dfa-page[data-theme="light"] .dfa-lifecycle-card h3,
 body.dfa-page[data-theme="light"] .dfa-autonomy h3,
 body.dfa-page[data-theme="light"] .dfa-faq summary,
 body.dfa-page[data-theme="light"] .dfa-cta-card h3{color:#f2f6ff!important}
+
+
+/* Shared site theme integration: the global theme control also styles DF Assurance. */
+html:has(body.dfa-page[data-theme="light"]){
+  background:#f3f6fb!important;
+  color-scheme:light!important;
+}
+body.dfa-page[data-theme="light"]{
+  --dfa-bg:#f3f6fb;
+  --dfa-text:#17213b;
+  --dfa-muted:#53617b;
+  --dfa-line:rgba(35,61,96,.16);
+  background:#f3f6fb!important;
+  background-image:
+    radial-gradient(ellipse at 82% 0%,rgba(83,109,254,.08),transparent 35%),
+    radial-gradient(ellipse at 4% 28%,rgba(27,191,174,.06),transparent 31%)!important;
+  color:#17213b!important;
+  color-scheme:light!important;
+}
+body.dfa-page[data-theme="light"] .dfa-shell,
+body.dfa-page[data-theme="light"] .dfa-footer{
+  background-color:transparent!important;
+  color:#53617b!important;
+}
+body.dfa-page[data-theme="light"] .dfa-top{
+  background:rgba(255,255,255,.94)!important;
+  border-color:rgba(35,61,96,.16)!important;
+  box-shadow:0 10px 30px rgba(23,48,83,.06);
+}
+body.dfa-page[data-theme="light"] .dfa-brand,
+body.dfa-page[data-theme="light"] .dfa-hero h1,
+body.dfa-page[data-theme="light"] .dfa-section h2,
+body.dfa-page[data-theme="light"] .dfa-card h3,
+body.dfa-page[data-theme="light"] .dfa-lifecycle-card h3,
+body.dfa-page[data-theme="light"] .dfa-autonomy h3,
+body.dfa-page[data-theme="light"] .dfa-faq summary,
+body.dfa-page[data-theme="light"] .dfa-cta-card h3,
+body.dfa-page[data-theme="light"] .dfa-footer strong,
+body.dfa-page[data-theme="light"] main h2,
+body.dfa-page[data-theme="light"] main h3{
+  color:#17213b!important;
+}
+body.dfa-page[data-theme="light"] .dfa-nav a,
+body.dfa-page[data-theme="light"] .dfa-lead,
+body.dfa-page[data-theme="light"] .dfa-section-intro,
+body.dfa-page[data-theme="light"] .dfa-card p,
+body.dfa-page[data-theme="light"] .dfa-lifecycle-card p,
+body.dfa-page[data-theme="light"] .dfa-autonomy p,
+body.dfa-page[data-theme="light"] .dfa-faq details p,
+body.dfa-page[data-theme="light"] .dfa-cta-card p,
+body.dfa-page[data-theme="light"] .dfa-footer,
+body.dfa-page[data-theme="light"] .dfa-footer p,
+body.dfa-page[data-theme="light"] main p,
+body.dfa-page[data-theme="light"] main li{
+  color:#53617b!important;
+}
+body.dfa-page[data-theme="light"] .dfa-console,
+body.dfa-page[data-theme="light"] .dfa-card,
+body.dfa-page[data-theme="light"] .dfa-lifecycle-card,
+body.dfa-page[data-theme="light"] .dfa-autonomy,
+body.dfa-page[data-theme="light"] .dfa-guardrail-panel,
+body.dfa-page[data-theme="light"] .dfa-cta-card,
+body.dfa-page[data-theme="light"] .dfa-faq details{
+  border-color:#e0e5f2!important;
+  background:#fff!important;
+  box-shadow:0 10px 30px rgba(23,48,83,.06)!important;
+}
+body.dfa-page[data-theme="light"] .dfa-flow-row,
+body.dfa-page[data-theme="light"] .dfa-guardrail{
+  border-color:#e0e5f2!important;
+  background:#f7f9fd!important;
+}
+body.dfa-page[data-theme="light"] .dfa-flow-row strong,
+body.dfa-page[data-theme="light"] .dfa-guardrail b,
+body.dfa-page[data-theme="light"] .dfa-layer b{
+  color:#273451!important;
+}
+body.dfa-page[data-theme="light"] .dfa-flow-row small,
+body.dfa-page[data-theme="light"] .dfa-guardrail span,
+body.dfa-page[data-theme="light"] .dfa-boundary-note,
+body.dfa-page[data-theme="light"] .dfa-layer span{
+  color:#5d6c85!important;
+}
+body.dfa-page[data-theme="light"] .dfa-architecture .dfa-layer{
+  border-color:#e0e5f2!important;
+  background:#fff!important;
+}
+body.dfa-page[data-theme="light"] .dfa-roadmap-item{
+  border-color:#e0e5f2!important;
+  background:#fff!important;
+}
+body.dfa-page[data-theme="light"] .dfa-theme-toggle{
+  color:#283554!important;
+  background:linear-gradient(135deg,#eef0ff,#e8fbf8)!important;
+  border-color:#d8ddf2!important;
+}
+body.dfa-page[data-theme="light"] .dfa-btn-secondary{
+  color:#3f4d70!important;
+  border-color:#d6dced!important;
+  background:#f3f5ff!important;
+}
