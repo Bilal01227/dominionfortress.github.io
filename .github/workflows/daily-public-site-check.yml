@@ -1,6 +1,15 @@
 name: Daily public-site buyer checks
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'assets/**'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - '.github/workflows/daily-public-site-check.yml'
   schedule:
     - cron: '31 4 * * *'
   workflow_dispatch:
