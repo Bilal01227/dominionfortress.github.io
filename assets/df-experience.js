@@ -22,7 +22,7 @@ const oldNav=document.querySelector('body > nav, body > header nav, body nav');
 if(oldNav){
   const parent=oldNav.parentElement;
   oldNav.remove();
-  if(parent&&parent.tagName==='HEADER'&&(parent.classList.contains('top')||parent.classList.contains('site-header'))){
+  if(parent&&parent.tagName==='HEADER'&&(parent.classList.contains('top')||parent.classList.contains('site-header')||parent.classList.contains('dfa-top'))){
     const remaining=[...parent.children].filter(el=>el.textContent.trim());
     if((remaining.length<=1&&/DOMINION|FORTRESS/i.test(parent.textContent))||parent.classList.contains('dfa-top'))parent.remove();
   }
