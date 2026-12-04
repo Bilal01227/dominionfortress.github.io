@@ -151,7 +151,10 @@ jobs:
                 const assuranceToggle = page.locator('.df-theme-toggle');
                 await assuranceToggle.click();
                 await page.waitForFunction(() => document.body.dataset.theme === 'light' &&
-                  document.body.style.getPropertyValue('background-color') === 'rgb(243, 246, 251)', { timeout: 5000 }).catch(() => {});
+                  document.body.style.getPropertyValue('background-color') === 'rgb(243, 246, 251)', { timeout: 5000 });
+                await page.waitForFunction(() => getComputedStyle(document.body).color === 'rgb(23, 33, 59)' &&
+                  getComputedStyle(document.body).backgroundColor === 'rgb(243, 246, 251)' &&
+                  getComputedStyle(document.querySelector('.dfa-card')).backgroundColor === 'rgb(255, 255, 255)', { timeout: 5000 });
                 const assuranceLight = await page.evaluate(() => ({
                   theme: document.body.dataset.theme,
                   color: getComputedStyle(document.body).color,
