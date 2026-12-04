@@ -151,9 +151,11 @@ jobs:
                 const assuranceLight = await page.evaluate(() => ({
                   theme: document.body.dataset.theme,
                   color: getComputedStyle(document.body).color,
-                  background: getComputedStyle(document.body).backgroundColor
+                  background: getComputedStyle(document.body).backgroundColor,
+                  card: getComputedStyle(document.querySelector('.dfa-card')).backgroundColor
                 }));
-                if (assuranceLight.theme !== 'light' || assuranceLight.color !== 'rgb(23, 33, 59)') {
+                if (assuranceLight.theme !== 'light' || assuranceLight.color !== 'rgb(23, 33, 59)' ||
+                    assuranceLight.background !== 'rgb(243, 246, 251)' || assuranceLight.card !== 'rgb(255, 255, 255)') {
                   throw new Error('DF Assurance did not fully enter the readable light theme: ' + JSON.stringify(assuranceLight));
                 }
                 await assuranceToggle.click();
