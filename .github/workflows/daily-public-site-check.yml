@@ -40,7 +40,7 @@ jobs:
               && grep -Fq 'html:has(body.dfa-page[data-theme="light"]) body.dfa-page' /tmp/df-assurance-release.css \
               && curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$base/?release-check=$GITHUB_RUN_ID" -o /tmp/home-release.html \
               && grep -Fq 'Cybersecurity, AI automation' /tmp/home-release.html \
-              && grep -Fq 'df-experience.css?v=20261205' /tmp/home-release.html \
+              && grep -Fq 'df-experience.css?v=20261206' /tmp/home-release.html \
               && curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$base/assurance/?release-check=$GITHUB_RUN_ID" -o /tmp/assurance-release.html \
               && grep -Fq 'df-assurance-flagship.css?v=20261206' /tmp/assurance-release.html; then
               echo 'Exact theme and homepage release is publicly visible.'
