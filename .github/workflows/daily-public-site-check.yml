@@ -150,11 +150,16 @@ jobs:
                 await page.waitForTimeout(700);
                 const assuranceToggle = page.locator('.df-theme-toggle');
                 await assuranceToggle.click();
+                await page.waitForFunction(() => document.body.dataset.theme === 'light' &&
+                  document.body.style.getPropertyValue('background-color') === 'rgb(243, 246, 251)', { timeout: 5000 }).catch(() => {});
                 const assuranceLight = await page.evaluate(() => ({
                   theme: document.body.dataset.theme,
                   color: getComputedStyle(document.body).color,
                   background: getComputedStyle(document.body).backgroundColor,
-                  card: getComputedStyle(document.querySelector('.dfa-card')).backgroundColor
+                  card: getComputedStyle(document.querySelector('.dfa-card')).backgroundColor,
+                  inlineStyle: document.body.style.cssText,
+                  bodyClass: document.body.className,
+                  path: location.pathname
                 }));
                 if (assuranceLight.theme !== 'light' || assuranceLight.color !== 'rgb(23, 33, 59)' ||
                     assuranceLight.background !== 'rgb(243, 246, 251)' || assuranceLight.card !== 'rgb(255, 255, 255)') {
