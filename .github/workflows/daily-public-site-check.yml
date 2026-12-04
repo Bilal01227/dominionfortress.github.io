@@ -30,6 +30,26 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Wait for the exact public release before browser testing
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://dominion-fortress.com'
+          for attempt in $(seq 1 18); do
+            if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$base/assets/df-assurance-flagship.css?v=20261205&release=$GITHUB_RUN_ID" -o /tmp/df-assurance-release.css \
+              && grep -Fq 'html:has(body.dfa-page[data-theme="light"]) body.dfa-page' /tmp/df-assurance-release.css \
+              && curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$base/?release-check=$GITHUB_RUN_ID" -o /tmp/home-release.html \
+              && grep -Fq 'Cybersecurity, AI automation' /tmp/home-release.html \
+              && grep -Fq 'df-experience.css?v=20261205' /tmp/home-release.html; then
+              echo 'Exact theme and homepage release is publicly visible.'
+              exit 0
+            fi
+            if [ "$attempt" -eq 18 ]; then
+              echo 'The requested release is not yet publicly visible.' >&2
+              exit 1
+            fi
+            sleep 10
+          done
       - name: Check key commercial pages at desktop and mobile viewports
         shell: bash
         run: |
