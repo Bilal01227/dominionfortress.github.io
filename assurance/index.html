@@ -282,6 +282,26 @@
     apply(next);
     try{localStorage.setItem('df-assurance-theme',next)}catch(e){}
   });
+  // The shared global navigation replaces this page's original header control.
+  // Listen for its click after the shared controller has updated data-theme.
+  document.addEventListener('click',function(event){
+    var globalToggle=event.target.closest('.df-theme-toggle');
+    if(!globalToggle)return;
+    var light=root.getAttribute('data-theme')==='light';
+    if(light){
+      root.style.setProperty('background','#f3f6fb','important');
+      root.style.setProperty('background-color','#f3f6fb','important');
+      root.style.setProperty('background-image','radial-gradient(ellipse at 82% 0%,rgba(83,109,254,.08),transparent 35%),radial-gradient(ellipse at 4% 28%,rgba(27,191,174,.06),transparent 31%)','important');
+      root.style.setProperty('color','#17213b','important');
+      root.style.setProperty('color-scheme','light','important');
+    }else{
+      root.style.removeProperty('background');
+      root.style.removeProperty('background-color');
+      root.style.removeProperty('background-image');
+      root.style.removeProperty('color');
+      root.style.removeProperty('color-scheme');
+    }
+  });
 })();
 </script>
 
