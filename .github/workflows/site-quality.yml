@@ -20,3 +20,63 @@ jobs:
           node --check assets/sales-machine.js
       - name: Validate sitemap, contact details, inline scripts and internal links
         run: node scripts/validate-site.mjs
+
+      - name: Validate buyer-intent SEO, theme and crawler release
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read = path => fs.readFileSync(path, 'utf8');
+          const assert = (condition, message) => { if (!condition) throw new Error(message); };
+          const home = read('index.html');
+          const css = read('assets/df-experience.css');
+          const js = read('assets/df-experience.js');
+          const sitemap = read('sitemap.xml');
+          const robots = read('robots.txt');
+          const llms = read('llms.txt');
+
+          assert(/<title>Cybersecurity, AI Automation & SaaS Development \| Dominion Fortress<\/title>/i.test(home), 'Homepage title is not buyer-intent focused.');
+          assert(/<h1[^>]*>Cybersecurity, AI automation/i.test(home), 'Homepage H1 is missing the main service categories.');
+          assert(/name="description"/i.test(home) && /penetration testing/i.test(home) && /AI workflow automation/i.test(home), 'Homepage description is missing service intent.');
+          for (const url of [
+            '/cybersecurity/penetration-testing/',
+            '/cybersecurity/cloud-security/',
+            '/ai/workflow-automation/',
+            '/ai/ai-agents/',
+            '/development/saas-development/',
+            '/it/cloud-infrastructure/',
+            '/growth/technical-seo/'
+          ]) assert(home.includes('href="' + url + '"'), 'Homepage is missing contextual link: ' + url);
+
+          for (const file of [
+            'cybersecurity/penetration-testing/index.html',
+            'ai/workflow-automation/index.html',
+            'ai/ai-agents/index.html',
+            'development/saas-development/index.html',
+            'it/cloud-infrastructure/index.html',
+            'consulting/automation-consulting/index.html'
+          ]) {
+            const html = read(file);
+            assert(html.includes('df-service-detail'), file + ' lacks its expanded, distinct service content.');
+            assert(/<title>/i.test(html) && /name="description"/i.test(html) && /rel="canonical"/i.test(html), file + ' is missing core metadata.');
+          }
+
+          assert(css.includes('--df-ui-page:#070b12'), 'Dark-first theme tokens are missing.');
+          assert(css.includes('html[data-df-theme="light"]'), 'Light theme tokens are missing.');
+          assert(css.includes('.df-theme-toggle'), 'Theme control styles are missing.');
+          assert(css.includes('@media(max-width:760px)'), 'Mobile layout styles are missing.');
+          assert(js.includes('df-theme-toggle') && js.includes('localStorage.setItem(themeKey,next)'), 'Persistent theme control is missing.');
+          assert(js.includes('AI workflow automation'), 'Footer service-intent links are missing.');
+
+          for (const url of [
+            'https://dominion-fortress.com/',
+            'https://dominion-fortress.com/cybersecurity/penetration-testing/',
+            'https://dominion-fortress.com/ai/workflow-automation/',
+            'https://dominion-fortress.com/ai/ai-agents/',
+            'https://dominion-fortress.com/development/saas-development/',
+            'https://dominion-fortress.com/it/cloud-infrastructure/'
+          ]) assert(sitemap.includes(url), 'Sitemap is missing: ' + url);
+          assert(robots.includes('https://dominion-fortress.com/sitemap.xml'), 'robots.txt has no sitemap reference.');
+          assert(llms.includes('## Primary buyer-intent destinations'), 'llms.txt is missing priority service destinations.');
+          assert(!/finance capabilities/i.test(read('consulting/automation-consulting/index.html')), 'Consulting page still advertises finance services.');
+          console.log('Buyer-intent SEO, service content, theme, internal links and crawler-file checks passed.');
+          NODE

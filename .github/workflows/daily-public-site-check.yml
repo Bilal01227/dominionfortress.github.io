@@ -1,0 +1,131 @@
+name: Daily public-site buyer checks
+
+on:
+  schedule:
+    - cron: '31 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Set up browser checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Check key commercial pages at desktop and mobile viewports
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+
+          const base = 'https://dominion-fortress.com';
+          const routes = [
+            '/',
+            '/cybersecurity/',
+            '/cybersecurity/penetration-testing/',
+            '/cybersecurity/cloud-security/',
+            '/ai/',
+            '/ai/workflow-automation/',
+            '/ai/ai-agents/',
+            '/development/saas-development/',
+            '/it/cloud-infrastructure/',
+            '/growth/technical-seo/',
+            '/assurance/',
+            '/insights/',
+            '/get-started/'
+          ];
+          const viewports = [
+            { name: 'desktop', width: 1440, height: 900 },
+            { name: 'mobile', width: 390, height: 844 }
+          ];
+          const browser = await chromium.launch({ headless: true });
+          try {
+            for (const viewport of viewports) {
+              const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+              const page = await context.newPage();
+              const pageErrors = [];
+              page.on('pageerror', error => pageErrors.push(error.message));
+
+              for (const route of routes) {
+                const response = await page.goto(base + route + '?public-check=' + Date.now(), {
+                  waitUntil: 'domcontentloaded',
+                  timeout: 45000
+                });
+                if (!response || !response.ok()) {
+                  throw new Error(viewport.name + ' ' + route + ' returned HTTP ' + (response?.status() ?? 'no response'));
+                }
+                await page.locator('main h1, h1').first().waitFor({ timeout: 12000 });
+                await page.waitForTimeout(700);
+
+                const state = await page.evaluate(() => ({
+                  title: document.title,
+                  description: document.querySelector('meta[name="description"]')?.content?.trim() || '',
+                  canonical: document.querySelector('link[rel="canonical"]')?.href || '',
+                  heading: (document.querySelector('main h1, h1')?.innerText || '').trim(),
+                  robots: document.querySelector('meta[name="robots"]')?.content || '',
+                  horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+                  theme: document.documentElement.dataset.dfTheme || '',
+                  toggleCount: document.querySelectorAll('.df-theme-toggle').length,
+                  primaryLinks: [...document.querySelectorAll('.df-global-links a')].length
+                }));
+
+                if (!state.title || !state.description || !state.canonical || !state.heading) {
+                  throw new Error(viewport.name + ' ' + route + ' missing title, description, canonical or H1');
+                }
+                if (/noindex/i.test(state.robots)) throw new Error(route + ' unexpectedly has noindex');
+                if (state.horizontalOverflow) throw new Error(viewport.name + ' ' + route + ' has horizontal overflow');
+                if (state.theme !== 'dark') throw new Error(route + ' did not initialize the dark-first theme');
+                if (state.toggleCount !== 1) throw new Error(route + ' does not expose exactly one global theme toggle');
+                if (state.primaryLinks < 7) throw new Error(route + ' global navigation is incomplete');
+
+                if (route === '/' && await page.locator('.df-v2-service-link').count() < 7) {
+                  throw new Error('Homepage is missing its buyer-intent service links');
+                }
+                if (viewport.name === 'mobile' && route === '/') {
+                  await page.locator('.df-menu-toggle').click();
+                  if (!await page.locator('.df-global-links').isVisible()) throw new Error('Mobile menu did not open');
+                  await page.locator('.df-menu-toggle').click();
+                }
+                if (pageErrors.length) throw new Error(viewport.name + ' ' + route + ' JavaScript error: ' + pageErrors.join(' | '));
+                console.log(viewport.name.toUpperCase() + ' OK ' + route + ' — ' + state.title);
+              }
+
+              if (viewport.name === 'desktop') {
+                await page.goto(base + '/?theme-check=' + Date.now(), { waitUntil: 'domcontentloaded' });
+                await page.waitForTimeout(700);
+                const toggle = page.locator('.df-theme-toggle');
+                await toggle.click();
+                const light = await page.evaluate(() => document.documentElement.dataset.dfTheme);
+                if (light !== 'light') throw new Error('Light theme toggle did not activate');
+                await page.reload({ waitUntil: 'domcontentloaded' });
+                await page.waitForTimeout(500);
+                const persisted = await page.evaluate(() => document.documentElement.dataset.dfTheme);
+                if (persisted !== 'light') throw new Error('Theme choice did not persist across page reload');
+                await page.locator('.df-theme-toggle').click();
+                const dark = await page.evaluate(() => document.documentElement.dataset.dfTheme);
+                if (dark !== 'dark') throw new Error('Dark theme toggle did not restore dark mode');
+                console.log('THEME OK — dark default, light toggle and cross-page persistence');
+              }
+              await context.close();
+            }
+          } finally {
+            await browser.close();
+          }
+          console.log('Daily browser checks passed for ' + routes.length + ' commercial routes at desktop and mobile viewport sizes.');
+          NODE
+      - name: Verify crawler discovery files
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error https://dominion-fortress.com/robots.txt | grep -q 'https://dominion-fortress.com/sitemap.xml'
+          curl --fail --silent --show-error https://dominion-fortress.com/sitemap.xml | grep -q '/cybersecurity/penetration-testing/'
+          curl --fail --silent --show-error https://dominion-fortress.com/llms.txt | grep -q '/ai/workflow-automation/'
