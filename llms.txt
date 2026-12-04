@@ -35,6 +35,15 @@
 - Technical SEO and AI search visibility: https://dominion-fortress.com/growth/
 - Technology consulting: https://dominion-fortress.com/consulting/
 
+## Primary buyer-intent destinations
+- Penetration testing services for web applications and APIs: https://dominion-fortress.com/cybersecurity/penetration-testing/
+- Cloud security assessment and configuration review: https://dominion-fortress.com/cybersecurity/cloud-security/
+- AI workflow automation and business-process integration: https://dominion-fortress.com/ai/workflow-automation/
+- AI agent development with controlled tools and permissions: https://dominion-fortress.com/ai/ai-agents/
+- Custom SaaS and web application development: https://dominion-fortress.com/development/saas-development/
+- Cloud infrastructure and migration services: https://dominion-fortress.com/it/cloud-infrastructure/
+- Technical SEO audits and implementation: https://dominion-fortress.com/growth/technical-seo/
+
 ## Commercial service detail
 - Penetration testing: https://dominion-fortress.com/cybersecurity/penetration-testing/
 - Vulnerability assessment: https://dominion-fortress.com/cybersecurity/vulnerability-assessment/
