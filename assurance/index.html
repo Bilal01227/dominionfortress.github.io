@@ -282,11 +282,9 @@
     apply(next);
     try{localStorage.setItem('df-assurance-theme',next)}catch(e){}
   });
-  // The shared global navigation replaces this page's original header control.
-  // Listen for its click after the shared controller has updated data-theme.
-  document.addEventListener('click',function(event){
-    var globalToggle=event.target.closest('.df-theme-toggle');
-    if(!globalToggle)return;
+  // The global navigation and product page have separate theme controllers.
+  // Observe the shared data-theme attribute so the page shell always follows it.
+  function syncAssuranceSurface(){
     var light=root.getAttribute('data-theme')==='light';
     if(light){
       root.style.setProperty('background','#f3f6fb','important');
@@ -301,7 +299,9 @@
       root.style.removeProperty('color');
       root.style.removeProperty('color-scheme');
     }
-  });
+  }
+  syncAssuranceSurface();
+  new MutationObserver(syncAssuranceSurface).observe(root,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
 
