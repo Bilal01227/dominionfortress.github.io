@@ -73,6 +73,12 @@ jobs:
             '/growth/technical-seo/',
             '/assurance/',
             '/insights/',
+            '/insights/soc2-hipaa-penetration-testing-cost-scope/',
+            '/insights/llm-rag-ai-agent-security-audit-checklist/',
+            '/insights/supabase-rls-nextjs-production-hardening/',
+            '/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/',
+            '/sample-ai-security-audit/',
+            '/sample-web-api-penetration-test/',
             '/get-started/'
           ];
           const viewports = [
