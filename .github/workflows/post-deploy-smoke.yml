@@ -71,7 +71,7 @@ jobs:
           fetch_retry "$base/privacy/" /tmp/privacy.html
           fetch_retry "$base/security-testing-policy/" /tmp/security-policy.html
           fetch_retry "$base/sample-security-assessment/" /tmp/sample-report.html
-          fetch_retry "$base/insights/" /tmp/insights.html
+          fetch_retry "$base/insights/?release-check=$GITHUB_RUN_ID" /tmp/insights.html
           fetch_retry "$base/sample-ai-security-audit/" /tmp/sample-ai-report.html
           fetch_retry "$base/sample-web-api-penetration-test/" /tmp/sample-web-api-report.html
           fetch_retry "$base/tools/report/" /tmp/shareable-report.html
