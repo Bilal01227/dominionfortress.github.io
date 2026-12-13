@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dominion-fortress.com/assurance/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://dominion-fortress.com/account-recovery/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://dominion-fortress.com/about/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://dominion-fortress.com/ai/ai-agents/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://dominion-fortress.com/ai/ai-security/</loc></url>
@@ -68,7 +67,12 @@
   <url><loc>https://dominion-fortress.com/insights/cloud-migration-readiness-checklist/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://dominion-fortress.com/insights/data-pipeline-reliability-checklist/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://dominion-fortress.com/insights/international-b2b-seo-service-pages/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://dominion-fortress.com/insights/account-recovery-owner-checklist/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://dominion-fortress.com/insights/business-software-subscription-buying-checklist/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://dominion-fortress.com/insights/automation-consulting-discovery-checklist/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dominion-fortress.com/insights/llm-rag-ai-agent-security-audit-checklist/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dominion-fortress.com/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dominion-fortress.com/sample-ai-security-audit/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dominion-fortress.com/sample-web-api-penetration-test/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
