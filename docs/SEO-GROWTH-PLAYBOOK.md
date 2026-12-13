@@ -29,7 +29,7 @@ Status: internal working plan; keyword ideas are hypotheses until validated agai
 | AI search visibility | /growth/ai-search-visibility/ | /tools/ai-search-readiness/ |
 | Content strategy | /growth/content-strategy/ | Insights hub |
 | Free technical tools | /tools/ | Individual tool pages |
-| Account recovery | /account-recovery/ | Only where the service remains active and compliant |
+| Consumer account recovery | Removed from public B2B service architecture |
 
 ## Keyword universe to validate
 These are semantic query themes, not guaranteed-volume terms. Pull actual variants, impressions, country splits and landing pages from Search Console before deciding which deserve new pages.
