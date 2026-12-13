@@ -72,9 +72,12 @@ jobs:
           fetch_retry "$base/security-testing-policy/" /tmp/security-policy.html
           fetch_retry "$base/sample-security-assessment/" /tmp/sample-report.html
           fetch_retry "$base/insights/" /tmp/insights.html
+          fetch_retry "$base/sample-ai-security-audit/" /tmp/sample-ai-report.html
+          fetch_retry "$base/sample-web-api-penetration-test/" /tmp/sample-web-api-report.html
+          fetch_retry "$base/tools/report/" /tmp/shareable-report.html
           fetch_retry "$base/78821ddcb47948e1beaeef9af7e12d5d.txt" /tmp/indexnow-key.txt
           fetch_retry "$base/sitemap.xml" /tmp/sitemap.xml
-          for slug in saas-mvp-scope-checklist cloud-migration-readiness-checklist data-pipeline-reliability-checklist international-b2b-seo-service-pages account-recovery-owner-checklist business-software-subscription-buying-checklist automation-consulting-discovery-checklist; do
+          for slug in saas-mvp-scope-checklist cloud-migration-readiness-checklist data-pipeline-reliability-checklist international-b2b-seo-service-pages business-software-subscription-buying-checklist automation-consulting-discovery-checklist soc2-hipaa-penetration-testing-cost-scope llm-rag-ai-agent-security-audit-checklist supabase-rls-nextjs-production-hardening fixed-scope-b2b-saas-mvp-multitenant-architecture; do
             fetch_retry "$base/insights/$slug/" "/tmp/$slug.html"
             grep -qi "https://dominion-fortress.com/insights/$slug/" "/tmp/$slug.html"
             grep -qi '<h1' "/tmp/$slug.html"
@@ -110,13 +113,17 @@ jobs:
           ! grep -q 'https://dominion-fortress.com/scan/' /tmp/sitemap.xml
           grep -q 'Only self-canonical' /tmp/sitemap.xml
           grep -q 'contact@dominion-fortress.com' /tmp/home.html
-          ! grep -q 'contact@dominion-fortress.com' /tmp/home.html /tmp/get-started.html /tmp/privacy.html /tmp/security-policy.html /tmp/sample-report.html
+          ! grep -Eqi 'contact\.dominionfortress@gmail\.com|www\.bilalanwar01@gmail\.com' /tmp/home.html /tmp/get-started.html /tmp/privacy.html /tmp/security-policy.html /tmp/sample-report.html
           grep -q 'privacy_acknowledged' /tmp/get-started.html
           grep -q 'Privacy Notice' /tmp/privacy.html
           grep -q 'Authorization is required' /tmp/security-policy.html
           grep -q 'Illustrative sample only' /tmp/sample-report.html
+          grep -q 'Fictional sample only' /tmp/sample-ai-report.html
+          grep -q 'Fictional sample only' /tmp/sample-web-api-report.html
+          grep -q 'noindex,nofollow' /tmp/shareable-report.html
+          ! grep -q '/account-recovery/' /tmp/sitemap.xml
           grep -q 'https://dominion-fortress.com/sitemap.xml' /tmp/robots.txt
-          grep -q 'mailto:contact@dominion-fortress.com' /tmp/security.txt
+          grep -q 'mailto:security@dominion-fortress.com' /tmp/security.txt
           grep -q 'https://dominion-fortress.com/security-testing-policy/' /tmp/security.txt
           public_key='sb_publishable_d1GZOixUAu5t_HwesfUxVA_7epWwvMV'
           functions_base='https://qowjbytxepdkmatvidcj.supabase.co/functions/v1'
