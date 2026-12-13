@@ -68,7 +68,7 @@ jobs:
           home = Path('index.html').read_text(encoding='utf-8')
           if 'contact@dominion-fortress.com' not in home:
               raise SystemExit('Verified public contact email missing from homepage')
-          legacy_emails = ('contact@dominionfortress.com', 'contact@dominion-fortress.com')
+          legacy_emails = ('contact@dominionfortress.com', 'contact.dominionfortress@gmail.com', 'www.bilalanwar01@gmail.com')
           for p in sorted(Path('.').rglob('*.html')):
               if p.name == '404.html' or p.name.lower().startswith('google') or '.git' in p.parts:
                   continue
