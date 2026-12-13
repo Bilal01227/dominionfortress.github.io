@@ -94,3 +94,13 @@
 
 ## Discovery and qualification flow
 Search or referral -> relevant service page or public tool -> project brief -> fit and scope review -> agreed proposal -> delivery and handover.
+
+## Technical B2B insights
+- https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/
+- https://dominion-fortress.com/insights/llm-rag-ai-agent-security-audit-checklist/
+- https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/
+- https://dominion-fortress.com/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/
+
+## Illustrative deliverable previews
+- https://dominion-fortress.com/sample-web-api-penetration-test/
+- https://dominion-fortress.com/sample-ai-security-audit/
