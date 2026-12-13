@@ -24,8 +24,8 @@ jobs:
               if p.name == '404.html' or p.name.lower().startswith('google') or '.git' in p.parts:
                   continue
               original = p.read_text(encoding='utf-8')
-              s = original.replace('contact@dominionfortress.com', 'contact.dominionfortress@gmail.com')
-              s = s.replace('www.bilalanwar01@gmail.com', 'contact.dominionfortress@gmail.com')
+              s = original.replace('contact@dominionfortress.com', 'contact@dominion-fortress.com')
+              s = s.replace('contact@dominion-fortress.com', 'contact@dominion-fortress.com')
               if p.suffix.lower() == '.html':
                   icon_tag = '<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">'
                   manifest_tag = '<link rel="manifest" href="/site.webmanifest">'
@@ -66,9 +66,9 @@ jobs:
               if re.search(r'\\n\s*<link', s):
                   raise SystemExit(f'Escaped newline remains in HTML head: {p}')
           home = Path('index.html').read_text(encoding='utf-8')
-          if 'contact.dominionfortress@gmail.com' not in home:
+          if 'contact@dominion-fortress.com' not in home:
               raise SystemExit('Verified public contact email missing from homepage')
-          legacy_emails = ('contact@dominionfortress.com', 'www.bilalanwar01@gmail.com')
+          legacy_emails = ('contact@dominionfortress.com', 'contact@dominion-fortress.com')
           for p in sorted(Path('.').rglob('*.html')):
               if p.name == '404.html' or p.name.lower().startswith('google') or '.git' in p.parts:
                   continue
