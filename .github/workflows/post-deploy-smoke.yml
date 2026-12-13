@@ -113,7 +113,7 @@ jobs:
           ! grep -q 'https://dominion-fortress.com/scan/' /tmp/sitemap.xml
           grep -q 'Only self-canonical' /tmp/sitemap.xml
           grep -q 'contact@dominion-fortress.com' /tmp/home.html
-          ! grep -Eqi 'contact\.dominionfortress@gmail\.com|www\.bilalanwar01@gmail\.com' /tmp/home.html /tmp/get-started.html /tmp/privacy.html /tmp/security-policy.html /tmp/sample-report.html
+          ! grep -Eqi 'contact[.]dominionfortress@gmail[.]com|www[.]bilalanwar01@gmail[.]com' /tmp/home.html /tmp/get-started.html /tmp/privacy.html /tmp/security-policy.html /tmp/sample-report.html
           grep -q 'privacy_acknowledged' /tmp/get-started.html
           grep -q 'Privacy Notice' /tmp/privacy.html
           grep -q 'Authorization is required' /tmp/security-policy.html
