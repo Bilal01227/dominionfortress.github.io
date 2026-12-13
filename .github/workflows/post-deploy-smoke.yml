@@ -144,4 +144,12 @@ jobs:
             --data '{}' "$functions_base/track-website-event")
           echo "Supabase tracking validation HTTP: $tracking_status"
           test "$tracking_status" = '400'
-          echo 'Deployed route, CORS, and API validation smoke tests passed.'
+          scan_status=$(curl --silent --show-error --output /tmp/domain-scan.json --write-out '%{http_code}' "$functions_base/public-domain-scan?domain=dominion-fortress.com")
+          echo "Public domain scanner HTTP: $scan_status"
+          test "$scan_status" = '200'
+          report_id=$(python3 -c "import json; print(json.load(open('/tmp/domain-scan.json'))['report_id'])")
+          report_status=$(curl --silent --show-error --output /tmp/public-report.json --write-out '%{http_code}' "$functions_base/public-assessment-report?id=$report_id")
+          echo "Shareable report lookup HTTP: $report_status"
+          test "$report_status" = '200'
+          python3 -c "import json; d=json.load(open('/tmp/public-report.json')); assert d['domain']=='dominion-fortress.com' and d['id']=='$report_id' and isinstance(d['score'], int)"
+          echo 'Deployed route, CORS, scanner persistence and shareable report smoke tests passed.'
