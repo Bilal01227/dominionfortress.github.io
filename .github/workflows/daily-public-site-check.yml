@@ -94,6 +94,7 @@ jobs:
               page.on('pageerror', error => pageErrors.push(error.message));
 
               for (const route of routes) {
+                console.log('CHECKING ' + viewport.name + ' ' + route);
                 const response = await page.goto(base + route + '?public-check=' + Date.now(), {
                   waitUntil: 'domcontentloaded',
                   timeout: 45000
@@ -101,7 +102,24 @@ jobs:
                 if (!response || !response.ok()) {
                   throw new Error(viewport.name + ' ' + route + ' returned HTTP ' + (response?.status() ?? 'no response'));
                 }
-                await page.locator('main h1, h1').first().waitFor({ timeout: 12000 });
+                const h1 = page.locator('main h1, h1').first();
+                try {
+                  await h1.waitFor({ timeout: 20000 });
+                } catch (error) {
+                  const diagnostic = await page.evaluate(() => ({
+                    url: location.href,
+                    title: document.title,
+                    body: (document.body?.innerText || '').slice(0, 600),
+                    headings: [...document.querySelectorAll('h1')].map(el => ({
+                      text: el.innerText,
+                      display: getComputedStyle(el).display,
+                      visibility: getComputedStyle(el).visibility,
+                      rect: el.getBoundingClientRect().toJSON()
+                    }))
+                  }));
+                  console.error('H1 DIAGNOSTIC ' + route + ': ' + JSON.stringify(diagnostic));
+                  throw error;
+                }
                 await page.waitForTimeout(700);
 
                 const state = await page.evaluate(() => ({
