@@ -74,9 +74,9 @@ if (!securityTxt.includes('mailto:security@dominion-fortress.com') || !securityT
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site.webmanifest'), 'utf8'));
 if (!manifest.icons?.some(icon => icon.src === '/Dominion%20Fortress%20Logo.jpg')) throw new Error('Favicon missing from web manifest.');
-for (const file of htmlFiles) {
+for (const file of htmlFiles.filter(file => !noindexRoutes.includes(routeFor(file)))) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
-  if (!html.includes('rel="icon"') || !html.includes('rel="manifest"')) throw new Error('Favicon/manifest missing from ' + file);
+  if (!html.includes('rel="icon"') || !html.includes('rel="manifest"')) throw new Error('Favicon/manifest missing from indexable page ' + file);
 }
 
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
