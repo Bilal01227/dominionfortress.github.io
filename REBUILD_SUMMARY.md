@@ -29,7 +29,7 @@ Final scope, authorization, exclusions, access, test windows, timeline and fee a
 - **8 created files**
 - **97 modified files**
 - **0 deleted files**
-- **105 total changed paths** including this summary file
+- **105 total changed paths** including this summary file. The branch currently contains five commits: one consolidated rebuild commit plus four follow-up QA corrections.
 
 Created pages and reference files:
 - `account-recovery/index.html` — retained legacy URL with `noindex, follow` retirement notice.
@@ -178,7 +178,7 @@ These are recommendations for later review, **not active rules**.
 | Private credentials | No new private credential was added. The existing public Supabase publishable client key remains in the intake form to preserve its current public client integration; it is not a service-role key. |
 | Existing infrastructure | `CNAME` unchanged; Supabase production read-only; no SQL migrations or Edge Function deployments |
 
-The repository validation script and updated GitHub Actions workflows are wired to run on the pull request. The PR workflow has not yet run at the time this file is authored; the branch is not deployed, so post-deployment HTTP 200 checks are reserved for the post-merge smoke workflow. Do not interpret repository file existence as proof that the deployed site has already served the new routes.
+The pull-request GitHub Actions run completed successfully on December 17, 2026. The `Site quality checks` workflow passed after QA corrections. It confirmed 27 indexable URLs, 65 noindex HTML routes, valid JSON-LD and no broken root-relative internal paths. The branch is not deployed, so deployed HTTP 200 checks remain reserved for the post-deployment smoke workflow. Do not interpret repository file existence as proof that the deployed site has already served the new routes.
 
 ## After the pull request is merged
 
