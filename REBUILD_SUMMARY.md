@@ -29,7 +29,7 @@ Final scope, authorization, exclusions, access, test windows, timeline and fee a
 - **8 created files**
 - **97 modified files**
 - **0 deleted files**
-- **105 total changed paths** including this summary file. The branch currently contains five commits: one consolidated rebuild commit plus four follow-up QA corrections.
+- **105 total changed paths** including this summary file. The branch contains one consolidated rebuild commit followed by focused QA and verification corrections.
 
 Created pages and reference files:
 - `account-recovery/index.html` — retained legacy URL with `noindex, follow` retirement notice.
