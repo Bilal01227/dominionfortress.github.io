@@ -103,10 +103,7 @@ window.__DF_SALES_MACHINE_BOOTED=true;
       if(/allow analytics|reject analytics|privacy choices|open navigation menu|close navigation menu/.test(normalizedLabel))return;
       const rawHref=a.getAttribute('href')||'';
       const href=a.href?safeHref(a.href):'';
-      if(a.href&&/whatsapp|wa\.me/i.test(a.href)){
-        track('whatsapp_click',{metadata:{label}});
-        return;
-      }
+      if(a.href&&/^mailto:/i.test(a.href)){track('email_click',{metadata:{label}});return;}
       if(a.href&&/domain-security-scanner|\/scan\//i.test(a.href)){
         track('scanner_cta_click',{metadata:{label}});
         return;

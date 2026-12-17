@@ -145,7 +145,7 @@ These are semantic query themes, not guaranteed-volume terms. Pull actual varian
 6. **Proof assets:** Publish sanitized, permission-cleared examples: before/after configuration, reproducible methodology, anonymized finding structure, benchmark definitions and implementation notes. Never imply a client case study without permission and evidence.
 7. **Topic clusters:** Link each commercial page to two or three relevant guides/tools and link each guide back to the service page. Use descriptive anchors and avoid sitewide exact-match anchor repetition.
 8. **International SEO by demand:** Start with countries visible in GSC. Create localized pages only when service availability, language, proof, local requirements and genuinely different search intent justify them. No fake offices or templated city doorway pages.
-9. **Conversion instrumentation:** Measure project-form starts/completions, qualified email clicks, WhatsApp clicks and tool-to-enquiry journeys. A traffic increase without qualified leads is not the business objective.
+9. **Conversion instrumentation:** Measure project-form starts/completions, qualified email clicks, contact clicks and tool-to-enquiry journeys. A traffic increase without qualified leads is not the business objective.
 10. **AI search visibility:** Keep pages crawlable, well-linked, factual, attributable and useful. Google's current guidance says ordinary SEO fundamentals apply; there is no special AI file or schema hack that guarantees AI Overviews inclusion.
 
 ## Reporting standard
