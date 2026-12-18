@@ -83,6 +83,7 @@
 ## Other services
 - [Cybersecurity](https://dominion-fortress.com/cybersecurity/)
 - [AI & automation](https://dominion-fortress.com/ai/)
+- [AI workflow automation](https://dominion-fortress.com/ai/workflow-automation/)
 - [Software development](https://dominion-fortress.com/development/)
 - [Data engineering](https://dominion-fortress.com/data/)
 - [Cloud & IT](https://dominion-fortress.com/it/)
