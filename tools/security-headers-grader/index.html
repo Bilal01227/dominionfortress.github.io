@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Security Headers Grader | Paste HTTP Headers</title>
+<meta name="description" content="Paste HTTP response headers locally for a transparent A–F grade and copy suggested fixes for CSP, HSTS and six other browser controls.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/tools/security-headers-grader/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Free Security Headers Grader | Paste HTTP Headers">
+<meta property="og:description" content="Paste HTTP response headers locally for a transparent A–F grade and copy suggested fixes for CSP, HSTS and six other browser controls.">
+<meta property="og:url" content="https://dominion-fortress.com/tools/security-headers-grader/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Security Headers Grader | Paste HTTP Headers">
+<meta name="twitter:description" content="Paste HTTP response headers locally for a transparent A–F grade and copy suggested fixes for CSP, HSTS and six other browser controls.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Free Security Headers Grader | Paste HTTP Headers","description":"Paste HTTP response headers locally for a transparent A–F grade and copy suggested fixes for CSP, HSTS and six other browser controls.","url":"https://dominion-fortress.com/tools/security-headers-grader/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Security headers grader","item":"https://dominion-fortress.com/tools/security-headers-grader/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does an A mean my app is secure?","acceptedAnswer":{"@type":"Answer","text":"No. It means eight pasted values met a simple baseline. The grader cannot examine your server, application code or the effectiveness of every directive."}},{"@type":"Question","name":"Are my headers saved?","acceptedAnswer":{"@type":"Answer","text":"No. The grader uses the text in this tab and does not persist it. Remove sensitive values before pasting."}}]},{"@type":"SoftwareApplication","name":"Security headers grader","url":"https://dominion-fortress.com/tools/security-headers-grader/","operatingSystem":"Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://dominion-fortress.com/#organization"}}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+<script src="/assets/local-tools.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Security headers grader</nav>
+<main id="main" class="reading">
+<p class="kicker">Free tool · $0 · In your browser</p><h1>Security headers grader</h1><p class="intro">Paste HTTP response headers locally for a transparent A–F grade and copy suggested fixes for CSP, HSTS and six other browser controls.</p><noscript><p>Enable JavaScript for calculations and copying. No input is sent to a server.</p></noscript><div class="well"><label for="raw">Paste one response’s headers without cookies, tokens or personal data</label><textarea rows="8" id="raw" autocomplete="off" spellcheck="false" placeholder="X-Content-Type-Options: nosniff"></textarea>
+<button class="btn" type="button" id="grade">Grade headers</button><h2 id="rating" aria-live="polite"></h2><pre id="review"></pre><h3>Suggested baseline headers</h3><pre id="fixes"></pre><button type="button" data-copy="fixes">Copy suggested headers</button><span class="copy-note" role="status"></span></div>
+<h2>How the grade works</h2><p>Each matching header earns one point. Eight gives A, seven B, six C, four or five D, three E and zero to two F. Repeated headers need manual interpretation. Report-only CSP earns no enforcement point.</p>
+<ul><li>HSTS requires a max-age of at least one year. Confirm reliable HTTPS before increasing it.</li><li>CSP needs a default source restricted to self or none, with no wildcard, unsafe-inline or unsafe-eval. This heuristic does not parse every directive.</li><li>Framing must use DENY or SAMEORIGIN. Content type requires nosniff. Referrer policy must be no-referrer, same-origin, strict-origin or strict-origin-when-cross-origin.</li><li>Permissions Policy disables camera, microphone and geolocation. COOP uses same-origin or same-origin-allow-popups. CORP uses same-origin or same-site.</li></ul><p>Adjust examples for embedding, OAuth popups, shared resources and hardware access. Test in staging before enforcing any changes.</p><section class="callout"><h2>Want a second opinion?</h2><p>Send a public domain you own and one question. The free 10-minute external check covers public signals only. A manual app review costs $149–$299 and takes 48–72 hours.</p><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Request Free 10-Min Manual Review</a><a href="/get-started/?offer=audit#project-form" class="btn secondary">Book 48-Hr Audit ($149–$299)</a></div><div class="direct"><a href="mailto:contact.dominionfortress@gmail.com?subject=Security%20headers%20grader">Email us ↗</a><a href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20have%20a%20question%20about%20Security%20headers%20grader.">WhatsApp ↗</a><a href="https://cal.com/dominion-fortress/discovery">Book a call ↗</a></div></section><section class="answers"><h2>Frequently asked questions</h2><details><summary>Does an A mean my app is secure?</summary><p>No. It means eight pasted values met a simple baseline. The grader cannot examine your server, application code or the effectiveness of every directive.</p></details><details><summary>Are my headers saved?</summary><p>No. The grader uses the text in this tab and does not persist it. Remove sensitive values before pasting.</p></details></section>
+<section class="group-block"><h2>Continue your review</h2><div class="tiles"><a class="stack-link" href="/insights/nextjs-app-router-security/">Next.js App Router security<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/nextjs-security-audit/">Next.js security audit<span aria-hidden="true">↗</span></a><a class="stack-link" href="/tools/csp-header-generator/">CSP header generator<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>

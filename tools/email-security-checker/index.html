@@ -1,4 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Email Security Checker | DF</title><meta name="description" content="Check public SPF, DMARC and MX records to identify common email-domain security and deliverability gaps."><meta name="robots" content="index,follow"><link rel="canonical" href="https://dominion-fortress.com/tools/email-security-checker/"><link rel="icon" href="/Dominion%20Fortress%20Logo.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dominion Fortress Email Security Checker","applicationCategory":"SecurityApplication","url":"https://dominion-fortress.com/tools/email-security-checker/"}</script><style>body{margin:0;background:#080d14;color:#f8fafc;font:16px/1.65 system-ui;max-width:950px;margin:auto;padding:40px 22px}a{color:#38bdf8}h1{font-size:clamp(38px,7vw,68px);line-height:1.05}.box{background:#101925;border:1px solid #263449;border-radius:16px;padding:25px;margin:25px 0}input{width:100%;box-sizing:border-box;padding:15px;background:#0b121c;border:1px solid #334155;border-radius:9px;color:#fff}button{margin-top:10px;padding:14px 20px;background:#0ea5e9;border:0;border-radius:9px;color:#fff;font-weight:800}.score{font-size:58px;font-weight:900;color:#38bdf8}.finding{padding:12px;border-bottom:1px solid #263449}.muted{color:#9eacc0}</style><link rel="stylesheet" href="/assets/df-experience.css?v=20261207"><script src="/assets/df-experience.js?v=20261207" defer></script>
-    <link rel="manifest" href="/site.webmanifest">
-    <script src="/assets/sales-machine.js?v=20261207" defer></script>
-</head><body><p><a href="/">DOMINION FORTRESS</a> · <a href="/tools/">TOOLS</a></p><h1>Email Security Checker</h1><p class="muted">Check public SPF, DMARC and MX signals for a domain. This helps identify common email-domain configuration gaps; it is not an email penetration test.</p><div class="box"><input id="d" placeholder="example.com"><button id="b">Check email security</button><div id="o"></div></div><h2>Why SPF and DMARC matter</h2><p>SPF and DMARC are public DNS signals used in email authentication. A missing or weak policy can make domain email governance harder and increase spoofing risk. The scanner reports what is publicly observable.</p><p><a href="/get-started/?service=Cybersecurity%20%26%20Penetration%20Testing">Need help fixing domain email security? →</a></p><script>const o=document.getElementById('o'),esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));b.onclick=async()=>{let domain=d.value.trim();if(!domain)return;o.innerHTML='<p class="muted">Querying public DNS…</p>';try{const r=await fetch('https://qowjbytxepdkmatvidcj.supabase.co/functions/v1/public-domain-scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain})});const x=await r.json();if(!r.ok)throw Error(x.error||'Scan failed');const e=x.result.checks.email_security,n=x.result.checks.dns;o.innerHTML='<h2>Result</h2><div class="score">'+x.score+'/100</div><div class="finding">SPF: '+(e.spf?'✓ detected':'⚠ not detected')+'</div><div class="finding">DMARC: '+(e.dmarc?'✓ detected':'⚠ not detected')+'</div><div class="finding">MX records: '+n.mx.length+'</div>'+(x.report_id?'<p><a href="/tools/report/?id='+encodeURIComponent(x.report_id)+'">Share report URL ↗</a> · <button type="button" onclick="window.print()">Print / Save PDF</button></p>':'')}catch(e){o.innerHTML='<p>Check failed: '+esc(e.message)+'</p>'}}</script><section class="box"><h2>How to interpret the results</h2><p><strong>SPF</strong> identifies which mail systems are permitted to send messages for a domain. A record should be reviewed against the organisation's actual senders; adding multiple SPF records or exceeding DNS lookup limits can create failures.</p><p><strong>DMARC</strong> tells receiving systems how to handle messages that fail domain-alignment checks and can provide reporting. A policy of <code>p=none</code> is useful for observation but does not request quarantine or rejection. Moving to enforcement should follow sender inventory and report review.</p><p><strong>MX</strong> records identify the mail exchangers for a domain. Their presence alone does not prove that mailboxes, authentication or delivery are configured correctly.</p><h2>What this checker cannot prove</h2><p>This is a public DNS check, not a mailbox compromise investigation, phishing simulation, mail-server penetration test or deliverability guarantee. It cannot inspect private tenant settings, message content, mailbox access controls or every third-party sender. DNS propagation and resolver differences can also affect results.</p><h2>Recommended next steps</h2><ol><li>Inventory every legitimate sender, including website forms, CRM, billing and marketing platforms.</li><li>Consolidate SPF into one valid record and confirm all authorised senders are included.</li><li>Publish DMARC reporting and review alignment failures before enforcing a stricter policy.</li><li>Confirm DKIM signing for each sending service and remove obsolete DNS entries.</li><li>Retest after DNS changes and monitor reports over a representative sending period.</li></ol><p>For a wider review, see <a href="/cybersecurity/">cybersecurity services</a> or <a href="/get-started/?service=Cybersecurity%20%26%20Penetration%20Testing">request a scoped assessment</a>. Only test domains you own or are authorised to administer.</p></section></body></html>
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Email Security Checker | SPF, DMARC &amp; MX</title>
+<meta name="description" content="Review public SPF, DMARC and mail routing signals. Get a free starting point for documenting domain email configuration.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/tools/email-security-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Free Email Security Checker | SPF, DMARC &amp; MX">
+<meta property="og:description" content="Review public SPF, DMARC and mail routing signals. Get a free starting point for documenting domain email configuration.">
+<meta property="og:url" content="https://dominion-fortress.com/tools/email-security-checker/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Email Security Checker | SPF, DMARC &amp; MX">
+<meta name="twitter:description" content="Review public SPF, DMARC and mail routing signals. Get a free starting point for documenting domain email configuration.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Free Email Security Checker | SPF, DMARC & MX","description":"Review public SPF, DMARC and mail routing signals. Get a free starting point for documenting domain email configuration.","url":"https://dominion-fortress.com/tools/email-security-checker/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Email security checker","item":"https://dominion-fortress.com/tools/email-security-checker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a detected SPF record prove mail delivery?","acceptedAnswer":{"@type":"Answer","text":"No. You still need to verify sending services, alignment and delivery using your own mail provider. The checker cannot inspect your inbox."}},{"@type":"Question","name":"What if the hosted email security checker is unavailable?","acceptedAnswer":{"@type":"Answer","text":"Try again later or use the manual review link. A failed request produces no finding about your website."}}]},{"@type":"SoftwareApplication","name":"Email security checker","url":"https://dominion-fortress.com/tools/email-security-checker/","operatingSystem":"Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://dominion-fortress.com/#organization"}}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+<script src="/assets/public-checks.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Email security checker</nav>
+<main id="main" class="reading">
+<p class="kicker">Free tool · $0 · Public signals</p><h1>Email security checker</h1><p class="intro">Review public SPF, DMARC and mail routing signals. Get a free starting point for documenting domain email configuration.</p><p>Use only a public domain you own or have permission to check. The existing hosted service receives your input. Do not include private paths, query tokens or credentials.</p>
+  <div class="well"><form id="public-tool"><label for="address">Domain name</label><input id="address" required type="text" maxlength="500" placeholder="example.com"><button type="submit" class="btn">Run free check</button></form><noscript>Use the manual review link below if JavaScript is unavailable.</noscript><p id="status" role="status"></p><div id="result" data-mode="email"></div></div><h2>How to interpret this check</h2><p>Compare the listed MX records with your mail host. Review SPF senders and your DMARC policy with the person managing mail delivery before making DNS changes.</p><section class="callout"><h2>Want a second opinion?</h2><p>Send a public domain you own and one question. The free 10-minute external check covers public signals only. A manual app review costs $149–$299 and takes 48–72 hours.</p><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Request Free 10-Min Manual Review</a><a href="/get-started/?offer=audit#project-form" class="btn secondary">Book 48-Hr Audit ($149–$299)</a></div><div class="direct"><a href="mailto:contact.dominionfortress@gmail.com?subject=Email%20security%20checker">Email us ↗</a><a href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20have%20a%20question%20about%20Email%20security%20checker.">WhatsApp ↗</a><a href="https://cal.com/dominion-fortress/discovery">Book a call ↗</a></div></section><section class="answers"><h2>Frequently asked questions</h2><details><summary>Does a detected SPF record prove mail delivery?</summary><p>No. You still need to verify sending services, alignment and delivery using your own mail provider. The checker cannot inspect your inbox.</p></details><details><summary>What if the hosted email security checker is unavailable?</summary><p>Try again later or use the manual review link. A failed request produces no finding about your website.</p></details></section>
+<section class="group-block"><h2>Continue your review</h2><div class="tiles"><a class="stack-link" href="/insights/vendor-security-questionnaire-without-soc-2/">Vendor questionnaires<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/api-web-vapt/">Web app &amp; API VAPT<span aria-hidden="true">↗</span></a><a class="stack-link" href="/tools/domain-security-scanner/">Domain security scanner<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>

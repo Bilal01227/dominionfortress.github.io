@@ -1,4 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Website Audit & Crawler | SEO, AI & Security | Dominion Fortress</title><meta name="description" content="Run a public website audit for SEO, technical quality, structured data, headings, links, image accessibility and security signals."><meta name="robots" content="index,follow"><link rel="canonical" href="https://dominion-fortress.com/tools/website-audit/"><link rel="icon" href="/Dominion%20Fortress%20Logo.jpg"><style>body{margin:0;background:#080d14;color:#f8fafc;font:16px/1.65 system-ui;max-width:900px;margin:auto;padding:50px 22px}a{color:#38bdf8}h1{font-size:clamp(38px,7vw,68px);line-height:1.05}.box{border:1px solid #263449;background:#101925;border-radius:14px;padding:25px;margin-top:28px}input{width:100%;box-sizing:border-box;padding:15px;border-radius:8px;border:1px solid #334155;background:#0b111b;color:white;margin:8px 0 14px}button{padding:14px 20px;border:0;border-radius:8px;background:#0ea5e9;color:white;font-weight:700}.score{font-size:50px;font-weight:800;color:#38bdf8}.finding{padding:12px;border-bottom:1px solid #263449}.muted{color:#9eacc0}</style><link rel="stylesheet" href="/assets/df-experience.css?v=20261207"><script src="/assets/df-experience.js?v=20261207" defer></script>
-    <link rel="manifest" href="/site.webmanifest">
-    <script src="/assets/sales-machine.js?v=20261207" defer></script>
-</head><body><p><a href="/">DOMINION FORTRESS</a> · <a href="/tools/">TOOLS</a></p><h1>Website Audit & Public Crawler</h1><p class="muted">Analyze public HTML pages for practical SEO, AI-search and technical signals. This crawler only requests public HTTP(S) pages and does not attempt exploitation.</p><div class="box"><label for="url">Website URL</label><input id="url" placeholder="https://example.com"><button id="run">Run free audit</button><div id="out"></div></div><script>const out=document.getElementById('out');document.getElementById('run').onclick=async()=>{const url=document.getElementById('url').value.trim();if(!url)return;out.innerHTML='<p class="muted">Crawling public pages…</p>';try{const r=await fetch('https://qowjbytxepdkmatvidcj.supabase.co/functions/v1/website-audit-v4',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,max_pages:8})});const d=await r.json();if(!r.ok)throw Error(d.error||'Audit failed');const x=d.result;out.innerHTML='<h2>Website score</h2><div class="score">'+x.score+'/100</div><p>'+x.pages_scanned+' public pages scanned.</p>'+x.pages.map(p=>'<div class="finding"><b>'+escapeHtml(p.title||p.url)+'</b><br>H1: '+p.h1_count+' · Words: '+p.word_count+' · Images without alt: '+p.images_without_alt+' · JSON-LD: '+p.jsonld_blocks+' · HSTS: '+(p.headers?.hsts?'Yes':'No')+'</div>').join('')+'<p><a href="/get-started/?service=SEO%20%2F%20AEO%20%2F%20GEO">Want us to fix the findings? Start a project →</a></p>'}catch(e){out.innerHTML='<p>Audit error: '+escapeHtml(e.message)+'</p>'}};function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}</script></body></html>
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Website Audit | Crawl Public Pages</title>
+<meta name="description" content="Review up to eight public pages for titles, H1s, missing image text, structured data and HSTS. Start a free website audit without credentials.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/tools/website-audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Free Website Audit | Crawl Public Pages">
+<meta property="og:description" content="Review up to eight public pages for titles, H1s, missing image text, structured data and HSTS. Start a free website audit without credentials.">
+<meta property="og:url" content="https://dominion-fortress.com/tools/website-audit/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Website Audit | Crawl Public Pages">
+<meta name="twitter:description" content="Review up to eight public pages for titles, H1s, missing image text, structured data and HSTS. Start a free website audit without credentials.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Free Website Audit | Crawl Public Pages","description":"Review up to eight public pages for titles, H1s, missing image text, structured data and HSTS. Start a free website audit without credentials.","url":"https://dominion-fortress.com/tools/website-audit/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Website audit","item":"https://dominion-fortress.com/tools/website-audit/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a complete website crawl?","acceptedAnswer":{"@type":"Answer","text":"No. The eight-page sample is a starting point. Use your own inventory to check important landing pages outside that sample."}},{"@type":"Question","name":"What if the hosted website audit is unavailable?","acceptedAnswer":{"@type":"Answer","text":"Try again later or use the manual review link. A failed request produces no finding about your website."}}]},{"@type":"SoftwareApplication","name":"Website audit","url":"https://dominion-fortress.com/tools/website-audit/","operatingSystem":"Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://dominion-fortress.com/#organization"}}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+<script src="/assets/public-checks.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Website audit</nav>
+<main id="main" class="reading">
+<p class="kicker">Free tool · $0 · Public signals</p><h1>Website audit</h1><p class="intro">Review up to eight public pages for titles, H1s, missing image text, structured data and HSTS. Start a free website audit without credentials.</p><p>Use only a public domain you own or have permission to check. The existing hosted service receives your input. Do not include private paths, query tokens or credentials.</p>
+  <div class="well"><form id="public-tool"><label for="address">Website URL</label><input id="address" required type="url" maxlength="500" placeholder="https://example.com"><button type="submit" class="btn">Run free check</button></form><noscript>Use the manual review link below if JavaScript is unavailable.</noscript><p id="status" role="status"></p><div id="result" data-mode="website"></div></div><h2>How to interpret this check</h2><p>Compare important page headings and structured data with the text visible to visitors. Missing alternative text matters most on informative images. A decorative image may correctly use an empty description.</p><section class="callout"><h2>Want a second opinion?</h2><p>Send a public domain you own and one question. The free 10-minute external check covers public signals only. A manual app review costs $149–$299 and takes 48–72 hours.</p><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Request Free 10-Min Manual Review</a><a href="/get-started/?offer=audit#project-form" class="btn secondary">Book 48-Hr Audit ($149–$299)</a></div><div class="direct"><a href="mailto:contact.dominionfortress@gmail.com?subject=Website%20audit">Email us ↗</a><a href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20have%20a%20question%20about%20Website%20audit.">WhatsApp ↗</a><a href="https://cal.com/dominion-fortress/discovery">Book a call ↗</a></div></section><section class="answers"><h2>Frequently asked questions</h2><details><summary>Is this a complete website crawl?</summary><p>No. The eight-page sample is a starting point. Use your own inventory to check important landing pages outside that sample.</p></details><details><summary>What if the hosted website audit is unavailable?</summary><p>Try again later or use the manual review link. A failed request produces no finding about your website.</p></details></section>
+<section class="group-block"><h2>Continue your review</h2><div class="tiles"><a class="stack-link" href="/insights/technical-seo-audit-checklist/">Technical SEO checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/nextjs-security-audit/">Next.js security audit<span aria-hidden="true">↗</span></a><a class="stack-link" href="/tools/seo-audit/">SEO audit<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a><a class="stack-link" href="/growth/technical-seo/">Technical SEO services<span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>
