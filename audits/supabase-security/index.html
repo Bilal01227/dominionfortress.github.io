@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supabase Security Audit | RLS, Storage &amp; Auth Review</title>
+<meta name="description" content="Check Supabase RLS, private buckets, JWTs and database functions in 48–72 hours. Fixed $149–$299 with fix snippets and a 14-day sprint credit.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/audits/supabase-security/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Supabase Security Audit | RLS, Storage &amp; Auth Review">
+<meta property="og:description" content="Check Supabase RLS, private buckets, JWTs and database functions in 48–72 hours. Fixed $149–$299 with fix snippets and a 14-day sprint credit.">
+<meta property="og:url" content="https://dominion-fortress.com/audits/supabase-security/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Supabase Security Audit | RLS, Storage &amp; Auth Review">
+<meta name="twitter:description" content="Check Supabase RLS, private buckets, JWTs and database functions in 48–72 hours. Fixed $149–$299 with fix snippets and a 14-day sprint credit.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Supabase Security Audit | RLS, Storage & Auth Review","description":"Check Supabase RLS, private buckets, JWTs and database functions in 48–72 hours. Fixed $149–$299 with fix snippets and a 14-day sprint credit.","url":"https://dominion-fortress.com/audits/supabase-security/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Compare audits","item":"https://dominion-fortress.com/audits/"},{"@type":"ListItem","position":3,"name":"Supabase security","item":"https://dominion-fortress.com/audits/supabase-security/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is seeing a public anon key a finding?","acceptedAnswer":{"@type":"Answer","text":"No. The key identifies a public client. We assess what grants and policies allow that client to do and whether any privileged key crossed into the frontend."}},{"@type":"Question","name":"Can a private bucket still expose documents?","acceptedAnswer":{"@type":"Answer","text":"Yes. An overly broad object policy or a long-lived signed link can grant more access than intended. We include the issuing service as well as the bucket."}},{"@type":"Question","name":"Does enabling RLS cover every call?","acceptedAnswer":{"@type":"Answer","text":"No. Privileged server clients, database owners and certain functions can operate under different permissions. They need a separate decision about the caller."}}]},{"@type":"Service","name":"Supabase security audit","description":"Check Supabase RLS, private buckets, JWTs and database functions in 48–72 hours. Fixed $149–$299 with fix snippets and a 14-day sprint credit.","provider":{"@id":"https://dominion-fortress.com/#organization"},"url":"https://dominion-fortress.com/audits/supabase-security/","areaServed":"Worldwide","offers":{"@type":"AggregateOffer","name":"AI-Built / Supabase Security Audit","url":"https://dominion-fortress.com/get-started/?offer=audit#project-form","priceCurrency":"USD","lowPrice":"149","highPrice":"299"}}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/audits/">Compare audits</a><span aria-hidden="true">/</span>Supabase security</nav>
+<main id="main" class="reading">
+<p class="kicker">$149–$299 fixed · 48–72 hours</p><h1>Supabase security audit</h1><p class="intro">A signed-in customer should see only the records their membership allows. We trace one sensitive workflow across Postgres, Storage and the code that can bypass ordinary row checks.</p>
+ <div class="actions"><a href="/get-started/?offer=audit&amp;stack=supabase#project-form" class="btn">Request this audit</a><a href="/get-started/?offer=free#project-form" class="btn secondary">Get Free Check</a></div><div class="direct"><a href="mailto:contact.dominionfortress@gmail.com?subject=Supabase%20security%20audit">Email us ↗</a><a href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20have%20a%20question%20about%20Supabase%20security%20audit.">WhatsApp ↗</a><a href="https://cal.com/dominion-fortress/discovery">Book a call ↗</a></div>
+ <h2>Who can reach a tenant’s data?</h2><div class="scroll" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th scope="col">Area</th><th scope="col">What we review</th><th scope="col">What you receive</th></tr></thead><tbody><tr><td>Tables and views</td><td>Compare grants and RLS for anon, authenticated members and administrative jobs.</td><td>A role-by-operation matrix for the selected tables.</td></tr><tr><td>Membership</td><td>Check how changes to organization membership affect reads and writes.</td><td>Expected outcomes before and after removal.</td></tr><tr><td>Functions</td><td>Review SECURITY DEFINER ownership, search path and EXECUTE privileges.</td><td>Which operations should run with caller privileges.</td></tr><tr><td>Storage</td><td>Map private bucket reads, object ownership and signed URL expiry.</td><td>Suggested object policies and link lifetime.</td></tr><tr><td>Edge Functions</td><td>Review JWT validation and any privileged service_role access.</td><td>A boundary for user calls, secrets and background jobs.</td></tr></tbody></table></div>
+ <h2>Example fix for a shared invoice table</h2><p>An invoice editor may check the old organization on update and neglect the new one. The recommended change is to constrain both the existing row and the proposed row to a verified membership. If moving invoices is never allowed, remove ordinary write access to the organization column as well. A policy that allows membership in both workspaces cannot enforce immutability on its own.</p><p>We would document a positive case for an editor changing a description and a negative case for an organization change. The same report flags any view or privileged function that could return invoices without the intended filter. These are illustrative acceptance criteria, not findings about your app.</p>
+ <p>Start with <a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a> or read <a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>.</p>
+ <h2>Prepare a permissions map</h2><p>List the schemas exposed through your Data API and name the source of truth for membership. Mark the difference between project staff and customer administrators. A customer admin generally needs authority over one workspace, while the service managing the whole product needs a different, restricted path. Include invite acceptance and removal if they change that distinction.</p><p>Bring a sanitized migration and a short account lifecycle. Explain whether the product supports simultaneous memberships or guest links. We can focus on database policy where that is the main risk, or agree a smaller end-to-end flow if an Edge Function and a private document are equally important.</p>
+ <section class="callout"><h2>Scope, price and handover</h2><strong>$149–$299 fixed · 48–72 hours</strong><p>The AI-Built / Supabase Security Audit includes a prioritized report with fix snippets and an optional walkthrough. The 48–72 hour review begins once access and scope are confirmed. 100% of the audit fee is credited toward a Fix Sprint within 14 days. A $600–$1,500 sprint covers agreed Critical and High fixes, retesting and a v2 verification report.</p><p>Fixed USD pricing. Written authorization (Rules of Engagement) confirmed before active testing. Async worldwide delivery across US, UK, EU, GCC, and global time zones.</p>
+ <div class="actions"><a href="/get-started/?offer=audit&amp;stack=supabase#project-form" class="btn">Send a project brief</a><a href="/sample-security-assessment/">Sample report</a><a href="/audits/">Compare audits</a></div></section><section class="answers"><h2>Frequently asked questions</h2><details><summary>Is seeing a public anon key a finding?</summary><p>No. The key identifies a public client. We assess what grants and policies allow that client to do and whether any privileged key crossed into the frontend.</p></details><details><summary>Can a private bucket still expose documents?</summary><p>Yes. An overly broad object policy or a long-lived signed link can grant more access than intended. We include the issuing service as well as the bucket.</p></details><details><summary>Does enabling RLS cover every call?</summary><p>No. Privileged server clients, database owners and certain functions can operate under different permissions. They need a separate decision about the caller.</p></details></section>
+<section class="group-block"><h2>Tools, guides and related audits</h2><div class="tiles"><a class="stack-link" href="/tools/supabase-rls-checklist/">Supabase RLS checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/tools/api-security-checklist/">API security checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/supabase-rls-policies/">Multi-tenant RLS policies<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/supabase-storage-security/">Private Supabase Storage<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/supabase-edge-functions-security/">Edge Function security<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/lovable-security-audit/">Lovable security audit<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/nextjs-security-audit/">Next.js security audit<span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+<div class="mobile-check" hidden><a href="/get-started/?offer=free#project-form">Get Free Check</a><a href="https://wa.me/447352407926">WhatsApp</a></div>
+</body>
+</html>

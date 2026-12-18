@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next.js Security Audit | App Router &amp; Server Actions</title>
+<meta name="description" content="Review Next.js Server Actions, sessions, public variables, Route Handlers and CSP. A focused SaaS audit costs $149–$299 with a 48–72 hour review.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/audits/nextjs-security-audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Next.js Security Audit | App Router &amp; Server Actions">
+<meta property="og:description" content="Review Next.js Server Actions, sessions, public variables, Route Handlers and CSP. A focused SaaS audit costs $149–$299 with a 48–72 hour review.">
+<meta property="og:url" content="https://dominion-fortress.com/audits/nextjs-security-audit/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Next.js Security Audit | App Router &amp; Server Actions">
+<meta name="twitter:description" content="Review Next.js Server Actions, sessions, public variables, Route Handlers and CSP. A focused SaaS audit costs $149–$299 with a 48–72 hour review.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Next.js Security Audit | App Router & Server Actions","description":"Review Next.js Server Actions, sessions, public variables, Route Handlers and CSP. A focused SaaS audit costs $149–$299 with a 48–72 hour review.","url":"https://dominion-fortress.com/audits/nextjs-security-audit/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Compare audits","item":"https://dominion-fortress.com/audits/"},{"@type":"ListItem","position":3,"name":"Next.js security audit","item":"https://dominion-fortress.com/audits/nextjs-security-audit/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will middleware alone protect a Server Action?","acceptedAnswer":{"@type":"Answer","text":"Treat every Server Action as its own entry point. Check identity and resource permission at the point of work even when the enclosing page already did so."}},{"@type":"Question","name":"Can I keep static pages with a nonce policy?","acceptedAnswer":{"@type":"Answer","text":"Per-request nonces need request-time rendering. For static content consider hashes or external files and plan the app and marketing routes separately."}},{"@type":"Question","name":"Do you check data sent to Client Components?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the selected workflow crosses that boundary. We look for extra fields and recommend a smaller response with just the data the component uses."}}]},{"@type":"Service","name":"Next.js App Router security audit","description":"Review Next.js Server Actions, sessions, public variables, Route Handlers and CSP. A focused SaaS audit costs $149–$299 with a 48–72 hour review.","provider":{"@id":"https://dominion-fortress.com/#organization"},"url":"https://dominion-fortress.com/audits/nextjs-security-audit/","areaServed":"Worldwide","offers":{"@type":"AggregateOffer","name":"AI-Built / Supabase Security Audit","url":"https://dominion-fortress.com/get-started/?offer=audit#project-form","priceCurrency":"USD","lowPrice":"149","highPrice":"299"}}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/audits/">Compare audits</a><span aria-hidden="true">/</span>Next.js security audit</nav>
+<main id="main" class="reading">
+<p class="kicker">$149–$299 fixed · 48–72 hours</p><h1>Next.js App Router security audit</h1><p class="intro">A protected layout can still sit above a sensitive action with no permission check of its own. We review where your Next.js app decides who can read, mutate and cache customer data.</p>
+ <div class="actions"><a href="/get-started/?offer=audit&amp;stack=nextjs#project-form" class="btn">Request this audit</a><a href="/get-started/?offer=free#project-form" class="btn secondary">Get Free Check</a></div><div class="direct"><a href="mailto:contact.dominionfortress@gmail.com?subject=Next.js%20App%20Router%20security%20audit">Email us ↗</a><a href="https://wa.me/447352407926?text=Hello%20Dominion%20Fortress%2C%20I%20have%20a%20question%20about%20Next.js%20App%20Router%20security%20audit.">WhatsApp ↗</a><a href="https://cal.com/dominion-fortress/discovery">Book a call ↗</a></div>
+ <h2>Map the server entry points</h2><div class="scroll" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th scope="col">Area</th><th scope="col">What we review</th><th scope="col">What you receive</th></tr></thead><tbody><tr><td>Server Actions</td><td>Trace the current session, resource lookup and role decision at mutation time.</td><td>A permission rule close to the write.</td></tr><tr><td>Route Handlers</td><td>Review authentication, request limits and response fields.</td><td>Controls for expensive work and private responses.</td></tr><tr><td>Middleware or Proxy</td><td>Identify decisions that depend entirely on a route matcher.</td><td>Required checks when the navigation guard is skipped.</td></tr><tr><td>Build and rendering</td><td>Review NEXT_PUBLIC_ variables, serialized props and cache scope.</td><td>A minimal data object for the client.</td></tr><tr><td>Browser boundary</td><td>Review CSRF protections, safe rendering against XSS and CSP rollout.</td><td>A staged policy and browser regression plan.</td></tr></tbody></table></div>
+ <h2>A safer billing settings action</h2><p>Suppose a settings page hides the Save button for viewers. Its Server Action accepts a workspace identifier and a billing email. Before it writes anything, the action should read a trusted session, validate the address and verify the user’s billing authority for that specific workspace. The data operation should preserve the tenant condition through to the update.</p><p>The response needs only the status and fields the page displays. Avoid sending the full workspace record or provider credentials to a Client Component. The review can specify how to revalidate affected data after the change and what should happen when a session has expired between opening the page and pressing Save.</p>
+ <p>Start with <a href="/tools/csp-header-generator/">CSP header generator</a> or read <a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>.</p>
+ <h2>Send a route inventory, not credentials</h2><p>Tell us your Next.js version, deployment model, auth library and whether caching decisions are made by the framework, a CDN or both. Point to one sensitive page and the actions that change its data. Note which callbacks accept external providers and whether any pages must be embedded in another product.</p><p>For a static export, server-side controls may live in a separate service. We will identify that dependency before agreeing the scope. If the work is primarily a content policy change, include your payment, analytics and font providers so the review can prioritize essential integrations and staged browser testing.</p>
+ <section class="callout"><h2>Scope, price and handover</h2><strong>$149–$299 fixed · 48–72 hours</strong><p>The AI-Built / Supabase Security Audit includes a prioritized report with fix snippets and an optional walkthrough. The 48–72 hour review begins once access and scope are confirmed. 100% of the audit fee is credited toward a Fix Sprint within 14 days. A $600–$1,500 sprint covers agreed Critical and High fixes, retesting and a v2 verification report.</p><p>Fixed USD pricing. Written authorization (Rules of Engagement) confirmed before active testing. Async worldwide delivery across US, UK, EU, GCC, and global time zones.</p>
+ <div class="actions"><a href="/get-started/?offer=audit&amp;stack=nextjs#project-form" class="btn">Send a project brief</a><a href="/sample-security-assessment/">Sample report</a><a href="/audits/">Compare audits</a></div></section><section class="answers"><h2>Frequently asked questions</h2><details><summary>Will middleware alone protect a Server Action?</summary><p>Treat every Server Action as its own entry point. Check identity and resource permission at the point of work even when the enclosing page already did so.</p></details><details><summary>Can I keep static pages with a nonce policy?</summary><p>Per-request nonces need request-time rendering. For static content consider hashes or external files and plan the app and marketing routes separately.</p></details><details><summary>Do you check data sent to Client Components?</summary><p>Yes, when the selected workflow crosses that boundary. We look for extra fields and recommend a smaller response with just the data the component uses.</p></details></section>
+<section class="group-block"><h2>Tools, guides and related audits</h2><div class="tiles"><a class="stack-link" href="/tools/csp-header-generator/">CSP header generator<span aria-hidden="true">↗</span></a><a class="stack-link" href="/tools/security-headers-grader/">Security headers grader<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/nextjs-app-router-security/">Next.js App Router security<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/supabase-anon-vs-service-role/">Supabase keys explained<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/api-web-vapt/">Web app &amp; API VAPT<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/supabase-security/">Supabase security<span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+<div class="mobile-check" hidden><a href="/get-started/?offer=free#project-form">Get Free Check</a><a href="https://wa.me/447352407926">WhatsApp</a></div>
+</body>
+</html>
