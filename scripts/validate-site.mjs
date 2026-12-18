@@ -64,7 +64,7 @@ const pagesMissingRuntime = htmlFiles.filter(file => {
 });
 if (pagesMissingRuntime.length) throw new Error('Pages missing shared runtime: ' + pagesMissingRuntime.join(', '));
 const sourceFiles = files.filter(file => /\.(html|js|txt|xml)$/i.test(file));
-const legacyEmails = ['contact' + '@' + 'dominionfortress.com', 'contact.dominionfortress' + '@' + 'gmail.com', 'www.bilalanwar01' + '@' + 'gmail.com'];
+const legacyEmails = ['contact' + '@' + 'dominionfortress.com', 'contact' + '@' + 'dominion-fortress.com', 'www.bilalanwar01' + '@' + 'gmail.com'];
 const oldEmailFiles = sourceFiles.filter(file => { const content = fs.readFileSync(path.join(root, file), 'utf8'); return legacyEmails.some(email => content.includes(email)); });
 if (oldEmailFiles.length) throw new Error('Old contact email found in: ' + oldEmailFiles.join(', '));
 const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
@@ -102,7 +102,7 @@ for (const required of ['id="project-form"', 'privacy_acknowledged', 'capture-sa
   if (!intake.includes(required)) throw new Error('Project intake is missing a required working-flow element: ' + required);
 }
 const sharedJs = fs.readFileSync(path.join(root, 'assets/df-experience.js'), 'utf8');
-if (!sharedJs.includes('contact@dominion-fortress.com')) throw new Error('Verified contact email missing from shared experience script.');
+if (sharedJs.includes('.innerHTML')) throw new Error('Use safe DOM updates for shared controls.');
 
 let checkedInlineScripts = 0;
 for (const file of htmlFiles) {

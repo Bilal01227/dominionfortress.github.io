@@ -1,3 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Illustrative AI Security Audit Summary | Dominion Fortress</title><meta name="description" content="Review an illustrative AI security audit deliverable covering prompt injection, retrieval isolation, tool permissions and release controls."><meta name="robots" content="index,follow"><link rel="canonical" href="https://dominion-fortress.com/sample-ai-security-audit/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Illustrative AI Security Audit Summary","url":"https://dominion-fortress.com/sample-ai-security-audit/","description":"Fictional example only; not a client engagement or actual security finding."}</script><link rel="stylesheet" href="/assets/df-experience.css?v=20261207"><link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg"><link rel="manifest" href="/site.webmanifest"><script src="/assets/df-experience.js?v=20261207" defer></script>
-    <script src="/assets/sales-machine.js?v=20261207" defer></script>
-</head><body><main><p><a href="/">DOMINION FORTRESS</a> / Illustrative Deliverable</p><h1>Illustrative AI security audit summary</h1><p><strong>Fictional sample only.</strong> This document is an invented demonstration using a fictional product called Northstar Assist. It is not a customer report, certification or evidence of a completed engagement.</p><h2>Executive summary</h2><p>The hypothetical review examines an internal knowledge assistant using retrieval-augmented generation and three tools: document search, ticket creation and a read-only CRM lookup. The example objective is to identify whether retrieved content or model output can cross tenant boundaries or initiate actions without appropriate authorization.</p><h2>Illustrative scope</h2><ul><li>Web chat interface and application API.</li><li>RAG retrieval service and tenant metadata filters.</li><li>Tool registry and authorization middleware.</li><li>Prompt templates, output validation and security logging.</li></ul><h2>Example observations</h2><article><h3>AI-01 — Tenant filter enforced only in prompt instructions</h3><p><strong>Illustrative severity:</strong> High, subject to validation.</p><p><strong>Evidence:</strong> In this fictional scenario, a retrieval request accepts a tenant identifier from client input and does not independently verify membership in the API layer.</p><p><strong>Impact:</strong> A malicious user may attempt to retrieve content belonging to another organization.</p><p><strong>Recommendation:</strong> Derive tenant identity from the authenticated session, enforce membership server-side, and apply database policies to every retrieval source. Add cross-tenant negative tests.</p></article><article><h3>AI-02 — Agent tool has broader permissions than the workflow requires</h3><p><strong>Illustrative severity:</strong> Medium.</p><p><strong>Evidence:</strong> The hypothetical assistant uses a shared integration token for read and write operations although the demonstrated workflow requires read-only access.</p><p><strong>Recommendation:</strong> Split credentials, reduce scopes, validate each operation in trusted code and require human approval for consequential changes.</p></article><h2>Example risk register</h2><table><thead><tr><th>Area</th><th>Illustrative status</th><th>Suggested owner</th></tr></thead><tbody><tr><td>Tenant isolation</td><td>Needs server-side enforcement</td><td>Backend engineering</td></tr><tr><td>Tool permissions</td><td>Over-broad integration scope</td><td>Platform owner</td></tr><tr><td>Prompt injection</td><td>Requires adversarial test coverage</td><td>AI engineering</td></tr><tr><td>Logging</td><td>Redaction and retention review</td><td>Security operations</td></tr></tbody></table><h2>Example remediation and retest plan</h2><ol><li>Bind tenant context to verified identity and membership.</li><li>Restrict retrieval queries to authorized documents and validate citations.</li><li>Separate read-only and write-capable tool credentials.</li><li>Add deterministic approval and audit controls for side effects.</li><li>Retest direct and indirect prompt injection, cross-tenant access and tool misuse.</li></ol><h2>Report limitations</h2><p>This is a fictional report structure. No real system was tested, no client evidence is shown and no actual vulnerability is claimed. A real engagement requires written authorization, a defined architecture, agreed test boundaries and secure evidence handling.</p><p><a class="btn" href="/get-started/?service=AI%20Security">Discuss an AI security review →</a></p></main></body></html>
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illustrative AI Security Audit Summary</title>
+<meta name="description" content="Review an illustrative AI security audit deliverable covering prompt injection, retrieval isolation, tool permissions and release controls.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/sample-ai-security-audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Illustrative AI Security Audit Summary">
+<meta property="og:description" content="Review an illustrative AI security audit deliverable covering prompt injection, retrieval isolation, tool permissions and release controls.">
+<meta property="og:url" content="https://dominion-fortress.com/sample-ai-security-audit/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Illustrative AI Security Audit Summary">
+<meta name="twitter:description" content="Review an illustrative AI security audit deliverable covering prompt injection, retrieval isolation, tool permissions and release controls.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Illustrative AI Security Audit Summary","description":"Review an illustrative AI security audit deliverable covering prompt injection, retrieval isolation, tool permissions and release controls.","url":"https://dominion-fortress.com/sample-ai-security-audit/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"AI sample report","item":"https://dominion-fortress.com/sample-ai-security-audit/"}]}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>AI sample report</nav>
+<main id="main" class="reading">
+<h1>Illustrative AI security audit summary</h1>
+<p class="intro">Follow an illustrative AI workflow from retrieval to action. The sample shows how to record permission boundaries without exposing customer data.</p>
+<p><strong>Fictional sample only.</strong> This document is an invented demonstration using a fictional product called Northstar Assist. It is not a customer report, certification or evidence of a completed engagement.</p>
+<h2>Executive summary</h2>
+<p>The hypothetical review examines an internal knowledge assistant using retrieval-augmented generation and three tools: document search, ticket creation and a read-only CRM lookup. The example objective is to identify whether retrieved content or model output can cross tenant boundaries or initiate actions without appropriate authorization.</p>
+<h2>Illustrative scope</h2>
+<ul><li>Web chat interface and application API.</li><li>RAG retrieval service and tenant metadata filters.</li><li>Tool registry and authorization middleware.</li><li>Prompt templates, output validation and security logging.</li></ul>
+<h2>Example observations</h2>
+<article><h3>AI-01 — Tenant filter enforced only in prompt instructions</h3><p><strong>Illustrative severity:</strong> High, subject to validation.</p><p><strong>Evidence:</strong> In this fictional scenario, a retrieval request accepts a tenant identifier from client input and does not independently verify membership in the API layer.</p><p><strong>Impact:</strong> A malicious user may attempt to retrieve content belonging to another organization.</p><p><strong>Recommendation:</strong> Derive tenant identity from the authenticated session, enforce membership server-side, and apply database policies to every retrieval source. Add cross-tenant negative tests.</p></article>
+<article><h3>AI-02 — Agent tool has broader permissions than the workflow requires</h3><p><strong>Illustrative severity:</strong> Medium.</p><p><strong>Evidence:</strong> The hypothetical assistant uses a shared integration token for read and write operations although the demonstrated workflow requires read-only access.</p><p><strong>Recommendation:</strong> Split credentials, reduce scopes, validate each operation in trusted code and require human approval for consequential changes.</p></article>
+<h2>Example risk register</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Area</th><th>Illustrative status</th><th>Suggested owner</th></tr></thead><tbody><tr><td>Tenant isolation</td><td>Needs server-side enforcement</td><td>Backend engineering</td></tr><tr><td>Tool permissions</td><td>Over-broad integration scope</td><td>Platform owner</td></tr><tr><td>Prompt injection</td><td>Requires adversarial test coverage</td><td>AI engineering</td></tr><tr><td>Logging</td><td>Redaction and retention review</td><td>Security operations</td></tr></tbody></table></div>
+<h2>Example remediation and retest plan</h2>
+<ol><li>Bind tenant context to verified identity and membership.</li><li>Restrict retrieval queries to authorized documents and validate citations.</li><li>Separate read-only and write-capable tool credentials.</li><li>Add deterministic approval and audit controls for side effects.</li><li>Retest direct and indirect prompt injection, cross-tenant access and tool misuse.</li></ol>
+<h2>Report limitations</h2>
+<p>This is a fictional report structure. No real system was tested, no client evidence is shown and no actual vulnerability is claimed. A real engagement requires written authorization, a defined architecture, agreed test boundaries and secure evidence handling.</p>
+<p><a class="btn" href="/get-started/?service=AI%20Security">Discuss an AI security review →</a></p>
+
+<section class="group-block"><h2>Related tools and reviews</h2><div class="tiles"><a class="stack-link" href="/tools/domain-security-scanner/">Domain security scanner<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/api-web-vapt/">Web app &amp; API VAPT<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/" class="btn secondary">Send a project brief</a></div>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>

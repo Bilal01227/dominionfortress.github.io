@@ -63,7 +63,7 @@ jobs:
           assert(css.includes('--df-ui-page:#070b12'), 'Dark-first theme tokens are missing.');
           assert(css.includes('html[data-df-theme="light"]'), 'Light theme tokens are missing.');
           assert(css.includes('.df-theme-toggle'), 'Theme control styles are missing.');
-          assert(css.includes('@media(max-width:760px)'), 'Mobile layout styles are missing.');
+          assert(css.includes('@media(max-width:768px)'), 'Mobile layout styles are missing.');
           assert(js.includes('df-theme-toggle') && js.includes('localStorage.setItem(themeKey,next)'), 'Persistent theme control is missing.');
           assert(home.includes('AI workflow automation'), 'Footer service-intent links are missing.');
 
@@ -85,3 +85,31 @@ jobs:
           assert(!/finance capabilities/i.test(read('consulting/automation-consulting/index.html')), 'Consulting page still advertises finance services.');
           console.log('Buyer-intent SEO, service content, theme, internal links and crawler-file checks passed.');
           NODE
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify mobile and desktop rendering with local fixtures
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          "$NODE_PATH/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8031 --bind 127.0.0.1 >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 6 --retry-connrefused --fail --silent http://127.0.0.1:8031/ >/dev/null
+          node scripts/browser-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-previews
+          path: preview-*.png
+          retention-days: 5
