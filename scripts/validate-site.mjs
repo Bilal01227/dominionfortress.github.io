@@ -80,7 +80,7 @@ for (const file of htmlFiles.filter(file => !noindexRoutes.includes(routeFor(fil
 }
 
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-for (const required of ['SaaS, APIs and AI-built apps', 'Free 10-Min External Surface Check', '/audits/supabase-security/', '/tools/supabase-rls-checklist/']) {
+for (const required of ['SaaS, APIs and AI-built apps', 'Free 10-Min Passive Check', '/audits/supabase-security/', '/tools/supabase-rls-checklist/']) {
   if (!homepage.includes(required)) throw new Error('Homepage missing security-focused content: ' + required);
 }
 const intake = fs.readFileSync(path.join(root, 'get-started/index.html'), 'utf8');
