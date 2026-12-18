@@ -209,6 +209,9 @@ jobs:
       - name: Verify crawler discovery files
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error https://dominion-fortress.com/robots.txt | grep -q 'https://dominion-fortress.com/sitemap.xml'
-          curl --fail --silent --show-error https://dominion-fortress.com/sitemap.xml | grep -q '/cybersecurity/penetration-testing/'
-          curl --fail --silent --show-error https://dominion-fortress.com/llms.txt | grep -q '/ai/workflow-automation/'
+          curl --fail --silent --show-error "https://dominion-fortress.com/robots.txt?check=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/robots.txt"
+          grep -Fq 'https://dominion-fortress.com/sitemap.xml' "$RUNNER_TEMP/robots.txt"
+          curl --fail --silent --show-error "https://dominion-fortress.com/sitemap.xml?check=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/sitemap.xml"
+          grep -Fq '/cybersecurity/penetration-testing/' "$RUNNER_TEMP/sitemap.xml"
+          curl --fail --silent --show-error "https://dominion-fortress.com/llms.txt?check=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/llms.txt"
+          grep -Fq '/ai/workflow-automation/' "$RUNNER_TEMP/llms.txt"
