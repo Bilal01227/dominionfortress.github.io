@@ -4,10 +4,10 @@ window.__DF_SALES_MACHINE_BOOTED=true;
 /* Shared assets and privacy-respecting, opt-in first-party analytics. */
 (function(){
   if(!document.querySelector('link[href^="/assets/df-experience.css"]')){
-    var link=document.createElement('link');link.rel='stylesheet';link.href='/assets/df-experience.css?v=20261013';link.dataset.dfExperience='1';document.head.appendChild(link);
+    var link=document.createElement('link');link.rel='stylesheet';link.href='/assets/df-experience.css?v=20261219';link.dataset.dfExperience='1';document.head.appendChild(link);
   }
   if(!document.querySelector('script[src^="/assets/df-experience.js"]')){
-    var script=document.createElement('script');script.src='/assets/df-experience.js?v=20261013';script.defer=true;script.dataset.dfExperience='1';document.head.appendChild(script);
+    var script=document.createElement('script');script.src='/assets/df-experience.js?v=20261219';script.defer=true;script.dataset.dfExperience='1';document.head.appendChild(script);
   }
 })();
 (function(){
@@ -24,7 +24,7 @@ window.__DF_SALES_MACHINE_BOOTED=true;
   window.DFTrack=noop;
 
   function consent(){
-    try{return localStorage.getItem('df_analytics_consent')||window.__dfAnalyticsConsent||null}
+    try{return window.__dfAnalyticsConsent||localStorage.getItem('df_analytics_consent')||null}
     catch(_){return window.__dfAnalyticsConsent||null}
   }
   function sessionValue(key){
@@ -37,7 +37,7 @@ window.__DF_SALES_MACHINE_BOOTED=true;
     try{return document.referrer?new URL(document.referrer).origin:''}catch(_){return ''}
   }
   function safeHref(href){
-    try{const u=new URL(href,location.href);return u.origin+u.pathname}catch(_){return ''}
+    try{const u=new URL(href,location.href);return u.protocol==='mailto:'?'mailto:':u.origin+u.pathname}catch(_){return ''}
   }
   function send(body,payloadBase){
     try{
@@ -57,10 +57,18 @@ window.__DF_SALES_MACHINE_BOOTED=true;
     startedAt=storedStart>0?storedStart:Date.now();
     setSessionValue(START,String(startedAt));
     const params=new URLSearchParams(location.search);
+    // Carry only campaign labels and the landing path to subsequent pages after opt-in.
+    const campaignKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+    const newCampaign = campaignKeys.some(key => params.has(key));
+    if (newCampaign || !sessionValue('df_landing')) setSessionValue('df_landing', location.pathname);
+    for (const key of campaignKeys) {
+      if (newCampaign) setSessionValue('df_' + key, (params.get(key)||'').slice(0,150));
+      else params.set(key, sessionValue('df_' + key));
+    }
     const ua=(navigator.userAgent||'').slice(0,80);
     const payloadBase={
       session_id:sid,
-      landing_path:location.pathname.slice(0,500),
+      landing_path:sessionValue('df_landing').slice(0,500),
       referrer:safeReferrer(),
       device_type:/Mobi|Android|iPhone/i.test(ua)?'mobile':'desktop',
       browser:ua,
@@ -100,7 +108,7 @@ window.__DF_SALES_MACHINE_BOOTED=true;
       if(!a)return;
       const label=(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,100);
       const normalizedLabel=label.toLowerCase();
-      if(/allow analytics|reject analytics|privacy choices|open navigation menu|close navigation menu/.test(normalizedLabel))return;
+      if(/allow analytics|reject analytics|keep off|turn off|privacy choices|open navigation menu|close navigation menu/.test(normalizedLabel))return;
       const rawHref=a.getAttribute('href')||'';
       const href=a.href?safeHref(a.href):'';
       if(a.href&&/whatsapp|wa\.me/i.test(a.href)){
@@ -131,7 +139,10 @@ window.__DF_SALES_MACHINE_BOOTED=true;
 
   window.addEventListener('df:analytics-consent',event=>{
     if(event.detail==='accepted'){if(started)window.DFTrack=activeTrack;else startTracking();}
-    else if(event.detail==='rejected'){window.DFTrack=noop;}
+    else if(event.detail==='rejected'){
+      window.DFTrack=noop;
+      try { [KEY,START,'df_landing','df_utm_source','df_utm_medium','df_utm_campaign','df_utm_term','df_utm_content'].forEach(key=>sessionStorage.removeItem(key)); } catch {}
+    }
   });
   if(consent()==='accepted')startTracking();
 })();

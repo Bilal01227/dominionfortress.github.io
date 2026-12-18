@@ -41,8 +41,8 @@ jobs:
           for attempt in $(seq 1 18); do
             if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "$base/?release-check=$GITHUB_RUN_ID" -o /tmp/home.html \
               && grep -qi 'Digital software store' /tmp/home.html \
-              && grep -q 'Make your technology' /tmp/home.html \
-              && grep -q 'df-experience.css?v=20261207' /tmp/home.html \
+              && grep -q 'Get Free 10-Min Check' /tmp/home.html \
+              && grep -q 'df-experience.css?v=20261219' /tmp/home.html \
               && ! grep -Eqi 'since[[:space:]]+2010|Sarah Johnson|Michael Chen|Emily Roberts|\\$297/month|finance[[:space:]]*(&|and)[[:space:]]*accounting' /tmp/home.html; then
               echo 'Current homepage release is visible.'
               break
@@ -53,14 +53,14 @@ jobs:
             fi
             sleep 10
           done
-          grep -q 'Make your technology' /tmp/home.html
-          grep -q 'df-v2-hero' /tmp/home.html
-          grep -q 'df-experience.css?v=20261207' /tmp/home.html
-          grep -q 'df-experience.js?v=20261207' /tmp/home.html
+          grep -q 'Get Free 10-Min Check' /tmp/home.html
+          grep -q 'audit-hero' /tmp/home.html
+          grep -q 'df-experience.css?v=20261219' /tmp/home.html
+          grep -q 'df-experience.js?v=20261219' /tmp/home.html
           fetch_retry "$base/assurance/" /tmp/assurance.html
           fetch_retry "$base/df-assurance/" /tmp/assurance-legacy.html
           grep -q '<link rel="canonical" href="https://dominion-fortress.com/assurance/">' /tmp/assurance.html
-          grep -q 'id="dfa-theme-toggle"' /tmp/assurance.html
+          grep -q 'class="df-theme-toggle"' /tmp/assurance.html
           grep -q 'df-assurance-flagship.css?v=20261206' /tmp/assurance.html
           grep -q 'prototype / validation' /tmp/assurance.html
           grep -q 'content="0; url=/assurance/"' /tmp/assurance-legacy.html
@@ -90,9 +90,9 @@ jobs:
           fetch_retry "$base/.well-known/security.txt" /tmp/security.txt
           fetch_retry "$base/assets/df-assurance-flagship.css?v=20261206" /tmp/df-assurance.css
           grep -Fq 'html:has(body.dfa-page[data-theme="light"]) body.dfa-page' /tmp/df-assurance.css
-          fetch_retry "$base/assets/df-experience.css?v=20261207" /tmp/df-experience.css
-          fetch_retry "$base/assets/df-experience.js?v=20261207" /tmp/df-experience.js
-          fetch_retry "$base/assets/sales-machine.js?v=20261126" /tmp/sales-machine.js
+          fetch_retry "$base/assets/df-experience.css?v=20261219" /tmp/df-experience.css
+          fetch_retry "$base/assets/df-experience.js?v=20261219" /tmp/df-experience.js
+          fetch_retry "$base/assets/sales-machine.js?v=20261219" /tmp/sales-machine.js
           fetch_retry "$base/Dominion%20Fortress%20Logo.jpg" /tmp/df-logo.jpg
           fetch_retry "$base/site.webmanifest" /tmp/site.webmanifest
           test -s /tmp/df-experience.css
@@ -104,7 +104,7 @@ jobs:
           grep -q 'href="/digital-store/"' /tmp/home.html
           grep -qi 'Digital software store' /tmp/home.html
           ! grep -Eqi 'since[[:space:]]+2010|Sarah Johnson|Michael Chen|Emily Roberts|\$297/month|finance[[:space:]]*(&|and)[[:space:]]*accounting' /tmp/home.html
-          grep -q 'Mining & Natural Resources Digital Operations' /tmp/mining.html
+          grep -q 'Mining &amp; Natural Resources Digital Operations' /tmp/mining.html
           grep -q 'Digital operations that help mining teams work with clearer information' /tmp/mining.html
           grep -q '44 tools listed' /tmp/digital-store.html
           grep -q 'Official price' /tmp/digital-store.html
@@ -112,8 +112,8 @@ jobs:
           grep -q 'https://dominion-fortress.com/industries/mining/' /tmp/sitemap.xml
           ! grep -q 'https://dominion-fortress.com/scan/' /tmp/sitemap.xml
           grep -q 'Only self-canonical' /tmp/sitemap.xml
-          grep -q 'contact@dominion-fortress.com' /tmp/home.html
-          ! grep -Eqi 'contact[.]dominionfortress@gmail[.]com|www[.]bilalanwar01@gmail[.]com' /tmp/home.html /tmp/get-started.html /tmp/privacy.html /tmp/security-policy.html /tmp/sample-report.html
+          grep -q 'contact.dominionfortress@gmail.com' /tmp/home.html
+          ! grep -Eqi 'www[.]bilalanwar01@gmail[.]com' /tmp/home.html /tmp/get-started.html /tmp/privacy.html /tmp/security-policy.html /tmp/sample-report.html
           grep -q 'privacy_acknowledged' /tmp/get-started.html
           grep -q 'Privacy Notice' /tmp/privacy.html
           grep -q 'Authorization is required' /tmp/security-policy.html

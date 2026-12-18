@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next.js App Router Security Checklist for SaaS</title>
+<meta name="description" content="Protect Next.js Server Actions, session data and webhooks. Compare static and dynamic CSP options and try a free header generator.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/insights/nextjs-app-router-security/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Next.js App Router Security Checklist for SaaS">
+<meta property="og:description" content="Protect Next.js Server Actions, session data and webhooks. Compare static and dynamic CSP options and try a free header generator.">
+<meta property="og:url" content="https://dominion-fortress.com/insights/nextjs-app-router-security/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Next.js App Router Security Checklist for SaaS">
+<meta name="twitter:description" content="Protect Next.js Server Actions, session data and webhooks. Compare static and dynamic CSP options and try a free header generator.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Next.js App Router Security Checklist for SaaS","description":"Protect Next.js Server Actions, session data and webhooks. Compare static and dynamic CSP options and try a free header generator.","url":"https://dominion-fortress.com/insights/nextjs-app-router-security/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"All guides","item":"https://dominion-fortress.com/insights/"},{"@type":"ListItem","position":3,"name":"Next.js App Router security","item":"https://dominion-fortress.com/insights/nextjs-app-router-security/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a Server Action private because it runs on the server?","acceptedAnswer":{"@type":"Answer","text":"No. It is callable through an application request. Validate the input, session and resource permission inside the action or a trusted data layer."}},{"@type":"Question","name":"Can a statically cached page reuse one nonce?","acceptedAnswer":{"@type":"Answer","text":"A nonce should be unpredictable and unique per response. Consider hashes or external scripts for static output."}}]},{"@type":"Article","headline":"Next.js App Router security checklist for founders","description":"Protect Next.js Server Actions, session data and webhooks. Compare static and dynamic CSP options and try a free header generator.","image":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","url":"https://dominion-fortress.com/insights/nextjs-app-router-security/","author":{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},"publisher":{"@id":"https://dominion-fortress.com/#organization"},"dateModified":"2026-12-19","datePublished":"2026-12-19"}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">All guides</a><span aria-hidden="true">/</span>Next.js App Router security</nav>
+<main id="main" class="reading">
+<p class="kicker">Engineering guide</p><h1>Next.js App Router security checklist for founders</h1><p class="byline">Dominion Fortress · <time datetime="2026-12-19">19 December 2026</time></p><p class="intro">Protect every operation where it reads or changes data. A redirect in middleware or Proxy can improve navigation, but it cannot be the only authorization decision. Review Server Actions, Route Handlers and cached responses separately.</p><h2>Follow one billing change through the app</h2><div class="scroll" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th scope="col">Boundary</th><th scope="col">Decision</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Layout or Proxy</td><td>Where should an unauthenticated visitor go?</td><td>Navigation redirects.</td></tr><tr><td>Server Action</td><td>May this user change this workspace?</td><td>Fresh session and permission check.</td></tr><tr><td>Data access</td><td>Which record may change?</td><td>Tenant-scoped mutation with a membership condition.</td></tr><tr><td>Client Component</td><td>What may reach the browser?</td><td>A small response without private fields.</td></tr><tr><td>Webhook</td><td>Did the provider send this event?</td><td>Signature verification and delivery record.</td></tr></tbody></table></div><p>A common release mistake is to check a role while rendering a page and assume the resulting button carries that authority forever. Membership can change after the page loads. A session can expire between opening a form and saving it. Make the action obtain the current identity independently and let the database operation enforce the relationship at write time.</p><p>Below is a shape for an application using Auth.js and a Prisma-style workspace relation. Replace the imports and field names with your application’s equivalents. The operation updates only a display name. It never applies a raw form object or accepts a requested role. A matching owner relation and workspace ID are required together.</p><h2>Example owner-only rename action</h2><pre id="example"><code>&#x27;use server&#x27;
+import { auth } from &#x27;@/auth&#x27;
+import { db } from &#x27;@/lib/db&#x27;
+
+export async function renameWorkspace(form: FormData) {
+  const userId = (await auth())?.user?.id
+  const id = form.get(&#x27;workspaceId&#x27;)
+  const name = form.get(&#x27;name&#x27;)
+  if (!userId || typeof id !== &#x27;string&#x27; || !id ||
+      typeof name !== &#x27;string&#x27; || !name.trim() || name.length &gt; 80) {
+    return { ok: false }
+  }
+  const result = await db.workspace.updateMany({
+    where: { id, members: { some: { userId, role: &#x27;OWNER&#x27; } } },
+    data: { name: name.trim() }
+  })
+  return { ok: result.count === 1 }
+}</code></pre><button type="button" data-copy="example">Copy snippet</button><span class="copy-note" role="status"></span><p>Use the <a href="/tools/csp-header-generator/">CSP header generator</a> to record your review, or see what the <a href="/audits/nextjs-security-audit/">Next.js security audit</a> covers.</p><p>For cookie-authenticated Route Handlers, review CSRF protection independently of Server Action defaults. Avoid state changes on GET. Check your trusted deployment origins, proxy headers, cookie settings and any framework-specific origin protections. Rate-limit expensive handlers and make retries safe for billing operations.</p><p>Treat a webhook as a different caller. Verify the provider’s signature against the exact raw request bytes with its supported library before parsing or acting. Store an event identifier and check the account mapping. Process the same event safely if delivery is retried.</p><p>For CSP, a request nonce must match the value used by that response’s scripts. It cannot come from a shared static string. Dynamic rendering may be appropriate for authenticated pages while a static marketing site can use external scripts and build-time hashes. Test the effect on caching and hydration before enforcement. Avoid sending private configuration through NEXT_PUBLIC_ or broad client props.</p><h2>What to verify before deploying</h2><ol><li>Record the role allowed to change each sensitive field. Confirm an ordinary viewer still has read access but cannot mutate ownership.</li><li>Compare two staging sessions and confirm no shared cache or serialized payload exposes a different customer’s data.</li><li>Review expired sessions, duplicate webhooks and the checkout flow with your proposed CSP. Capture the build ID beside your results.</li></ol><h2>Reference material</h2><ul><li><a href="https://nextjs.org/docs/app/guides/authentication">Next.js authorization</a></li><li><a href="https://nextjs.org/docs/app/guides/content-security-policy">Next.js CSP guide</a></li><li><a href="https://docs.stripe.com/webhooks">Stripe webhook verification</a></li></ul><section class="answers"><h2>Frequently asked questions</h2><details><summary>Is a Server Action private because it runs on the server?</summary><p>No. It is callable through an application request. Validate the input, session and resource permission inside the action or a trusted data layer.</p></details><details><summary>Can a statically cached page reuse one nonce?</summary><p>A nonce should be unpredictable and unique per response. Consider hashes or external scripts for static output.</p></details></section>
+<section class="group-block"><h2>Continue with your team</h2><div class="tiles"><a class="stack-link" href="/tools/csp-header-generator/">CSP header generator<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/nextjs-security-audit/">Next.js security audit<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/owasp-api-security-top-10/">OWASP API Top 10<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/?offer=audit#project-form" class="btn secondary">Discuss an audit</a></div>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>
