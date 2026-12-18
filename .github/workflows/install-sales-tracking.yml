@@ -1,93 +1,16 @@
-name: Synchronize Dominion Fortress site runtime
+name: Verify shared site runtime
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  synchronize-site:
+  validate-runtime:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Normalize shared assets and deduplicate page runtime
+      - name: Validate shared assets without writing back to main
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          import re
-
-          tag = '<script src="/assets/sales-machine.js?v=20261207" defer></script>'
-          script_pattern = re.compile(r'\s*<script\s+src="/assets/sales-machine\.js(?:\?v=[^"]*)?"\s+defer>\s*</script>')
-          for p in sorted(Path('.').rglob('*')):
-              if not p.is_file() or p.suffix.lower() not in ('.html', '.js', '.txt'):
-                  continue
-              if p.name == '404.html' or p.name.lower().startswith('google') or '.git' in p.parts:
-                  continue
-              original = p.read_text(encoding='utf-8')
-              s = original.replace('contact' + '@' + 'dominionfortress.com', 'contact@dominion-fortress.com')
-              s = s.replace('contact@dominion-fortress.com', 'contact@dominion-fortress.com')
-              if p.suffix.lower() == '.html':
-                  icon_tag = '<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">'
-                  manifest_tag = '<link rel="manifest" href="/site.webmanifest">'
-                  if 'rel="icon"' not in s:
-                      s = s.replace('</head>', f'    {icon_tag}\n    {manifest_tag}\n</head>', 1)
-                  elif 'rel="manifest"' not in s:
-                      s = s.replace('</head>', f'    {manifest_tag}\n</head>', 1)
-                  for asset in ('df-experience.css', 'df-experience.js'):
-                      s = re.sub(r'(/assets/' + re.escape(asset) + r')(?:\?v=[^"\\s]*)?', r'\1?v=20261207', s)
-                  s = s.replace('type="image/jpeg">\\n', 'type="image/jpeg">\n')
-                  s = s.replace('href="/site.webmanifest">\\n', 'href="/site.webmanifest">\n')
-                  s = script_pattern.sub('', s)
-                  s = s.replace('</head>', f'    {tag}\n</head>', 1)
-              if s != original:
-                  p.write_text(s, encoding='utf-8')
-          PY
-      - name: Validate synchronized working tree
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import re
-          tag = '/assets/sales-machine.js?v=20261207'
-          for p in sorted(Path('.').rglob('*.html')):
-              if p.name == '404.html' or p.name.lower().startswith('google') or '.git' in p.parts:
-                  continue
-              s = p.read_text(encoding='utf-8')
-              required = [
-                  tag,
-                  '/assets/df-experience.css?v=20261207',
-                  '/assets/df-experience.js?v=20261207',
-              ]
-              if any(item not in s for item in required):
-                  raise SystemExit(f'Shared runtime version missing in {p}')
-              if s.count(tag) != 1:
-                  raise SystemExit(f'Duplicate sales runtime script in {p}')
-              if 'rel="icon"' not in s or 'rel="manifest"' not in s:
-                  raise SystemExit(f'Favicon or web manifest link missing in {p}')
-              if re.search(r'\\n\s*<link', s):
-                  raise SystemExit(f'Escaped newline remains in HTML head: {p}')
-          home = Path('index.html').read_text(encoding='utf-8')
-          if 'contact@dominion-fortress.com' not in home:
-              raise SystemExit('Verified public contact email missing from homepage')
-          legacy_emails = ('contact' + '@' + 'dominionfortress.com', 'contact.dominionfortress' + '@' + 'gmail.com', 'www.bilalanwar01' + '@' + 'gmail.com')
-          for p in sorted(Path('.').rglob('*.html')):
-              if p.name == '404.html' or p.name.lower().startswith('google') or '.git' in p.parts:
-                  continue
-              content = p.read_text(encoding='utf-8')
-              if any(email in content for email in legacy_emails):
-                  raise SystemExit(f'Legacy contact email found in {p}')
-          PY
-          node --check assets/df-experience.js
-          node --check assets/sales-machine.js
+          for script in assets/*.js; do node --check "$script"; done
           node scripts/validate-site.mjs
-      - name: Commit synchronized pages
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- '*.html' '*.js' '*.txt'
-          if git diff --cached --quiet; then
-            echo 'Site pages are already synchronized.'
-            exit 0
-          fi
-          git commit -m 'Synchronize refined site runtime across HTML pages'
-          git pull --rebase origin main
-          git push

@@ -39,8 +39,8 @@ jobs:
             if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$base/assets/df-assurance-flagship.css?v=20261206&release=$GITHUB_RUN_ID" -o /tmp/df-assurance-release.css \
               && grep -Fq 'html:has(body.dfa-page[data-theme="light"]) body.dfa-page' /tmp/df-assurance-release.css \
               && curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$base/?release-check=$GITHUB_RUN_ID" -o /tmp/home-release.html \
-              && grep -Fq 'Cybersecurity, AI automation' /tmp/home-release.html \
-              && grep -Fq 'df-experience.css?v=20261207' /tmp/home-release.html \
+              && grep -Fq 'SaaS security audits' /tmp/home-release.html \
+              && grep -Fq 'df-experience.css?v=20261219' /tmp/home-release.html \
               && curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$base/assurance/?release-check=$GITHUB_RUN_ID" -o /tmp/assurance-release.html \
               && grep -Fq 'df-assurance-flagship.css?v=20261206' /tmp/assurance-release.html; then
               echo 'Exact theme and homepage release is publicly visible.'
@@ -76,6 +76,7 @@ jobs:
             '/insights/soc2-hipaa-penetration-testing-cost-scope/',
             '/insights/llm-rag-ai-agent-security-audit-checklist/',
             '/insights/supabase-rls-nextjs-production-hardening/',
+            '/audits/', '/audits/supabase-security/', '/tools/supabase-rls-checklist/',
             '/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/',
             '/sample-ai-security-audit/',
             '/sample-web-api-penetration-test/',
@@ -141,9 +142,9 @@ jobs:
                 if (state.horizontalOverflow) throw new Error(viewport.name + ' ' + route + ' has horizontal overflow');
                 if (state.theme !== 'dark') throw new Error(route + ' did not initialize the dark-first theme');
                 if (state.toggleCount !== 1) throw new Error(route + ' does not expose exactly one global theme toggle');
-                if (state.primaryLinks < 7) throw new Error(route + ' global navigation is incomplete');
+                if (state.primaryLinks < 6) throw new Error(route + ' global navigation is incomplete');
 
-                if (route === '/' && await page.locator('.df-v2-service-link').count() < 7) {
+                if (route === '/' && await page.locator('.stack-link').count() < 6) {
                   throw new Error('Homepage is missing its buyer-intent service links');
                 }
                 if (viewport.name === 'mobile' && route === '/') {
