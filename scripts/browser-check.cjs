@@ -53,9 +53,15 @@ const paths = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\
     await page.locator('.df-theme-toggle').click();
     await page.goto(base+'/tools/');
     await page.locator('#tool-filter').fill('headers grader');
+    assert.deepEqual((await page.locator('[data-tool]:visible').evaluateAll(cards => cards.map(card => card.pathname))).sort(),
+      ['/tools/security-headers-checker/', '/tools/security-headers-grader/']);
+    await page.locator('#tool-filter').fill('headers grader locally');
     assert.equal(await page.locator('[data-tool]:visible').count(),1);
+    assert(await page.locator('[data-tool][href="/tools/security-headers-grader/"]').isVisible());
     for (const slug of ['supabase-rls-checklist','api-security-checklist','ai-app-launch-checklist']) {
       await page.goto(base+'/tools/'+slug+'/');
+      assert(await page.locator('.item .flag').evaluateAll(flags => flags.length && flags.every(flag =>
+        flag.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(flag).lineHeight)))));
       await page.locator('#checks input').first().check();
       await page.reload();
       assert.match(await page.innerText('#count'),/^1 of /);
