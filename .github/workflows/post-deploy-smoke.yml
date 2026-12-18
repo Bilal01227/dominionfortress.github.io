@@ -6,150 +6,41 @@ on:
       - '**/*.html'
       - 'sitemap.xml'
       - 'robots.txt'
+      - 'llms.txt'
       - '.well-known/security.txt'
       - 'assets/**'
       - '.github/workflows/post-deploy-smoke.yml'
-      - '.github/workflows/lighthouse-audit.yml'
   workflow_dispatch:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
 permissions:
   contents: read
 jobs:
   smoke-test:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Verify deployed public routes and contact details
+      - name: Verify deployed focused pages and discovery files
         shell: bash
         run: |
-          set -euxo pipefail
+          set -euo pipefail
           base='https://dominion-fortress.com'
-          fetch_retry() {
-            local url="$1"
-            local output="$2"
-            for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
-              if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "$url" -o "$output"; then
-                return 0
-              fi
-              sleep 10
-            done
-            echo "Could not fetch $url" >&2
-            return 1
-          }
-          for attempt in $(seq 1 18); do
-            if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "$base/?release-check=$GITHUB_RUN_ID" -o /tmp/home.html \
-              && grep -qi 'Digital software store' /tmp/home.html \
-              && grep -q 'Make your technology' /tmp/home.html \
-              && grep -q 'df-experience.css?v=20261207' /tmp/home.html \
-              && ! grep -Eqi 'since[[:space:]]+2010|Sarah Johnson|Michael Chen|Emily Roberts|\\$297/month|finance[[:space:]]*(&|and)[[:space:]]*accounting' /tmp/home.html; then
-              echo 'Current homepage release is visible.'
-              break
-            fi
-            if [ "$attempt" -eq 18 ]; then
-              echo 'The updated homepage did not become visible after deployment.' >&2
-              exit 1
-            fi
-            sleep 10
+          for path in / /about/ /audits/ /audits/supabase-security/ /audits/ai-built-apps/ /audits/api-web-vapt/ /cybersecurity/ /tools/ /tools/domain-security-scanner/ /tools/email-security-checker/ /tools/security-headers-checker/ /tools/supabase-rls-checklist/ /get-started/ /sample-security-assessment/ /insights/ /methodology/ /privacy/ /security-testing-policy/; do
+            status=$(curl --silent --show-error --output /tmp/page.html --write-out '%{http_code}' "$base$path")
+            test "$status" = '200'
+            echo "HTTP 200 $path"
           done
-          grep -q 'Make your technology' /tmp/home.html
-          grep -q 'df-v2-hero' /tmp/home.html
-          grep -q 'df-experience.css?v=20261207' /tmp/home.html
-          grep -q 'df-experience.js?v=20261207' /tmp/home.html
-          fetch_retry "$base/assurance/" /tmp/assurance.html
-          fetch_retry "$base/df-assurance/" /tmp/assurance-legacy.html
-          grep -q '<link rel="canonical" href="https://dominion-fortress.com/assurance/">' /tmp/assurance.html
-          grep -q 'id="dfa-theme-toggle"' /tmp/assurance.html
-          grep -q 'df-assurance-flagship.css?v=20261206' /tmp/assurance.html
-          grep -q 'prototype / validation' /tmp/assurance.html
-          grep -q 'content="0; url=/assurance/"' /tmp/assurance-legacy.html
-          grep -q 'href="/assurance/"' /tmp/assurance-legacy.html
-          fetch_retry "$base/digital-store/" /tmp/digital-store.html
-          fetch_retry "$base/industries/mining/" /tmp/mining.html
-          fetch_retry "$base/get-started/" /tmp/get-started.html
-          fetch_retry "$base/privacy/" /tmp/privacy.html
-          fetch_retry "$base/security-testing-policy/" /tmp/security-policy.html
-          fetch_retry "$base/sample-security-assessment/" /tmp/sample-report.html
-          fetch_retry "$base/insights/?release-check=$GITHUB_RUN_ID" /tmp/insights.html
-          fetch_retry "$base/sample-ai-security-audit/" /tmp/sample-ai-report.html
-          fetch_retry "$base/sample-web-api-penetration-test/" /tmp/sample-web-api-report.html
-          fetch_retry "$base/tools/report/" /tmp/shareable-report.html
-          fetch_retry "$base/78821ddcb47948e1beaeef9af7e12d5d.txt" /tmp/indexnow-key.txt
-          fetch_retry "$base/sitemap.xml" /tmp/sitemap.xml
-          for slug in saas-mvp-scope-checklist cloud-migration-readiness-checklist data-pipeline-reliability-checklist international-b2b-seo-service-pages business-software-subscription-buying-checklist automation-consulting-discovery-checklist soc2-hipaa-penetration-testing-cost-scope llm-rag-ai-agent-security-audit-checklist supabase-rls-nextjs-production-hardening fixed-scope-b2b-saas-mvp-multitenant-architecture; do
-            fetch_retry "$base/insights/$slug/" "/tmp/$slug.html"
-            grep -qi "https://dominion-fortress.com/insights/$slug/" "/tmp/$slug.html"
-            grep -qi '<h1' "/tmp/$slug.html"
-            grep -q "https://dominion-fortress.com/insights/$slug/" /tmp/sitemap.xml
-            grep -q "/insights/$slug/" /tmp/insights.html
-          done
-          grep -qx '78821ddcb47948e1beaeef9af7e12d5d' /tmp/indexnow-key.txt
-          fetch_retry "$base/scan/" /tmp/scan.html
-          fetch_retry "$base/robots.txt" /tmp/robots.txt
-          fetch_retry "$base/.well-known/security.txt" /tmp/security.txt
-          fetch_retry "$base/assets/df-assurance-flagship.css?v=20261206" /tmp/df-assurance.css
-          grep -Fq 'html:has(body.dfa-page[data-theme="light"]) body.dfa-page' /tmp/df-assurance.css
-          fetch_retry "$base/assets/df-experience.css?v=20261207" /tmp/df-experience.css
-          fetch_retry "$base/assets/df-experience.js?v=20261207" /tmp/df-experience.js
-          fetch_retry "$base/assets/sales-machine.js?v=20261126" /tmp/sales-machine.js
-          fetch_retry "$base/Dominion%20Fortress%20Logo.jpg" /tmp/df-logo.jpg
-          fetch_retry "$base/site.webmanifest" /tmp/site.webmanifest
-          test -s /tmp/df-experience.css
-          test -s /tmp/df-experience.js
-          test -s /tmp/sales-machine.js
-          grep -q 'df-global-nav' /tmp/df-experience.js
-          grep -q 'df-site-links' /tmp/df-experience.js
-          test -s /tmp/df-logo.jpg
-          grep -q 'href="/digital-store/"' /tmp/home.html
-          grep -qi 'Digital software store' /tmp/home.html
-          ! grep -Eqi 'since[[:space:]]+2010|Sarah Johnson|Michael Chen|Emily Roberts|\$297/month|finance[[:space:]]*(&|and)[[:space:]]*accounting' /tmp/home.html
-          grep -q 'Mining & Natural Resources Digital Operations' /tmp/mining.html
-          grep -q 'Digital operations that help mining teams work with clearer information' /tmp/mining.html
-          grep -q '44 tools listed' /tmp/digital-store.html
-          grep -q 'Official price' /tmp/digital-store.html
-          grep -q 'Domain Security Scanner' /tmp/scan.html
-          grep -q 'https://dominion-fortress.com/industries/mining/' /tmp/sitemap.xml
-          ! grep -q 'https://dominion-fortress.com/scan/' /tmp/sitemap.xml
-          grep -q 'Only self-canonical' /tmp/sitemap.xml
-          grep -q 'contact@dominion-fortress.com' /tmp/home.html
-          ! grep -Eqi 'contact[.]dominionfortress@gmail[.]com|www[.]bilalanwar01@gmail[.]com' /tmp/home.html /tmp/get-started.html /tmp/privacy.html /tmp/security-policy.html /tmp/sample-report.html
-          grep -q 'privacy_acknowledged' /tmp/get-started.html
-          grep -q 'Privacy Notice' /tmp/privacy.html
-          grep -q 'Authorization is required' /tmp/security-policy.html
-          grep -q 'Illustrative sample only' /tmp/sample-report.html
-          grep -q 'Fictional sample only' /tmp/sample-ai-report.html
-          grep -q 'Fictional sample only' /tmp/sample-web-api-report.html
-          grep -q 'noindex,nofollow' /tmp/shareable-report.html
+          curl --fail --silent --show-error "$base/sitemap.xml" -o /tmp/sitemap.xml
+          curl --fail --silent --show-error "$base/robots.txt" -o /tmp/robots.txt
+          curl --fail --silent --show-error "$base/llms.txt" -o /tmp/llms.txt
+          grep -q 'https://dominion-fortress.com/audits/supabase-security/' /tmp/sitemap.xml
+          grep -q 'https://dominion-fortress.com/tools/supabase-rls-checklist/' /tmp/sitemap.xml
           ! grep -q '/account-recovery/' /tmp/sitemap.xml
-          grep -q 'https://dominion-fortress.com/sitemap.xml' /tmp/robots.txt
-          grep -q 'mailto:security@dominion-fortress.com' /tmp/security.txt
-          grep -q 'https://dominion-fortress.com/security-testing-policy/' /tmp/security.txt
-          public_key='sb_publishable_d1GZOixUAu5t_HwesfUxVA_7epWwvMV'
-          functions_base='https://qowjbytxepdkmatvidcj.supabase.co/functions/v1'
-          cors_status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' -X OPTIONS \
-            -H 'Origin: https://dominion-fortress.com' \
-            -H 'Access-Control-Request-Method: POST' \
-            -H 'Access-Control-Request-Headers: content-type,apikey' \
-            "$functions_base/capture-sales-lead-v2")
-          echo "Supabase CORS preflight HTTP: $cors_status"
-          test "$cors_status" = '204'
-          lead_status=$(curl --silent --show-error --output /tmp/lead-api.json --write-out '%{http_code}' -X POST \
-            -H 'Origin: https://dominion-fortress.com' -H 'Content-Type: application/json' -H "apikey: $public_key" \
-            --data '{}' "$functions_base/capture-sales-lead-v2")
-          echo "Supabase lead validation HTTP: $lead_status"
-          test "$lead_status" = '400'
-          tracking_status=$(curl --silent --show-error --output /tmp/tracking-api.json --write-out '%{http_code}' -X POST \
-            -H 'Origin: https://dominion-fortress.com' -H 'Content-Type: application/json' -H "apikey: $public_key" \
-            --data '{}' "$functions_base/track-website-event")
-          echo "Supabase tracking validation HTTP: $tracking_status"
-          test "$tracking_status" = '400'
-          scan_status=$(curl --silent --show-error --output /tmp/domain-scan.json --write-out '%{http_code}' "$functions_base/public-domain-scan?domain=dominion-fortress.com")
-          echo "Public domain scanner HTTP: $scan_status"
-          test "$scan_status" = '200'
-          report_id=$(python3 -c "import json; print(json.load(open('/tmp/domain-scan.json'))['report_id'])")
-          report_status=$(curl --silent --show-error --output /tmp/public-report.json --write-out '%{http_code}' "$functions_base/public-assessment-report?id=$report_id")
-          echo "Shareable report lookup HTTP: $report_status"
-          test "$report_status" = '200'
-          python3 -c "import json; d=json.load(open('/tmp/public-report.json')); assert d['domain']=='dominion-fortress.com' and d['id']=='$report_id' and isinstance(d['score'], int)"
-          echo 'Deployed route, CORS, scanner persistence and shareable report smoke tests passed.'
+          ! grep -q '/digital-store/' /tmp/sitemap.xml
+          grep -q 'OAI-SearchBot' /tmp/robots.txt
+          grep -q 'GPTBot' /tmp/robots.txt
+          grep -q 'security@dominion-fortress.com' /tmp/llms.txt
+          grep -q 'Coming soon / waitlist' /tmp/llms.txt
+          for path in /account-recovery/ /digital-store/ /development/ /growth/ /it/ /data/ /ai/; do
+            curl --fail --silent --show-error "$base$path" -o /tmp/noindex.html
+            grep -Eqi 'name="robots" content="noindex, follow"' /tmp/noindex.html
+          done
+          curl --fail --silent --show-error "$base/.well-known/security.txt" | grep -q 'mailto:security@dominion-fortress.com'
+          echo 'Static route and crawler smoke tests passed. No production Supabase writes are performed.'

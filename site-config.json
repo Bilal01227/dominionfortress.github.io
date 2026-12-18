@@ -1,0 +1,64 @@
+{
+  "$comment": "Human-readable reference sheet only. HTML metadata, navigation and offers are baked into static pages; this file is not loaded by runtime JavaScript.",
+  "siteUrl": "https://dominion-fortress.com/",
+  "securityEmail": "security@dominion-fortress.com",
+  "helloEmail": "hello@dominion-fortress.com",
+  "dmarcEmail": "dmarc@dominion-fortress.com",
+  "bookingUrl": "https://cal.com/dominion-fortress/discovery",
+  "turnstileSiteKey": "REPLACE_WITH_CLOUDFLARE_TURNSTILE_SITE_KEY",
+  "turnstileStatus": "Not enabled. Add the public site key and implement server-side token verification before enabling the widget.",
+  "offers": [
+    {
+      "name": "Free 10-Min Passive Check",
+      "price": "$0",
+      "scope": "Passive review of public DNS, TLS, SPF/DMARC and externally observable signals; manual review request."
+    },
+    {
+      "name": "AI-Built / Supabase Security Audit",
+      "price": "$149–$299 fixed",
+      "turnaround": "48–72 hours",
+      "scope": "Manual RLS/role, Storage, Edge Functions, auth/RBAC, exposed frontend configuration; prioritized report and walkthrough. Credited toward a Fix Sprint."
+    },
+    {
+      "name": "Remediation Fix Sprint",
+      "price": "$600–$1,500 fixed",
+      "scope": "Patch agreed Critical/High findings, re-test and v2 verification report."
+    },
+    {
+      "name": "Web App & API VAPT",
+      "price": "$2,000–$5,000 fixed",
+      "scope": "Authorized OWASP-aligned web/API testing, auth and business logic, relevant cloud posture, executive and developer tickets, one re-test."
+    },
+    {
+      "name": "Hardening Kits & Continuous Monitoring",
+      "price": "Coming soon / Waitlist",
+      "checkout": "Not available; no purchase CTA."
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Audits",
+      "url": "/audits/"
+    },
+    {
+      "label": "Free Tools",
+      "url": "/tools/"
+    },
+    {
+      "label": "Sample Report",
+      "url": "/sample-security-assessment/"
+    },
+    {
+      "label": "Insights",
+      "url": "/insights/"
+    },
+    {
+      "label": "Methodology",
+      "url": "/methodology/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    }
+  ]
+}

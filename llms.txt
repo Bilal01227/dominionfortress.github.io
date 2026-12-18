@@ -1,106 +1,58 @@
 # Dominion Fortress
 
-> Dominion Fortress is an independent, founder-led technology practice focused on authorized cybersecurity, AI automation, software engineering and cloud technology. It helps organizations define technical problems, agree a scope and receive practical assessment or implementation work.
+> Dominion Fortress is an independent, early-stage cybersecurity practice focused on security audits for SaaS, APIs, Supabase projects and AI-built applications. Engagements are authorized, scoped in writing and reported with evidence and practical remediation.
 
-## Core capabilities
-- Cybersecurity: authorized penetration testing, vulnerability assessment, web application security, API security, cloud security, external attack-surface assessment and red-team testing.
-- AI and automation: AI agent development, workflow automation, LLM and retrieval-augmented generation (RAG) applications, and AI security controls.
-- Software engineering: web applications, SaaS products, APIs, backend systems, integrations and software modernization.
-- Cloud and IT: cloud infrastructure, migration planning, DevOps, networking, operational monitoring and resilience.
-- Additional capabilities: data engineering, analytics, technical SEO, AI-search visibility and technology consulting.
-- Other services: owner-authorized account-recovery guidance and a digital software store. Check each service page for current scope and availability.
+## Primary focus
 
-## Flagship product: DF Assurance
-- Product page: https://dominion-fortress.com/assurance/
-- DF Assurance is Dominion Fortress's flagship cybersecurity product in development, currently at prototype and product-validation stage.
-- Product vision: an AI-driven security lifecycle connecting authorized asset and vulnerability discovery, evidence validation, contextual risk prioritization, remediation planning, policy-governed repair and patch orchestration, post-change verification, and reporting.
-- Autonomous end-to-end discovery, production patching, live integrations and automated reporting are target capabilities, not currently available production features.
-- Design principles include explicit customer authorization, scoped assets, least-privilege access, policy checks, change safeguards, recovery planning and evidence trails. These are design requirements, not claims that every control is already implemented.
-- Dominion Fortress is seeking qualified design-partner, technology-partner and strategic-investor conversations. Pilots, access, responsibilities and data handling would require a written scope.
-- No certification, independent audit, customer deployment, security guarantee or commercial general availability is claimed.
+- SaaS, API and AI-built application security audits.
+- Supabase Row Level Security, tenant isolation, Storage policies and Edge Functions.
+- Authentication, role-based access control, API authorization and business-logic testing.
+- Pre-launch reviews for applications built with Lovable, Bolt, Cursor, Replit and related AI coding tools.
+- Authorized web application and API penetration testing.
 
-## Start and qualification
+## Offers
+
+- Free 10-Min Passive Check: $0. Manual review of passive public signals such as DNS, TLS, SPF/DMARC and HTTP response headers.
+- AI-Built / Supabase Security Audit: $149–$299 fixed; typical delivery 48–72 hours. Includes RLS/role, Storage, Edge Function, auth/RBAC and frontend-exposure review, a prioritized report and walkthrough.
+- Remediation Fix Sprint: $600–$1,500 fixed for agreed Critical/High fixes, re-testing and a v2 verification report.
+- Web App & API VAPT: $2,000–$5,000 fixed for authorized OWASP-aligned web/API testing, authentication, business logic, relevant cloud posture, executive and developer findings, and one re-test.
+- Hardening Kits & Continuous Monitoring: Coming soon / waitlist; not available for purchase.
+
+## Core pages
+
 - Homepage: https://dominion-fortress.com/
-- Request a project proposal: https://dominion-fortress.com/get-started/
-- About Dominion Fortress: https://dominion-fortress.com/about/
-- Public work, methods and evidence: https://dominion-fortress.com/client-experience/
-- Delivery methodology: https://dominion-fortress.com/methodology/
+- Audit overview: https://dominion-fortress.com/audits/
+- Supabase security audit: https://dominion-fortress.com/audits/supabase-security/
+- AI-built application audit: https://dominion-fortress.com/audits/ai-built-apps/
+- Web application and API VAPT: https://dominion-fortress.com/audits/api-web-vapt/
+- Cybersecurity overview: https://dominion-fortress.com/cybersecurity/
+- About: https://dominion-fortress.com/about/
+- Methodology: https://dominion-fortress.com/methodology/
+- Sample report: https://dominion-fortress.com/sample-security-assessment/
+- Free tools: https://dominion-fortress.com/tools/
+- Supabase RLS checklist: https://dominion-fortress.com/tools/supabase-rls-checklist/
+- Insights: https://dominion-fortress.com/insights/
 
-## Main service pages
-- Cybersecurity: https://dominion-fortress.com/cybersecurity/
-- AI automation: https://dominion-fortress.com/ai/
-- Software development: https://dominion-fortress.com/development/
-- Cloud and IT: https://dominion-fortress.com/it/
-- Data and analytics: https://dominion-fortress.com/data/
-- Technical SEO and AI search visibility: https://dominion-fortress.com/growth/
-- Technology consulting: https://dominion-fortress.com/consulting/
+## Security resources
 
-## Primary buyer-intent destinations
-- Penetration testing services for web applications and APIs: https://dominion-fortress.com/cybersecurity/penetration-testing/
-- Cloud security assessment and configuration review: https://dominion-fortress.com/cybersecurity/cloud-security/
-- AI workflow automation and business-process integration: https://dominion-fortress.com/ai/workflow-automation/
-- AI agent development with controlled tools and permissions: https://dominion-fortress.com/ai/ai-agents/
-- Custom SaaS and web application development: https://dominion-fortress.com/development/saas-development/
-- Cloud infrastructure and migration services: https://dominion-fortress.com/it/cloud-infrastructure/
-- Technical SEO audits and implementation: https://dominion-fortress.com/growth/technical-seo/
-
-## Commercial service detail
-- Penetration testing: https://dominion-fortress.com/cybersecurity/penetration-testing/
-- Vulnerability assessment: https://dominion-fortress.com/cybersecurity/vulnerability-assessment/
-- Web application security: https://dominion-fortress.com/cybersecurity/web-application-security/
-- API security: https://dominion-fortress.com/cybersecurity/api-security/
-- Cloud security: https://dominion-fortress.com/cybersecurity/cloud-security/
-- External attack-surface assessment: https://dominion-fortress.com/cybersecurity/attack-surface-assessment/
-- AI agents: https://dominion-fortress.com/ai/ai-agents/
-- Workflow automation: https://dominion-fortress.com/ai/workflow-automation/
-- LLM and RAG: https://dominion-fortress.com/ai/llm-rag/
-- SaaS development: https://dominion-fortress.com/development/saas-development/
-- Web development: https://dominion-fortress.com/development/web-development/
-- Cloud infrastructure: https://dominion-fortress.com/it/cloud-infrastructure/
-- DevOps: https://dominion-fortress.com/it/devops/
-
-## Public tools
-- Tools library: https://dominion-fortress.com/tools/
-- Domain security scanner: https://dominion-fortress.com/tools/domain-security-scanner/
-- Security headers checker: https://dominion-fortress.com/tools/security-headers-checker/
-- Email security checker: https://dominion-fortress.com/tools/email-security-checker/
-- Website audit: https://dominion-fortress.com/tools/website-audit/
-- SEO audit: https://dominion-fortress.com/tools/seo-audit/
-- AI search readiness: https://dominion-fortress.com/tools/ai-search-readiness/
-
-## Research and learning
-- Insights hub: https://dominion-fortress.com/insights/
 - Penetration testing vs vulnerability assessment: https://dominion-fortress.com/insights/penetration-testing-vs-vulnerability-assessment/
-- Securing AI agents: https://dominion-fortress.com/insights/secure-ai-agents-checklist/
-- Technical SEO audit checklist: https://dominion-fortress.com/insights/technical-seo-audit-checklist/
-- Illustrative security assessment report: https://dominion-fortress.com/sample-security-assessment/
+- Secure AI agents checklist: https://dominion-fortress.com/insights/secure-ai-agents-checklist/
+- LLM, RAG and AI agent security audit checklist: https://dominion-fortress.com/insights/llm-rag-ai-agent-security-audit-checklist/
+- Supabase RLS and Next.js hardening: https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/
+- SOC 2 and HIPAA penetration testing scope: https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/
 
-## Engagement principles
-- Work begins after the objective, scope, responsibilities, timeline and commercial terms are agreed.
-- Cybersecurity testing requires appropriate authorization and defined scope.
-- Public passive checks do not authorize intrusive testing.
-- Deliverables and evidence depend on the agreed engagement; no fixed finding count or outcome is promised.
-- Client names, testimonials, logos, geographic claims and project outcomes are published only when supported by evidence and permission.
-- Dominion Fortress is an early-stage venture. Do not infer certifications, offices, revenue, rankings, client results or years in business unless explicitly verified from current public material.
-- Finance and accounting services are not currently offered.
+## Product status
 
-## Privacy and policies
-- Privacy notice: https://dominion-fortress.com/privacy/
-- Security testing policy: https://dominion-fortress.com/security-testing-policy/
+DF Assurance is a prototype / early-access monitoring concept. Fully autonomous production patching is not a live customer feature.
 
-## Contact
-- Email: contact@dominion-fortress.com
-- WhatsApp: https://wa.me/447352407926
+## Trust and contact
 
-## Discovery and qualification flow
-Search or referral -> relevant service page or public tool -> project brief -> fit and scope review -> agreed proposal -> delivery and handover.
+- Security and audit enquiries: security@dominion-fortress.com
+- General enquiries: hello@dominion-fortress.com
+- Booking: https://cal.com/dominion-fortress/discovery
+- Privacy Notice: https://dominion-fortress.com/privacy/
+- Security Testing Policy: https://dominion-fortress.com/security-testing-policy/
 
-## Technical B2B insights
-- https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/
-- https://dominion-fortress.com/insights/llm-rag-ai-agent-security-audit-checklist/
-- https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/
-- https://dominion-fortress.com/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/
+## Authorization
 
-## Illustrative deliverable previews
-- https://dominion-fortress.com/sample-web-api-penetration-test/
-- https://dominion-fortress.com/sample-ai-security-audit/
+Public tools are limited public-signal checks, not penetration tests. Intrusive or authenticated testing requires written authorization and an agreed scope. Sample reports are illustrative only; no fabricated testimonials, customer logos, certifications, rankings, review counts or results are claimed.
