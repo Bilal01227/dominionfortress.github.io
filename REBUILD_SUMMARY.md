@@ -15,7 +15,7 @@ Dominion Fortress remains described as an independent early-stage practice. The 
 
 | Offer | Price | Scope summary |
 |---|---:|---|
-| Free 10-Min External Surface Check | $0 | Manual review of passive public signals: DNS, TLS, SPF/DMARC, HTTP headers and public exposure signals. |
+| Free 10-Min Passive Check | $0 | Manual review of passive public signals: DNS, TLS, SPF/DMARC, HTTP headers and public exposure signals. |
 | AI-Built / Supabase Security Audit | $149–$299 fixed | 48–72 hours; manual RLS/role, Storage, Edge Function, auth/RBAC and frontend-exposure review; prioritized report and walkthrough. Audit fee credited toward a Fix Sprint when agreed. |
 | Remediation Fix Sprint | $600–$1,500 fixed | Patch agreed Critical/High findings, re-test and provide a v2 verification report. |
 | Web App & API VAPT | $2,000–$5,000 fixed | Authorized OWASP-aligned testing, authentication/RBAC and business logic, relevant cloud posture, executive and developer findings, and one re-test. |

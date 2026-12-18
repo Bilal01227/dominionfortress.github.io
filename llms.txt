@@ -12,7 +12,7 @@
 
 ## Offers
 
-- Free 10-Min External Surface Check: $0. Manual review of passive public signals such as DNS, TLS, SPF/DMARC and HTTP response headers.
+- Free 10-Min Passive Check: $0. Manual review of passive public signals such as DNS, TLS, SPF/DMARC and HTTP response headers.
 - AI-Built / Supabase Security Audit: $149–$299 fixed; typical delivery 48–72 hours. Includes RLS/role, Storage, Edge Function, auth/RBAC and frontend-exposure review, a prioritized report and walkthrough.
 - Remediation Fix Sprint: $600–$1,500 fixed for agreed Critical/High fixes, re-testing and a v2 verification report.
 - Web App & API VAPT: $2,000–$5,000 fixed for authorized OWASP-aligned web/API testing, authentication, business logic, relevant cloud posture, executive and developer findings, and one re-test.

@@ -9,7 +9,7 @@
   "turnstileStatus": "Not enabled. Add the public site key and implement server-side token verification before enabling the widget.",
   "offers": [
     {
-      "name": "Free 10-Min External Surface Check",
+      "name": "Free 10-Min Passive Check",
       "price": "$0",
       "scope": "Passive review of public DNS, TLS, SPF/DMARC and externally observable signals; manual review request."
     },
