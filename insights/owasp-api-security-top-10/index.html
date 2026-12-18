@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWASP API Security Top 10 for SaaS | Practical Fixes</title>
+<meta name="description" content="Map the OWASP API Top 10 to SaaS ownership, field authorization, abuse limits and release evidence. Includes a free checklist.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/insights/owasp-api-security-top-10/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="OWASP API Security Top 10 for SaaS | Practical Fixes">
+<meta property="og:description" content="Map the OWASP API Top 10 to SaaS ownership, field authorization, abuse limits and release evidence. Includes a free checklist.">
+<meta property="og:url" content="https://dominion-fortress.com/insights/owasp-api-security-top-10/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OWASP API Security Top 10 for SaaS | Practical Fixes">
+<meta name="twitter:description" content="Map the OWASP API Top 10 to SaaS ownership, field authorization, abuse limits and release evidence. Includes a free checklist.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"OWASP API Security Top 10 for SaaS | Practical Fixes","description":"Map the OWASP API Top 10 to SaaS ownership, field authorization, abuse limits and release evidence. Includes a free checklist.","url":"https://dominion-fortress.com/insights/owasp-api-security-top-10/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"OWASP API Top 10","item":"https://dominion-fortress.com/insights/owasp-api-security-top-10/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a random invoice ID an access check?","acceptedAnswer":{"@type":"Answer","text":"No. An unpredictable identifier does not show whether the caller has permission to read or update that record."}},{"@type":"Question","name":"Can one GraphQL endpoint need many checks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each operation and sensitive field can have a different audience, ownership condition and cost."}}]},{"@type":"Article","headline":"Turn the OWASP API Security Top 10 into release checks","description":"Map the OWASP API Top 10 to SaaS ownership, field authorization, abuse limits and release evidence. Includes a free checklist.","image":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","url":"https://dominion-fortress.com/insights/owasp-api-security-top-10/","author":{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},"publisher":{"@id":"https://dominion-fortress.com/#organization"},"dateModified":"2026-12-19","datePublished":"2026-12-19"}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>OWASP API Top 10</nav>
+<main id="main" class="reading">
+<p class="kicker">Engineering guide</p><h1>Turn the OWASP API Security Top 10 into release checks</h1><p class="byline">Dominion Fortress · <time datetime="2026-12-19">19 December 2026</time></p><p class="intro">Start with one operation that changes money, access or customer records. Map each OWASP API Security Top 10 category to a business decision and a control owner. A short list of evidenced decisions is more useful than a checklist with every box ticked.</p><h2>The 2023 categories applied to a SaaS invoice API</h2><div class="scroll" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th scope="col">Category</th><th scope="col">Decision</th><th scope="col">Control to verify</th></tr></thead><tbody><tr><td>API1 · Object authorization</td><td>Which invoice?</td><td>Scope lookups to current tenant membership.</td></tr><tr><td>API2 · Authentication</td><td>Who is calling?</td><td>Validate session expiry, issuer and audience.</td></tr><tr><td>API3 · Property authorization</td><td>Which fields?</td><td>Allow only approved reads and changes.</td></tr><tr><td>API4 · Resource consumption</td><td>How much work?</td><td>Bound page size, query cost and job concurrency.</td></tr><tr><td>API5 · Function authorization</td><td>Which actions?</td><td>Require explicit billing approval authority.</td></tr><tr><td>API6 · Sensitive business flows</td><td>How frequently?</td><td>Control repeated trials, credits and refunds.</td></tr><tr><td>API7 · Server-side request forgery</td><td>Where can a service connect?</td><td>Restrict destinations, redirects and network egress.</td></tr><tr><td>API8 · Misconfiguration</td><td>What ships?</td><td>Remove debugging and review cross-origin access.</td></tr><tr><td>API9 · Inventory management</td><td>Which versions remain live?</td><td>Track routes and retire old versions.</td></tr><tr><td>API10 · Unsafe API consumption</td><td>What enters from partners?</td><td>Validate response schemas, size and timeouts.</td></tr></tbody></table></div><p>Broken object level authorization, often called BOLA or IDOR, concerns the particular record. Broken function level authorization, or BFLA, concerns the action itself. A customer may legitimately read an invoice and still lack permission to refund it. Both checks belong near the operation, even if the same interface already distinguishes viewers and administrators.</p><p>Property authorization adds a third question. A clerk who can edit an internal note should not be able to alter a paid amount. Avoid mass assignment by defining the exact editable fields. Return only what the caller needs. This example assumes a trusted session, an invoice model with a workspace relation and a database client similar to Prisma.</p><h2>Update only the allowed property</h2><pre id="example"><code>async function updateNote(session, invoiceId, input, db) {
+  const userId = session?.user?.id
+  if (!userId || typeof invoiceId !== &#x27;string&#x27; || !invoiceId ||
+      typeof input?.note !== &#x27;string&#x27; || input.note.length &gt; 500) {
+    return { ok: false }
+  }
+  const { count } = await db.invoice.updateMany({
+    where: { id: invoiceId, workspace: {
+      members: { some: { userId, role: &#x27;BILLING_EDITOR&#x27; } }
+    }},
+    data: { note: input.note }
+  })
+  return { ok: count === 1 }
+}</code></pre><button type="button" data-copy="example">Copy snippet</button><span class="copy-note" role="status"></span><p>Use the <a href="/tools/api-security-checklist/">API security checklist</a> to record your review, or see what the <a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a> covers.</p><p>Request counts alone are weak protection for expensive API work. A single export can consume more resources than many small reads. Limit concurrent exports by tenant, cap the number of records and reserve capacity before starting work. For GraphQL, review field permissions and operation cost as well as the transport endpoint. Reject excess work consistently with a documented retry policy.</p><p>Sensitive flows deserve their own counters. Consider a legitimate customer retrying a refund after a timeout. A stable idempotency key paired with a stored outcome helps you return the same result without creating a second credit. Apply relevant business limits independently of network rate limits.</p><p>External services introduce another trust boundary. Limit what an import job can reach and validate partner responses before storing data. Record failures without logging bearer tokens, personal details or complete response bodies.</p><h2>Keep the evidence small enough to maintain</h2><ol><li>Assign an owner and removal date to each supported version. Include background and partner operations in the same inventory.</li><li>For each sensitive change, document a permitted role, a denied role and the expected data difference. Verify the condition using controlled fixtures.</li><li>Review the highest cost operation and record the actual limits in force. Revisit the map when billing, permissions or integrations change.</li></ol><h2>Reference material</h2><ul><li><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/">OWASP API Security Top 10, 2023</a></li></ul><section class="answers"><h2>Frequently asked questions</h2><details><summary>Is a random invoice ID an access check?</summary><p>No. An unpredictable identifier does not show whether the caller has permission to read or update that record.</p></details><details><summary>Can one GraphQL endpoint need many checks?</summary><p>Yes. Each operation and sensitive field can have a different audience, ownership condition and cost.</p></details></section>
+<section class="group-block"><h2>Continue with your team</h2><div class="tiles"><a class="stack-link" href="/tools/api-security-checklist/">API security checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/api-web-vapt/">Web app &amp; API VAPT<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/vendor-security-questionnaire-without-soc-2/">Vendor questionnaires<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/?offer=audit#project-form" class="btn secondary">Discuss an audit</a></div>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>

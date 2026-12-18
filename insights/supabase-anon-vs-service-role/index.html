@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supabase anon vs service_role | Frontend Key Safety</title>
+<meta name="description" content="Learn which Supabase keys belong in a browser, how VITE_ and NEXT_PUBLIC_ work, and how to respond to a secret exposure. Free checklist included.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/insights/supabase-anon-vs-service-role/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Supabase anon vs service_role | Frontend Key Safety">
+<meta property="og:description" content="Learn which Supabase keys belong in a browser, how VITE_ and NEXT_PUBLIC_ work, and how to respond to a secret exposure. Free checklist included.">
+<meta property="og:url" content="https://dominion-fortress.com/insights/supabase-anon-vs-service-role/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Supabase anon vs service_role | Frontend Key Safety">
+<meta name="twitter:description" content="Learn which Supabase keys belong in a browser, how VITE_ and NEXT_PUBLIC_ work, and how to respond to a secret exposure. Free checklist included.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Supabase anon vs service_role | Frontend Key Safety","description":"Learn which Supabase keys belong in a browser, how VITE_ and NEXT_PUBLIC_ work, and how to respond to a secret exposure. Free checklist included.","url":"https://dominion-fortress.com/insights/supabase-anon-vs-service-role/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Supabase keys explained","item":"https://dominion-fortress.com/insights/supabase-anon-vs-service-role/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I hide my project URL?","acceptedAnswer":{"@type":"Answer","text":"Treat it as public configuration. Restrict access through authentication, database grants, RLS and carefully scoped server actions."}},{"@type":"Question","name":"Is renaming a public variable enough?","acceptedAnswer":{"@type":"Answer","text":"No. Rebuild and redeploy after correcting the boundary. Revoke any exposed private credential and review how it was used."}}]},{"@type":"Article","headline":"Which Supabase keys can go in a frontend?","description":"Learn which Supabase keys belong in a browser, how VITE_ and NEXT_PUBLIC_ work, and how to respond to a secret exposure. Free checklist included.","image":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","url":"https://dominion-fortress.com/insights/supabase-anon-vs-service-role/","author":{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},"publisher":{"@id":"https://dominion-fortress.com/#organization"},"dateModified":"2026-12-19","datePublished":"2026-12-19"}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Supabase keys explained</nav>
+<main id="main" class="reading">
+<p class="kicker">Engineering guide</p><h1>Which Supabase keys can go in a frontend?</h1><p class="byline">Dominion Fortress · <time datetime="2026-12-19">19 December 2026</time></p><p class="intro">Use a publishable key for a browser client and keep secret keys exclusively on a trusted server. Supabase’s legacy anon and service_role keys serve similar public and privileged purposes respectively. A public project identifier does not replace data permissions.</p><h2>Classify by authority instead of variable name</h2><div class="scroll" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th scope="col">Credential</th><th scope="col">Intended location</th><th scope="col">Release decision</th></tr></thead><tbody><tr><td>Publishable or legacy anon</td><td>Browser or public client</td><td>Review grants and RLS for the resulting roles.</td></tr><tr><td>Secret or legacy service_role</td><td>Trusted backend</td><td>Isolate, restrict and rotate if exposed.</td></tr><tr><td>User access token</td><td>The current user’s session</td><td>Prevent logging and handle expiry.</td></tr><tr><td>Database connection password</td><td>Restricted database client</td><td>Never include in a distributed bundle.</td></tr></tbody></table></div><p>A developer using the browser SDK will see a project URL and a public key in traffic. The relevant question is what the database permits for someone using that key. Review anonymous grants, row policies and storage paths. Replacing a publishable key does not fix a permission mistake.</p><p>A private key is different. An elevated server client can bypass row-level controls. Putting its credential in a public variable makes the authority available to everyone who receives the build. A hosting dashboard marking a setting as sensitive cannot undo a compiler substituting it into the JavaScript it ships.</p><p>Vite deliberately exposes variables prefixed with VITE_ to client code. Next.js can inline NEXT_PUBLIC_ values at build time. Avoid client modules importing shared configuration objects that also include private settings. Even server-only values can leak through props, debugging pages, serialized errors or generated configuration files.</p><h2>Keep a narrow frontend configuration</h2><pre id="example"><code># Example variable names only. Use your public project settings.
+# Vite client
+VITE_SUPABASE_URL=https://project.example
+VITE_SUPABASE_PUBLISHABLE_KEY=
+
+# Next.js client
+NEXT_PUBLIC_SUPABASE_URL=https://project.example
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+
+# Configure server credentials separately in your server secret store.</code></pre><button type="button" data-copy="example">Copy snippet</button><span class="copy-note" role="status"></span><p>Use the <a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a> to record your review, or see what the <a href="/audits/bolt-security-audit/">Bolt.new security audit</a> covers.</p><p>Inspect your own final release artifact with your approved secret detection tool, including generated source maps and pre-rendered files. Configure findings to identify file and variable names without displaying secret values. Compare the compiled configuration with a small allowlist maintained by the release owner. Check preview deployments too.</p><p>If a privileged credential reached a browser, assume it was copied. Restrict or revoke affected access immediately where possible. Coordinate replacement with dependent services and follow the project’s current key management procedure. Legacy JWT-based keys can have wider session implications than a separately managed server secret. Review that impact before rotating signing material.</p><p>Replacing a repository value alone leaves old deployments, caches, logs and downloads in circulation. Review relevant activity for unexpected changes and preserve an incident timeline without copying credentials into a ticket.</p><h2>Close the incident with evidence</h2><ol><li>Document which environment, build and credential type were affected. Record the first possible exposure and containment time.</li><li>Deploy the server-only integration, retire the exposed key and verify that permitted service calls still work. Confirm outdated credentials are no longer accepted through the provider’s controls.</li><li>Retire old artifacts where possible. Record affected data and follow your incident response plan. Add a release check that would have prevented the same mistake.</li></ol><h2>Reference material</h2><ul><li><a href="https://supabase.com/docs/guides/api/api-keys">Supabase API keys</a></li><li><a href="https://vite.dev/guide/env-and-mode">Vite environment variables</a></li><li><a href="https://nextjs.org/docs/app/guides/environment-variables">Next.js public variables</a></li></ul><section class="answers"><h2>Frequently asked questions</h2><details><summary>Should I hide my project URL?</summary><p>Treat it as public configuration. Restrict access through authentication, database grants, RLS and carefully scoped server actions.</p></details><details><summary>Is renaming a public variable enough?</summary><p>No. Rebuild and redeploy after correcting the boundary. Revoke any exposed private credential and review how it was used.</p></details></section>
+<section class="group-block"><h2>Continue with your team</h2><div class="tiles"><a class="stack-link" href="/tools/supabase-rls-checklist/">Supabase RLS checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/bolt-security-audit/">Bolt.new security audit<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/supabase-rls-policies/">Multi-tenant RLS policies<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/?offer=audit#project-form" class="btn secondary">Discuss an audit</a></div>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>

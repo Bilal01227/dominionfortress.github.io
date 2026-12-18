@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supabase RLS Policies for Multi-Tenant SaaS | SQL Examples</title>
+<meta name="description" content="Write Supabase RLS policies for multi-tenant SaaS. Compare USING and WITH CHECK, index membership lookups and verify access with a free checklist.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominion-fortress.com/insights/supabase-rls-policies/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dominion Fortress">
+<meta property="og:title" content="Supabase RLS Policies for Multi-Tenant SaaS | SQL Examples">
+<meta property="og:description" content="Write Supabase RLS policies for multi-tenant SaaS. Compare USING and WITH CHECK, index membership lookups and verify access with a free checklist.">
+<meta property="og:url" content="https://dominion-fortress.com/insights/supabase-rls-policies/">
+<meta property="og:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta property="og:image:alt" content="Dominion Fortress logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Supabase RLS Policies for Multi-Tenant SaaS | SQL Examples">
+<meta name="twitter:description" content="Write Supabase RLS policies for multi-tenant SaaS. Compare USING and WITH CHECK, index membership lookups and verify access with a free checklist.">
+<meta name="twitter:image" content="https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/Dominion%20Fortress%20Logo.jpg" type="image/jpeg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
+<noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Supabase RLS Policies for Multi-Tenant SaaS | SQL Examples","description":"Write Supabase RLS policies for multi-tenant SaaS. Compare USING and WITH CHECK, index membership lookups and verify access with a free checklist.","url":"https://dominion-fortress.com/insights/supabase-rls-policies/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Multi-tenant RLS policies","item":"https://dominion-fortress.com/insights/supabase-rls-policies/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a SELECT policy for an update?","acceptedAnswer":{"@type":"Answer","text":"Yes, plan the read policy for the rows an editor needs to update. Otherwise a legitimate update can affect no visible rows."}},{"@type":"Question","name":"Should the invoice policy depend on editable profile metadata?","acceptedAnswer":{"@type":"Answer","text":"No. Keep authorization in a controlled membership source. User-editable profile fields are unsuitable for assigning tenant privileges."}}]},{"@type":"Article","headline":"Supabase RLS policies for multi-tenant SaaS","description":"Write Supabase RLS policies for multi-tenant SaaS. Compare USING and WITH CHECK, index membership lookups and verify access with a free checklist.","image":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","url":"https://dominion-fortress.com/insights/supabase-rls-policies/","author":{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},"publisher":{"@id":"https://dominion-fortress.com/#organization"},"dateModified":"2026-12-19","datePublished":"2026-12-19"}]}</script>
+<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/sales-machine.js?v=20261219" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Multi-tenant RLS policies</nav>
+<main id="main" class="reading">
+<p class="kicker">Engineering guide</p><h1>Supabase RLS policies for multi-tenant SaaS</h1><p class="byline">Dominion Fortress · <time datetime="2026-12-19">19 December 2026</time></p><p class="intro">Use verified membership to decide which rows a customer can read and change. A client-supplied organization ID is a selection, never proof of membership. Pair grants with row policies and protect the membership table itself.</p><h2>Which decision belongs where?</h2><div class="scroll" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th scope="col">Decision</th><th scope="col">Mechanism</th><th scope="col">Invoice example</th></tr></thead><tbody><tr><td>Can this role issue a query?</td><td>Schema and table grants</td><td>Keep anon out of private invoices.</td></tr><tr><td>Which rows are visible?</td><td>USING</td><td>An authenticated member sees invoices in their organization.</td></tr><tr><td>Which new value is acceptable?</td><td>WITH CHECK</td><td>Only an editor can write a permitted result.</td></tr><tr><td>Can a row change tenants?</td><td>Column permissions</td><td>Only description is editable in this example.</td></tr></tbody></table></div><p>Consider a fresh staging schema with public.memberships(user_id, org_id, role) and public.invoices(id, org_id, description). Both IDs use UUIDs. A trusted administrative process manages memberships. Ordinary users can read their own membership but cannot add themselves, change roles or move memberships. Assuming that last property without enforcing it defeats the invoice policy.</p><p>The example uses the authenticated Postgres role for signed-in sessions. A request without a user session normally uses anon. A signed-in anonymous Auth user is a separate case and can have the authenticated role. If the product restricts anonymous Auth accounts, include that requirement in your identity check.</p><p>Review existing policies and inherited privileges first. Permissive policies may combine with OR, so adding one narrow condition beside a broad allow rule will not narrow access. Run these statements once on fresh test tables, with no inherited or column grants and no other policies. Keep administrative writes on a separate trusted path.</p><h2>SQL for member reads and editor updates</h2><pre id="example"><code>begin;
+alter table public.memberships enable row level security;
+alter table public.invoices enable row level security;
+revoke all on public.memberships, public.invoices
+  from public, anon, authenticated;
+grant select on public.memberships, public.invoices to authenticated;
+grant update (description) on public.invoices to authenticated;
+create index membership_lookup on public.memberships (user_id, org_id);
+create index invoice_tenant on public.invoices (org_id);
+create policy my_memberships on public.memberships
+  for select to authenticated
+  using (user_id = (select auth.uid()));
+create policy member_reads on public.invoices
+  for select to authenticated using (
+    exists (select 1 from public.memberships m
+      where m.user_id = (select auth.uid()) and m.org_id = invoices.org_id)
+  );
+create policy editor_updates on public.invoices
+  for update to authenticated
+  using (exists (select 1 from public.memberships m
+    where m.user_id = (select auth.uid()) and m.org_id = invoices.org_id
+    and m.role in (&#x27;editor&#x27;,&#x27;owner&#x27;)))
+  with check (exists (select 1 from public.memberships m
+    where m.user_id = (select auth.uid()) and m.org_id = invoices.org_id
+    and m.role in (&#x27;editor&#x27;,&#x27;owner&#x27;)));
+commit;</code></pre><button type="button" data-copy="example">Copy snippet</button><span class="copy-note" role="status"></span><p>Use the <a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a> to record your review, or see what the <a href="/audits/supabase-security/">Supabase security</a> covers.</p><p>The two update expressions look similar because the same editor rule governs both versions of the record. The column grant prevents even a person who edits in two organizations from moving an invoice between them. Insert and delete remain unavailable. Add those operations only when a business rule describes who needs them and what should happen.</p><p>Index the membership lookup and tenant column before comparing performance with representative data. Include explicit organization filters in application queries for planning efficiency. Keep the policy in place even if a screen already supplies that filter.</p><h2>What to record in a regression test</h2><ol><li>Create synthetic organizations with a viewer, an editor and a member of both. Record the expected readable invoice IDs for each session.</li><li>Confirm a viewer can read an allowed description and cannot update it. Verify the editor’s approved update persists and the tenant column stays unchanged.</li><li>Remove membership through the authorized administrative path. Confirm subsequent reads reflect that change. Repeat the checks using ordinary sessions because privileged database clients can bypass RLS.</li></ol><h2>Reference material</h2><ul><li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase row level security</a></li></ul><section class="answers"><h2>Frequently asked questions</h2><details><summary>Do I need a SELECT policy for an update?</summary><p>Yes, plan the read policy for the rows an editor needs to update. Otherwise a legitimate update can affect no visible rows.</p></details><details><summary>Should the invoice policy depend on editable profile metadata?</summary><p>No. Keep authorization in a controlled membership source. User-editable profile fields are unsuitable for assigning tenant privileges.</p></details></section>
+<section class="group-block"><h2>Continue with your team</h2><div class="tiles"><a class="stack-link" href="/tools/supabase-rls-checklist/">Supabase RLS checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/supabase-security/">Supabase security<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/supabase-storage-security/">Private Supabase Storage<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/?offer=audit#project-form" class="btn secondary">Discuss an audit</a></div>
+</main>
+<footer class="base-foot"><div class="foot-wrap">
+<div class="foot-grid">
+<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
+<a href="/audits/supabase-security/">Supabase security</a>
+<a href="/audits/lovable-security-audit/">Lovable security audit</a>
+<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
+<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
+<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
+<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
+<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
+<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
+<a href="/tools/csp-header-generator/">CSP header generator</a>
+<a href="/tools/security-headers-grader/">Security headers grader</a>
+<a href="/tools/api-security-checklist/">API security checklist</a>
+<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/tools/domain-security-scanner/">Domain security scanner</a>
+<a href="/tools/email-security-checker/">Email security checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/seo-audit/">SEO audit</a>
+<a href="/tools/website-audit/">Website audit</a>
+<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
+<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
+<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
+<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
+<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
+<a href="/sample-security-assessment/">Sample report</a>
+<a href="/sample-ai-security-audit/">AI sample report</a>
+<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
+<a href="/methodology/">Methodology</a>
+<a href="/client-experience/">Public work &amp; evidence</a></div>
+<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
+<a href="/get-started/">Project intake</a>
+<a href="/privacy/">Privacy notice</a>
+<a href="/security-testing-policy/">Security testing policy</a>
+<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
+<a href="/ai/">AI &amp; automation</a>
+<a href="/development/">Software development</a>
+<a href="/it/">Cloud &amp; IT</a>
+<a href="/data/">Data engineering</a>
+<a href="/growth/">Growth</a>
+<a href="/consulting/">Consulting</a>
+<a href="/digital-store/">Digital software store</a>
+<a href="/industries/mining/">Mining</a>
+<a href="/platform/">Delivery platform</a>
+<a href="/intelligence/">Research</a>
+<a href="/capital-partners/">Partners</a></details></div>
+</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
+<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
+<a href="#top">Back to top ↑</a></div></div></footer>
+
+</body>
+</html>
