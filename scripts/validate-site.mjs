@@ -148,3 +148,84 @@ console.log('Noindex routes excluded: ' + noindexRoutes.length);
 console.log('Alternate canonical routes excluded: ' + alternateCanonicalRoutes.length);
 console.log('Inline scripts syntax-checked: ' + checkedInlineScripts);
 console.log('Internal links checked: no broken root-relative links.');
+
+// Check the static version a crawler sees before it runs JavaScript.
+const titles = new Set(), descriptions = new Set(), graph = new Map();
+const site = 'https://dominion-fortress.com';
+const config = JSON.parse(fs.readFileSync('site-config.json', 'utf8'));
+let structured = 0, faqCount = 0;
+for (const file of htmlFiles) {
+  const source = fs.readFileSync(file, 'utf8');
+  const route = routeFor(file);
+  const requirePage = (condition, message) => {
+    if (!condition) throw new Error(file + ' — ' + message);
+  };
+  const title = source.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const desc = source.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
+  const decoded = value => value.replace(/&(?:amp|lt|gt|quot|#x27);/g, c => ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#x27;':"'"}[c]));
+  for (const [name,raw,seen,limit] of [['title',title,titles,60],['description',desc,descriptions,155]]) {
+    const value = decoded(raw).trim();
+    requirePage(value.length > 0 && value.length <= limit, name+' length '+value.length);
+    requirePage(!seen.has(value), 'duplicate '+name);
+    seen.add(value);
+  }
+  requirePage((source.match(/<h1\b/gi)||[]).length === 1,'expected one H1');
+  requirePage(source.includes('<html lang="en"'), 'missing document language');
+  requirePage(source.includes('mailto:'+config.email) && source.includes(config.whatsapp), 'contact details');
+  requirePage(source.includes(config.booking), 'missing booking link');
+  const image = source.match(/property="og:image" content="([^"]+)"/)?.[1];
+  requirePage(image?.startsWith(site+'/') && knownFiles.has(decodeURIComponent(image.slice(site.length+1))), 'invalid preview image');
+  requirePage(source.includes('name="twitter:image" content="'+image+'"'),'missing social card image');
+  const nodes = [];
+  for (const block of source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    const data = JSON.parse(block[1]);
+    nodes.push(...(data['@graph'] || [data]));
+    structured++;
+  }
+  const get = type => nodes.find(node=>node['@type']===type);
+  requirePage(get('Organization')?.email === config.email, 'organization email');
+  requirePage(route==='/' || get('BreadcrumbList'), 'breadcrumbs');
+  requirePage(!/AggregateRating/i.test(source),'unsupported rating');
+  if (/^\/audits\//.test(route)) requirePage(get('Service')?.offers && get('FAQPage'), 'missing service or FAQ');
+  if (/^\/insights\/.+/.test(route)) requirePage(get('Article'), 'missing article');
+  if (/^\/tools\/.+/.test(route) && siteRoutes.has(route)) requirePage(get('SoftwareApplication')?.offers?.price==='0','tool price');
+  if (get('FAQPage')) {
+    const answers = [...source.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)];
+    for (const entry of get('FAQPage').mainEntity) {
+      requirePage(answers.some(a=>decoded(a[1])===entry.name && decoded(a[2])===entry.acceptedAnswer.text),'FAQ mismatch');
+      faqCount++;
+    }
+  }
+  const neighbors = new Set();
+  for (const match of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    const u = new URL(decoded(match[1]),site+route);
+    if (u.origin !== site) continue;
+    if (siteRoutes.has(u.pathname)) neighbors.add(u.pathname);
+    const target = decodeURIComponent(u.pathname).slice(1) + (u.pathname.endsWith('/')?'index.html':'');
+    requirePage(knownFiles.has(target),'missing target '+target);
+    if (u.hash) requirePage(fs.readFileSync(target,'utf8').includes('id="'+decodeURIComponent(u.hash.slice(1))+'"'),'broken fragment '+match[1]);
+  }
+  graph.set(route,neighbors);
+}
+const depth = new Map([['/',0]]);
+for (const [from,level] of depth) {
+  for (const to of graph.get(from)) if (!depth.has(to)) depth.set(to,level+1);
+}
+const orphans = [...siteRoutes].filter(route=>!depth.has(route));
+if (orphans.length) throw new Error('Unreachable from home: '+orphans.join(', '));
+for (const f of files.filter(f=>f.endsWith('.js'))) {
+  const code = fs.readFileSync(f,'utf8');
+  new vm.Script(code,{filename:f});
+  if (/\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/.test(code)) throw new Error(f+' contains an HTML sink');
+}
+for (const f of sourceFiles) {
+  const s = fs.readFileSync(f,'utf8');
+  if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|sb_secret_[\w-]{10,}|(?:service_role|secret_key)\s*[:=]\s*['"][^'"]{12,}/i.test(s))
+    throw new Error('Potential sensitive credential in '+f);
+  for (const jwt of s.matchAll(/\beyJ[\w-]+\.(eyJ[\w-]+)\.[\w-]+/g)) {
+    const payload = Buffer.from(jwt[1],'base64url').toString();
+    if (payload.includes('service_role')) throw new Error('Privileged token in '+f);
+  }
+}
+console.log(structured+' parsed JSON-LD blocks, '+faqCount+' visible FAQ matches, '+titles.size+' unique titles and descriptions.');
+console.log(depth.size+' sitemap URLs reachable from home. Maximum link depth '+Math.max(...depth.values())+'.');
