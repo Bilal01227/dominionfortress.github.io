@@ -193,6 +193,7 @@ window.__DF_SALES_MACHINE_BOOTED=true;
   window.addEventListener('df:analytics-consent',event=>{
     if(event.detail==='accepted'){initializeGA4();if(started)window.DFTrack=activeTrack;else startTracking();}
     else if(event.detail==='rejected'){
+      if(typeof window.gtag==='function')window.gtag('consent','update',{analytics_storage:'denied'});
       window.DFTrack=noop;
       try { [KEY,START,'df_landing','df_utm_source','df_utm_medium','df_utm_campaign','df_utm_term','df_utm_content'].forEach(key=>sessionStorage.removeItem(key)); } catch {}
     }
