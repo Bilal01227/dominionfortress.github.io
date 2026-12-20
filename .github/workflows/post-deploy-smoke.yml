@@ -57,6 +57,13 @@ jobs:
           grep -q 'audit-hero' /tmp/home.html
           grep -q 'df-experience.css?v=20261219' /tmp/home.html
           grep -q 'df-experience.js?v=20261219' /tmp/home.html
+          fetch_retry "$base/services/" /tmp/services.html
+          grep -q '<link rel="canonical" href="https://dominion-fortress.com/services/">' /tmp/services.html
+          grep -q '<title>Technology Services | Dominion Fortress</title>' /tmp/services.html
+          grep -q 'Technology services for secure, scalable growth.' /tmp/services.html
+          grep -q 'Secure' /tmp/services.html
+          grep -q 'Build' /tmp/services.html
+          grep -q 'Discover' /tmp/services.html
           fetch_retry "$base/assurance/" /tmp/assurance.html
           fetch_retry "$base/df-assurance/" /tmp/assurance-legacy.html
           grep -q '<link rel="canonical" href="https://dominion-fortress.com/assurance/">' /tmp/assurance.html
@@ -93,6 +100,12 @@ jobs:
           fetch_retry "$base/assets/df-experience.css?v=20261219" /tmp/df-experience.css
           fetch_retry "$base/assets/df-experience.js?v=20261219" /tmp/df-experience.js
           fetch_retry "$base/assets/sales-machine.js?v=20261219" /tmp/sales-machine.js
+          grep -Fq 'G-1JRZ8TH5SY' /tmp/sales-machine.js
+          grep -Fq 'sendGA4(eventName,metadata,slug)' /tmp/sales-machine.js
+          grep -Fq "lead_submitted:'generate_lead'" /tmp/sales-machine.js
+          grep -Fq "analytics_storage:'denied'" /tmp/sales-machine.js
+          grep -Fq 'Google Analytics 4 (GA4)' /tmp/privacy.html
+          grep -Fq 'https://dominion-fortress.com/services/' /tmp/sitemap.xml
           fetch_retry "$base/Dominion%20Fortress%20Logo.jpg" /tmp/df-logo.jpg
           fetch_retry "$base/site.webmanifest" /tmp/site.webmanifest
           test -s /tmp/df-experience.css
