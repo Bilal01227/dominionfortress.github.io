@@ -85,6 +85,19 @@ for (const file of htmlFiles) {
   if (!html.includes('rel="icon"') || !html.includes('rel="manifest"')) throw new Error('Favicon/manifest link missing from ' + file);
 }
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const servicesPage = fs.readFileSync(path.join(root, 'services/index.html'), 'utf8');
+if (!siteRoutes.has('/services/')) throw new Error('Services hub must be included in the indexable sitemap.');
+if (!homepage.includes('href="/services/"') || !homepage.includes('connected-capabilities')) {
+  throw new Error('Homepage must link to the visible Secure / Build / Discover service section.');
+}
+for (const required of ['/cybersecurity/','/development/','/ai/','/growth/']) {
+  if (!servicesPage.includes('href="' + required + '"')) {
+    throw new Error('Services hub is missing division link: ' + required);
+  }
+}
+if (/Free 10-Min Manual Review/i.test(homepage)) {
+  throw new Error('The free passive check must not be described as a manual application review.');
+}
 const forbiddenHomepageClaims = [
   /since\s+2010/i,
   /Sarah Johnson|Michael Chen|Emily Roberts/i,
@@ -103,6 +116,20 @@ for (const required of ['id="project-form"', 'privacy_acknowledged', 'capture-sa
 }
 const sharedJs = fs.readFileSync(path.join(root, 'assets/df-experience.js'), 'utf8');
 if (sharedJs.includes('.innerHTML')) throw new Error('Use safe DOM updates for shared controls.');
+const salesMachine = fs.readFileSync(path.join(root, 'assets/sales-machine.js'), 'utf8');
+if (!salesMachine.includes("G-1JRZ8TH5SY")
+    || !salesMachine.includes("lead_submitted:'generate_lead'")
+    || !salesMachine.includes("analytics_storage:'granted'")
+    || !salesMachine.includes("analytics_storage:'denied'")
+    || !salesMachine.includes("sendGA4(eventName,metadata,slug);")
+    || !salesMachine.includes("track('email_click'")
+    || !salesMachine.includes("track('book_call_click'")) {
+  throw new Error('Consent-gated GA4 lead and page analytics are not configured.');
+}
+const privacyPage = fs.readFileSync(path.join(root, 'privacy/index.html'), 'utf8');
+if (!privacyPage.includes('Google Analytics 4 (GA4)')) {
+  throw new Error('Privacy notice must disclose consent-gated GA4 analytics.');
+}
 
 let checkedInlineScripts = 0;
 for (const file of htmlFiles) {

@@ -1,5 +1,5 @@
 # Dominion Fortress
-> Independent SaaS security reviews and software engineering. Fixed USD pricing. Written authorization (Rules of Engagement) confirmed before active testing. Async worldwide delivery across US, UK, EU, GCC, and global time zones.
+> Independent, founder-led technology practice connecting cybersecurity, AI engineering, SaaS and software delivery, cloud and data systems, and technical search visibility. Project-scoped, remote-first delivery for international customers.
 
 - Free 10-Min External Surface Check — $0, passive signals only.
 - AI-Built / Supabase Security Audit — $149–$299 fixed, 48–72 hours. 100% of the audit fee is credited toward a Fix Sprint within 14 days.
@@ -12,6 +12,7 @@
 
 ## Primary buyer-intent destinations
 - [Dominion Fortress | SaaS, API & Supabase Security Audits](https://dominion-fortress.com/)
+- [All technology services: Secure, Build and Discover](https://dominion-fortress.com/services/)
 - [Project intake](https://dominion-fortress.com/get-started/)
 - [About](https://dominion-fortress.com/about/)
 - [Methodology](https://dominion-fortress.com/methodology/)
@@ -19,6 +20,11 @@
 - [Security testing policy](https://dominion-fortress.com/security-testing-policy/)
 - [Privacy notice](https://dominion-fortress.com/privacy/)
 - [DF Assurance prototype](https://dominion-fortress.com/assurance/)
+
+## Service divisions
+- Secure: cybersecurity assessments, application and API security, cloud security and AI security — [Cybersecurity](https://dominion-fortress.com/cybersecurity/)
+- Build: SaaS and custom software, AI agents, workflow automation, data and cloud engineering — [Software development](https://dominion-fortress.com/development/) and [AI services](https://dominion-fortress.com/ai/)
+- Discover: technical SEO, content architecture, AEO and GEO readiness — [Growth and search visibility](https://dominion-fortress.com/growth/)
 
 ## Audits
 - [Compare audits](https://dominion-fortress.com/audits/)
