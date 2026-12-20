@@ -120,7 +120,10 @@ const salesMachine = fs.readFileSync(path.join(root, 'assets/sales-machine.js'),
 if (!salesMachine.includes("G-1JRZ8TH5SY")
     || !salesMachine.includes("lead_submitted:'generate_lead'")
     || !salesMachine.includes("analytics_storage:'granted'")
-    || !salesMachine.includes("analytics_storage:'denied'")) {
+    || !salesMachine.includes("analytics_storage:'denied'")
+    || !salesMachine.includes("sendGA4(eventName,metadata,slug);")
+    || !salesMachine.includes("track('email_click'")
+    || !salesMachine.includes("track('book_call_click'")) {
   throw new Error('Consent-gated GA4 lead and page analytics are not configured.');
 }
 const privacyPage = fs.readFileSync(path.join(root, 'privacy/index.html'), 'utf8');
