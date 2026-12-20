@@ -95,8 +95,14 @@ for (const required of ['/cybersecurity/','/development/','/ai/','/growth/']) {
     throw new Error('Services hub is missing division link: ' + required);
   }
 }
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  if (/Request Free 10-Min Manual Review/i.test(html)) {
+    throw new Error('The free passive check CTA must not be labeled as a manual application review: ' + file);
+  }
+}
 if (/Free 10-Min Manual Review/i.test(homepage)) {
-  throw new Error('The free passive check must not be described as a manual application review.');
+  throw new Error('The homepage must distinguish the free passive external check from the paid manual app audit.');
 }
 const forbiddenHomepageClaims = [
   /since\s+2010/i,
