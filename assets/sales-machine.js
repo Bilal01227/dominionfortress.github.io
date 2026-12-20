@@ -63,8 +63,15 @@ window.__DF_SALES_MACHINE_BOOTED=true;
     };
     const name=eventMap[eventName];
     if(!name)return;
+    const campaignParams=new URLSearchParams();
+    const currentParams=new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(key=>{
+      const value=currentParams.get(key);
+      if(value)campaignParams.set(key,value.slice(0,150));
+    });
+    const campaignQuery=campaignParams.toString();
     const params={
-      page_location:location.origin+location.pathname,
+      page_location:location.origin+location.pathname+(campaignQuery?'?'+campaignQuery:''),
       page_path:location.pathname.slice(0,500),
       page_title:(document.title||'').slice(0,200),
       service_slug:String(slug||'').slice(0,100)
