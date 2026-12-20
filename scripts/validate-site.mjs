@@ -85,6 +85,19 @@ for (const file of htmlFiles) {
   if (!html.includes('rel="icon"') || !html.includes('rel="manifest"')) throw new Error('Favicon/manifest link missing from ' + file);
 }
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const servicesPage = fs.readFileSync(path.join(root, 'services/index.html'), 'utf8');
+if (!siteRoutes.has('/services/')) throw new Error('Services hub must be included in the indexable sitemap.');
+if (!homepage.includes('href="/services/"') || !homepage.includes('connected-capabilities')) {
+  throw new Error('Homepage must link to the visible Secure / Build / Discover service section.');
+}
+for (const required of ['/cybersecurity/','/development/','/ai/','/growth/']) {
+  if (!servicesPage.includes('href="' + required + '"')) {
+    throw new Error('Services hub is missing division link: ' + required);
+  }
+}
+if (/Free 10-Min Manual Review/i.test(homepage)) {
+  throw new Error('The free passive check must not be described as a manual application review.');
+}
 const forbiddenHomepageClaims = [
   /since\s+2010/i,
   /Sarah Johnson|Michael Chen|Emily Roberts/i,
