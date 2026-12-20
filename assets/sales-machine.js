@@ -53,16 +53,13 @@ window.__DF_SALES_MACHINE_BOOTED=true;
     if(consent()!=='accepted'||typeof window.gtag!=='function')return;
     const eventMap={
       page_view:'page_view',
-      form_interaction:'form_start',
+      form_interaction:'form_interaction',
       lead_submitted:'generate_lead',
       whatsapp_click:'whatsapp_click',
       email_click:'email_click',
       book_call_click:'book_call_click',
       scanner_cta_click:'scanner_cta_click',
-      cta_click:'cta_click',
-      session_pause:'session_pause',
-      session_resume:'session_resume',
-      page_exit:'page_exit'
+      cta_click:'cta_click'
     };
     const name=eventMap[eventName];
     if(!name)return;
