@@ -140,6 +140,7 @@ window.__DF_SALES_MACHINE_BOOTED=true;
       const metadata=extra&&extra.metadata&&typeof extra.metadata==='object'?extra.metadata:{};
       const slug=(extra&&extra.service_slug)||serviceSlug(location.pathname,eventName==='lead_submitted'?metadata.service:'');
       send({event_name:String(eventName||'').slice(0,80),path:location.pathname.slice(0,500),service_slug:slug,...(extra||{})},payloadBase);
+      sendGA4(eventName,metadata,slug);
     }
     activeTrack=track;
     window.DFTrack=track;
@@ -161,6 +162,14 @@ window.__DF_SALES_MACHINE_BOOTED=true;
       if(/allow analytics|reject analytics|keep off|turn off|privacy choices|open navigation menu|close navigation menu/.test(normalizedLabel))return;
       const rawHref=a.getAttribute('href')||'';
       const href=a.href?safeHref(a.href):'';
+      if(/^mailto:/i.test(rawHref)){
+        track('email_click',{metadata:{label,href:'mailto:'}});
+        return;
+      }
+      if(a.href&&/cal\.com/i.test(a.href)){
+        track('book_call_click',{metadata:{label,href:safeHref(a.href)}});
+        return;
+      }
       if(a.href&&/whatsapp|wa\.me/i.test(a.href)){
         track('whatsapp_click',{metadata:{label}});
         return;
