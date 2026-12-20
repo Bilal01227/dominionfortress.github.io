@@ -116,6 +116,17 @@ for (const required of ['id="project-form"', 'privacy_acknowledged', 'capture-sa
 }
 const sharedJs = fs.readFileSync(path.join(root, 'assets/df-experience.js'), 'utf8');
 if (sharedJs.includes('.innerHTML')) throw new Error('Use safe DOM updates for shared controls.');
+const salesMachine = fs.readFileSync(path.join(root, 'assets/sales-machine.js'), 'utf8');
+if (!salesMachine.includes("G-1JRZ8TH5SY")
+    || !salesMachine.includes("lead_submitted:'generate_lead'")
+    || !salesMachine.includes("analytics_storage:'granted'")
+    || !salesMachine.includes("analytics_storage:'denied'")) {
+  throw new Error('Consent-gated GA4 lead and page analytics are not configured.');
+}
+const privacyPage = fs.readFileSync(path.join(root, 'privacy/index.html'), 'utf8');
+if (!privacyPage.includes('Google Analytics 4 (GA4)')) {
+  throw new Error('Privacy notice must disclose consent-gated GA4 analytics.');
+}
 
 let checkedInlineScripts = 0;
 for (const file of htmlFiles) {
