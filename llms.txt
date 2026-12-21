@@ -1,98 +1,43 @@
 # Dominion Fortress
-> Independent, founder-led technology practice connecting cybersecurity, AI engineering, SaaS and software delivery, cloud and data systems, and technical search visibility. Project-scoped, remote-first delivery for international customers.
 
-- Free 10-Min External Surface Check — $0, passive signals only.
-- AI-Built / Supabase Security Audit — $149–$299 fixed, 48–72 hours. 100% of the audit fee is credited toward a Fix Sprint within 14 days.
-- Remediation Fix Sprint — $600–$1,500 fixed. Includes retest and v2 verification report.
-- Web App & API VAPT — $2,000–$5,000 fixed. One retest included.
-- Hardening Kits and DF Assurance Monitoring — early access / waitlist. DF Assurance is a prototype.
-- Email: contact.dominionfortress@gmail.com
-- WhatsApp: https://wa.me/447352407926
-- Discovery: https://cal.com/dominion-fortress/discovery
+> Founder-led security practice focused on authorized security audits and hardening for AI-built SaaS applications, Next.js, Supabase, web applications, APIs and cloud environments.
 
-## Primary buyer-intent destinations
-- [Dominion Fortress | SaaS, API & Supabase Security Audits](https://dominion-fortress.com/)
-- [All technology services: Secure, Build and Discover](https://dominion-fortress.com/services/)
-- [Project intake](https://dominion-fortress.com/get-started/)
-- [About](https://dominion-fortress.com/about/)
-- [Methodology](https://dominion-fortress.com/methodology/)
-- [Sample report](https://dominion-fortress.com/sample-security-assessment/)
-- [Security testing policy](https://dominion-fortress.com/security-testing-policy/)
-- [Privacy notice](https://dominion-fortress.com/privacy/)
-- [DF Assurance prototype](https://dominion-fortress.com/assurance/)
+Founder: Muhammad Bilal Anwar, Founder & CEO.  
+Contact: contact.dominionfortress@gmail.com  
+WhatsApp: https://wa.me/447352407926  
+Website: https://dominion-fortress.com/
 
-## Service divisions
-- Secure: cybersecurity assessments, application and API security, cloud security and AI security — [Cybersecurity](https://dominion-fortress.com/cybersecurity/)
-- Build: SaaS and custom software, AI agents, workflow automation, data and cloud engineering — [Software development](https://dominion-fortress.com/development/) and [AI services](https://dominion-fortress.com/ai/)
-- Discover: technical SEO, content architecture, AEO and GEO readiness — [Growth and search visibility](https://dominion-fortress.com/growth/)
+## Commercial offers
+- Free Surface Check: $0 — client-side and public signals only; no authenticated testing.
+- AI-App / SaaS Security Audit: $149-$299 — scoped review; audit fee credited toward a Fix Sprint booked within 14 days.
+- Remediation Fix Sprint: $600-$1,500 — agreed fixes and verification.
+- Full Web & API VAPT: $2,000-$5,000 — authorized manual testing of defined web and API assets.
 
-## Audits
-- [Compare audits](https://dominion-fortress.com/audits/)
-- [Supabase security](https://dominion-fortress.com/audits/supabase-security/)
-- [Lovable security audit](https://dominion-fortress.com/audits/lovable-security-audit/)
-- [Bolt.new security audit](https://dominion-fortress.com/audits/bolt-security-audit/)
-- [Cursor & Replit audit](https://dominion-fortress.com/audits/cursor-security-audit/)
-- [Next.js security audit](https://dominion-fortress.com/audits/nextjs-security-audit/)
-- [Web app & API VAPT](https://dominion-fortress.com/audits/api-web-vapt/)
+Prices are USD planning ranges. Final scope, access, exclusions and fee are agreed before work. Active security testing requires written authorization from the system owner or an authorized representative. Public examples are illustrative only. No client logos, testimonials, certifications or outcome claims are implied.
 
-## Free tools
-- [All free tools](https://dominion-fortress.com/tools/)
-- [Supabase RLS checklist](https://dominion-fortress.com/tools/supabase-rls-checklist/)
-- [CSP header generator](https://dominion-fortress.com/tools/csp-header-generator/)
-- [Security headers grader](https://dominion-fortress.com/tools/security-headers-grader/)
-- [API security checklist](https://dominion-fortress.com/tools/api-security-checklist/)
-- [AI app launch checklist](https://dominion-fortress.com/tools/ai-app-launch-checklist/)
-- [Domain security scanner](https://dominion-fortress.com/tools/domain-security-scanner/)
-- [Email security checker](https://dominion-fortress.com/tools/email-security-checker/)
-- [Security headers checker](https://dominion-fortress.com/tools/security-headers-checker/)
-- [SEO audit](https://dominion-fortress.com/tools/seo-audit/)
-- [Website audit](https://dominion-fortress.com/tools/website-audit/)
-- [AI search readiness](https://dominion-fortress.com/tools/ai-search-readiness/)
+## Canonical pages
+- https://dominion-fortress.com/
+- https://dominion-fortress.com/about/
+- https://dominion-fortress.com/cybersecurity/
+- https://dominion-fortress.com/cybersecurity/penetration-testing/
+- https://dominion-fortress.com/cybersecurity/web-application-security/
+- https://dominion-fortress.com/cybersecurity/cloud-security/
+- https://dominion-fortress.com/ai/ai-security/
+- https://dominion-fortress.com/ai/ai-agents/
+- https://dominion-fortress.com/tools/
+- https://dominion-fortress.com/tools/domain-security-scanner/
+- https://dominion-fortress.com/tools/security-headers-checker/
+- https://dominion-fortress.com/tools/email-security-checker/
+- https://dominion-fortress.com/sample-ai-security-audit/
+- https://dominion-fortress.com/sample-web-api-penetration-test/
+- https://dominion-fortress.com/insights/
+- https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/
+- https://dominion-fortress.com/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/
+- https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/
 
-## Guides
-- [All guides](https://dominion-fortress.com/insights/)
-
-## Supabase
-- [Multi-tenant RLS policies](https://dominion-fortress.com/insights/supabase-rls-policies/)
-- [Private Supabase Storage](https://dominion-fortress.com/insights/supabase-storage-security/)
-- [Edge Function security](https://dominion-fortress.com/insights/supabase-edge-functions-security/)
-- [Supabase keys explained](https://dominion-fortress.com/insights/supabase-anon-vs-service-role/)
-- [Supabase and Next.js Production Architecture Review](https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/)
-
-## AI-Built Apps
-- [One-hour AI app launch review](https://dominion-fortress.com/insights/ai-app-pre-launch-security/)
-- [LLM, RAG and AI Agent Security Audit Checklist](https://dominion-fortress.com/insights/llm-rag-ai-agent-security-audit-checklist/)
-- [Secure AI Agents | Permissions and Deployment Checklist](https://dominion-fortress.com/insights/secure-ai-agents-checklist/)
-
-## Next.js & API
-- [Next.js App Router security](https://dominion-fortress.com/insights/nextjs-app-router-security/)
-- [OWASP API Top 10](https://dominion-fortress.com/insights/owasp-api-security-top-10/)
-
-## Compliance & Readiness
-- [Vendor questionnaires](https://dominion-fortress.com/insights/vendor-security-questionnaire-without-soc-2/)
-- [SOC 2 and HIPAA Penetration Testing Scope and Cost](https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/)
-
-## General Security
-- [Owner recovery checklist](https://dominion-fortress.com/insights/account-recovery-owner-checklist/)
-- [Penetration Test vs Vulnerability Assessment](https://dominion-fortress.com/insights/penetration-testing-vs-vulnerability-assessment/)
-
-## Software, operations & search
-- [Automation Consulting Checklist for Business Workflows](https://dominion-fortress.com/insights/automation-consulting-discovery-checklist/)
-- [Business Software Buying Checklist for Teams](https://dominion-fortress.com/insights/business-software-subscription-buying-checklist/)
-- [Cloud Migration Readiness Checklist for Business Systems](https://dominion-fortress.com/insights/cloud-migration-readiness-checklist/)
-- [Data Pipeline Reliability Checklist for Analytics](https://dominion-fortress.com/insights/data-pipeline-reliability-checklist/)
-- [Multi-Tenant SaaS Architecture for a Fixed-Scope MVP](https://dominion-fortress.com/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/)
-- [International B2B SEO for Service Pages](https://dominion-fortress.com/insights/international-b2b-seo-service-pages/)
-- [SaaS MVP Scope Checklist for Product Teams](https://dominion-fortress.com/insights/saas-mvp-scope-checklist/)
-- [Technical SEO checklist](https://dominion-fortress.com/insights/technical-seo-audit-checklist/)
-
-## Other services
-- [Cybersecurity](https://dominion-fortress.com/cybersecurity/)
-- [AI & automation](https://dominion-fortress.com/ai/)
-- [AI workflow automation](https://dominion-fortress.com/ai/workflow-automation/)
-- [Software development](https://dominion-fortress.com/development/)
-- [Data engineering](https://dominion-fortress.com/data/)
-- [Cloud & IT](https://dominion-fortress.com/it/)
-- [Growth](https://dominion-fortress.com/growth/)
-- [Consulting](https://dominion-fortress.com/consulting/)
-- [Digital software store](https://dominion-fortress.com/digital-store/)
+## Human-facing policies and intake
+- https://dominion-fortress.com/get-started/
+- https://dominion-fortress.com/methodology/
+- https://dominion-fortress.com/client-experience/
+- https://dominion-fortress.com/privacy/
+- https://dominion-fortress.com/security-testing-policy/

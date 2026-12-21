@@ -1,17 +1,58 @@
 {
-  "purpose": "Reference only. Static pages do not fetch this file. See REBUILD_SUMMARY.md for the synchronized edits.",
-  "email": "contact.dominionfortress@gmail.com",
-  "futureEmail": "security@dominion-fortress.com",
-  "migration": "Verify the new mailbox first. Update every static HTML contact and Organization, llms.txt and validation checks together. The existing security disclosure channel is separate.",
-  "whatsapp": "https://wa.me/447352407926",
-  "availability": "Worldwide",
-  "booking": "https://cal.com/dominion-fortress/discovery",
-  "offers": {
-    "Free 10-Min External Surface Check": "$0",
-    "AI-Built / Supabase Security Audit": "$149–$299",
-    "Remediation Fix Sprint": "$600–$1,500",
-    "Web App & API VAPT": "$2,000–$5,000"
-  },
-  "credit": "100% of the audit fee is credited toward a Fix Sprint within 14 days.",
-  "earlyAccess": "Hardening Kits and DF Assurance Monitoring are waitlist only."
+  "SITE_URL": "https://dominion-fortress.com",
+  "BRAND_NAME": "Dominion Fortress",
+  "FOUNDER_NAME": "Muhammad Bilal Anwar",
+  "FOUNDER_ROLE": "Founder & CEO",
+  "PRIMARY_EMAIL": "contact.dominionfortress@gmail.com",
+  "WHATSAPP_NUMBER": "+44 7352 407926",
+  "SAME_AS_URLS": [],
+  "PRICING_TIERS": [
+    {
+      "name": "Free Surface Check",
+      "price": "$0",
+      "scope": "Client-side and public signals only."
+    },
+    {
+      "name": "AI-App / SaaS Security Audit",
+      "price": "$149-$299",
+      "scope": "Scoped manual security review; audit fee credited toward a Fix Sprint booked within 14 days."
+    },
+    {
+      "name": "Remediation Fix Sprint",
+      "price": "$600-$1,500",
+      "scope": "Agreed remediation backlog and verification."
+    },
+    {
+      "name": "Full Web & API VAPT",
+      "price": "$2,000-$5,000",
+      "scope": "Authorized manual testing of defined web and API scope."
+    }
+  ],
+  "CANONICAL_ROUTES": [
+    "/",
+    "/about/",
+    "/cybersecurity/",
+    "/cybersecurity/penetration-testing/",
+    "/cybersecurity/web-application-security/",
+    "/cybersecurity/cloud-security/",
+    "/ai/ai-security/",
+    "/ai/ai-agents/",
+    "/tools/",
+    "/tools/domain-security-scanner/",
+    "/tools/security-headers-checker/",
+    "/tools/email-security-checker/",
+    "/sample-ai-security-audit/",
+    "/sample-web-api-penetration-test/",
+    "/insights/",
+    "/insights/supabase-rls-nextjs-production-hardening/",
+    "/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/",
+    "/insights/soc2-hipaa-penetration-testing-cost-scope/"
+  ],
+  "UTILITY_ROUTES": [
+    "/privacy/",
+    "/security-testing-policy/",
+    "/get-started/",
+    "/client-experience/",
+    "/methodology/"
+  ]
 }
