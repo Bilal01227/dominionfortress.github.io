@@ -30,7 +30,7 @@
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
-<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/cybersecurity/">Cybersecurity services</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-web-api-penetration-test/">Illustrative web and API penetration-test report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
 <div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Web &amp; API sample report</nav>
 <main id="main" class="reading">
@@ -52,36 +52,36 @@
 <p>This is a fictional report preview, not a penetration test, audit opinion or proof of customer work. Real testing is performed only after written authorization and agreement on assets, techniques, time windows, exclusions and emergency contacts.</p>
 <p><a class="btn" href="/get-started/?service=Web%20%26%20API%20Penetration%20Testing">Discuss an authorized assessment →</a></p>
 
-<section class="group-block"><h2>Related tools and reviews</h2><div class="tiles"><a class="stack-link" href="/tools/api-security-checklist/">API security checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/api-web-vapt/">Web app &amp; API VAPT<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/" class="btn secondary">Send a project brief</a></div>
+<section class="group-block"><h2>Related tools and reviews</h2><div class="tiles"><a class="stack-link" href="/cybersecurity/penetration-testing/">API penetration-testing scope</a><a class="stack-link" href="/cybersecurity/penetration-testing/">Web and API penetration testing</a><a class="stack-link" href="/sample-web-api-penetration-test/">Illustrative web and API penetration-test report</a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/" class="btn secondary">Send a project brief</a></div>
 <section><h2>Illustrative sample findings</h2><p>All rows below are fictional demonstrations. No live target was tested and no customer issue is represented.</p><table><thead><tr><th>Finding ID</th><th>Severity</th><th>Affected Component</th><th>Root Cause</th><th>Remediation Diff</th><th>Verification Step</th></tr></thead><tbody><tr><td>WEB-01</td><td>High (illustrative)</td><td>Invoice export API</td><td>Endpoint accepts an object ID without checking that it belongs to the caller’s organization.</td><td>Load the record through a tenant-scoped query; enforce membership and row-level authorization.</td><td>Using two synthetic tenants, request the other tenant’s ID and confirm a deny response with no data.</td></tr><tr><td>API-02</td><td>Medium (illustrative)</td><td>Password-reset initiation</td><td>Sensitive workflow lacks account/network throttling and consistent abuse telemetry.</td><td>Add risk-based rate limits, non-enumerating responses and alert thresholds.</td><td>Exercise permitted and over-limit requests; confirm legitimate flow works and abuse is recorded.</td></tr><tr><td>WEB-03</td><td>Low–Medium (illustrative)</td><td>Browser security headers</td><td>Response omits a defensive header appropriate to the application’s embedding and content model.</td><td>Set tested CSP, nosniff and Referrer-Policy values; roll out with report-only checks.</td><td>Inspect final responses on key routes and run regression tests for legitimate app resources.</td></tr></tbody></table></section><section><h2>How to read this illustrative report</h2><p>This sample uses fictional application components and invented evidence to demonstrate report structure. No live host or API was tested; the reserved example domain <code>example.test</code> is not a client asset. The example findings should not be interpreted as observed issues in a real product.</p><p>A real report would identify the authorized assets, test accounts and roles, time window, methods, exclusions, assumptions and safety limits. Each result should separate confirmed evidence from a hypothesis, explain the business context and technical impact, state the severity rationale, and give a practical remediation and repeatable verification step.</p><p>Findings should not be inflated to meet a fixed count. A clean result, a limitation or an unresolved question should be reported honestly. A retest verifies only the agreed fix and test conditions; it does not certify the entire application or establish SOC 2/HIPAA compliance.</p></section><section id="df-trust-faq"><h2>Questions before an engagement</h2><h3>Are these client reports?</h3><p>No. These are illustrative fictional examples created to demonstrate the structure of a report. They do not represent completed client engagements.</p><h3>Do you test systems without written permission?</h3><p>No. Active testing begins only after the system owner or authorized representative approves the assets, methods, dates and exclusions in writing. See the <a href="/security-testing-policy/">authorized testing policy</a>.</p></section></main>
 <footer class="base-foot"><div class="foot-wrap">
 <div class="foot-grid">
-<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
-<a href="/audits/supabase-security/">Supabase security</a>
-<a href="/audits/lovable-security-audit/">Lovable security audit</a>
-<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
-<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
-<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
-<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
-<a href="/assurance/">DF Assurance prototype</a></div>
+<div><h2>Audits</h2><a href="/cybersecurity/">Cybersecurity services</a>
+<a href="/insights/supabase-rls-nextjs-production-hardening/">Supabase RLS security guide</a>
+<a href="/ai/ai-security/">Lovable application security audit</a>
+<a href="/ai/ai-security/">Bolt.new application security audit</a>
+<a href="/ai/ai-security/">Cursor application security audit</a>
+<a href="/cybersecurity/web-application-security/">Next.js application security review</a>
+<a href="/cybersecurity/penetration-testing/">Web and API penetration testing</a>
+<a href="/cybersecurity/">Cybersecurity services</a></div>
 <div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
-<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
-<a href="/tools/csp-header-generator/">CSP header generator</a>
-<a href="/tools/security-headers-grader/">Security headers grader</a>
-<a href="/tools/api-security-checklist/">API security checklist</a>
-<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
+<a href="/insights/supabase-rls-nextjs-production-hardening/">Supabase RLS hardening guide</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/tools/security-headers-checker/">Security headers checker</a>
+<a href="/cybersecurity/penetration-testing/">API penetration-testing scope</a>
+<a href="/sample-ai-security-audit/">Illustrative AI app audit</a>
 <a href="/tools/domain-security-scanner/">Domain security scanner</a>
 <a href="/tools/email-security-checker/">Email security checker</a>
 <a href="/tools/security-headers-checker/">Security headers checker</a>
-<a href="/tools/seo-audit/">SEO audit</a>
-<a href="/tools/website-audit/">Website audit</a>
-<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
+<a href="/tools/">Free security tools</a>
+<a href="/tools/">Free security tools</a>
+<a href="/tools/">Free security tools</a></div>
 <div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
-<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
-<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
-<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
-<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
-<a href="/sample-security-assessment/">Sample report</a>
+<a href="/insights/supabase-rls-nextjs-production-hardening/">Supabase RLS production guide</a>
+<a href="/insights/supabase-rls-nextjs-production-hardening/">Next.js App Router security hardening</a>
+<a href="/sample-ai-security-audit/">Illustrative AI security audit</a>
+<a href="/cybersecurity/penetration-testing/">API security testing</a>
+<a href="/sample-web-api-penetration-test/">Illustrative web and API penetration-test report</a>
 <a href="/sample-ai-security-audit/">AI sample report</a>
 <a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
 <a href="/methodology/">Methodology</a>
@@ -91,17 +91,17 @@
 <a href="/privacy/">Privacy notice</a>
 <a href="/security-testing-policy/">Security testing policy</a>
 <a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
-<a href="/ai/">AI &amp; automation</a>
-<a href="/development/">Software development</a>
-<a href="/it/">Cloud &amp; IT</a>
-<a href="/data/">Data engineering</a>
-<a href="/growth/">Growth</a>
-<a href="/consulting/">Consulting</a>
-<a href="/digital-store/">Digital software store</a>
-<a href="/industries/mining/">Mining</a>
-<a href="/platform/">Delivery platform</a>
-<a href="/intelligence/">Research</a>
-<a href="/capital-partners/">Partners</a></details></div>
+<a href="/ai/ai-security/">AI application security audits</a>
+<a href="/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/">Multi-tenant SaaS architecture guide</a>
+<a href="/cybersecurity/cloud-security/">Cloud security assessments</a>
+<a href="/cybersecurity/cloud-security/">Cloud security assessment</a>
+<a href="/insights/">Security insights</a>
+<a href="/cybersecurity/">Cybersecurity services</a>
+<a href="/tools/">Free security tools</a>
+<a href="/cybersecurity/">Cybersecurity services</a>
+<a href="/tools/">Free security tools</a>
+<a href="/ai/ai-security/">AI application security</a>
+<a href="/about/">About Dominion Fortress</a></details></div>
 </div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
 <details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
 <a href="#top">Back to top ↑</a></div></div></footer>
