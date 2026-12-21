@@ -33,7 +33,14 @@ const routes=['/','/about/','/cybersecurity/','/cybersecurity/penetration-testin
  await page.fill('#address','example.com');await page.locator('#public-tool button').click();
  await page.waitForFunction(()=>document.querySelector('#result')?.innerText.includes('DMARC'));
  await page.goto(base+'/tools/security-headers-checker/');
- await page.fill('#address',['HTTP/2 200','Strict-Transport-Security: max-age=31536000','Content-Security-Policy: default-src \\'self\\'; frame-ancestors \\'none\\'','X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','Permissions-Policy: geolocation=()'].join('\n'));
+ await page.fill('#address',[
+  "HTTP/2 200",
+  "Strict-Transport-Security: max-age=31536000",
+  "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'",
+  "X-Content-Type-Options: nosniff",
+  "Referrer-Policy: strict-origin-when-cross-origin",
+  "Permissions-Policy: geolocation=()"
+].join('\n'));
  await page.locator('#public-tool button').click();
  await page.waitForFunction(()=>document.querySelector('#result')?.innerText.includes('6 of 6'));
  await page.goto(base+'/get-started/');
