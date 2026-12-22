@@ -1,7 +1,9 @@
 name: Static site build and security SEO validation
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - seo/inventory-prune-and-trust-overhaul
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,23 +12,38 @@ permissions:
 jobs:
   build-and-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build GitHub Pages static output
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
+      - name: Run PR32 content generator when supplied by the change
+        run: |
+          if [ -f scripts/build-site.mjs ]; then
+            node scripts/build-site.mjs
+          fi
       - name: Syntax-check scripts
         run: |
           node --check assets/df-experience.js
           node --check assets/public-checks.js
           node --check scripts/validate-site.mjs
           node --check scripts/browser-check.cjs
+          if [ -f assets/intake.js ]; then node --check assets/intake.js; fi
+          if [ -f scripts/build-site.mjs ]; then node --check scripts/build-site.mjs; fi
+          if [ -f scripts/submit-indexnow.mjs ]; then node --check scripts/submit-indexnow.mjs; fi
+          if [ -f workers/intake-worker/index.js ]; then node --check workers/intake-worker/index.js; fi
+      - name: Exercise PR32 Worker mocks when supplied
+        run: |
+          if [ -f scripts/worker-check.mjs ]; then
+            node scripts/worker-check.mjs
+          fi
+      - name: Build GitHub Pages static output
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
       - name: Validate generated HTML, sitemap, links and structured data
         env:
           SITE_ROOT: _site
@@ -35,7 +52,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/df-browser" --no-save playwright
           "$RUNNER_TEMP/df-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Serve Jekyll output and run browser tests
+      - name: Serve built site and run browser tests
         run: |
           python3 -m http.server 8031 --directory _site >/tmp/df-http.log 2>&1 &
           SERVER_PID=$!
