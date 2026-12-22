@@ -1,0 +1,23 @@
+name = "dominion-fortress-intake"
+main = "index.js"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+[vars]
+SITE_URL = "https://dominion-fortress.com"
+PRIMARY_EMAIL = "contact.dominionfortress@gmail.com"
+ALLOWED_ORIGIN = "https://dominion-fortress.com"
+# Replace with a sender address/domain verified in the Resend account.
+RESEND_FROM = "Dominion Fortress <verified-sender@your-verified-domain.example>"
+
+# Optional: configure a Turnstile widget in site-config.json and add the matching secret:
+# npx wrangler secret put TURNSTILE_SECRET
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+# Replace with a unique integer namespace ID from your Cloudflare account.
+namespace_id = "1002"
+
+[ratelimits.simple]
+limit = 5
+period = 60
