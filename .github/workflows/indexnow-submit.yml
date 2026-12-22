@@ -1,11 +1,12 @@
-name: Submit changed pages to IndexNow
+name: Submit changed canonical pages to IndexNow
 on:
   push:
     branches: [main]
     paths:
       - '**/*.html'
-      - 'index.html'
       - 'sitemap.xml'
+      - 'llms.txt'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,16 +14,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Check out full history
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Notify IndexNow search engines
+      - name: Notify IndexNow (skips cleanly before key setup)
         env:
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || secrets.INDEXNOW_KEY }}
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           GITHUB_SHA: ${{ github.sha }}
         run: node scripts/submit-indexnow.mjs

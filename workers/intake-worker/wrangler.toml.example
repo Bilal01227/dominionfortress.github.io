@@ -7,17 +7,13 @@ workers_dev = true
 SITE_URL = "https://dominion-fortress.com"
 PRIMARY_EMAIL = "contact.dominionfortress@gmail.com"
 ALLOWED_ORIGIN = "https://dominion-fortress.com"
-# Replace with a sender address/domain verified in the Resend account.
-RESEND_FROM = "Dominion Fortress <verified-sender@your-verified-domain.example>"
-
-# Optional: configure a Turnstile widget in site-config.json and add the matching secret:
-# npx wrangler secret put TURNSTILE_SECRET
+# Replace with a sender identity that has been verified by Resend.
+RESEND_FROM = "Dominion Fortress <security@your-verified-domain.example>"
 
 [[ratelimits]]
 name = "RATE_LIMITER"
 # Replace with a unique integer namespace ID from your Cloudflare account.
 namespace_id = "1002"
+simple = { limit = 5, period = 60 }
 
-[ratelimits.simple]
-limit = 5
-period = 60
+# Optional Turnstile secret: npx wrangler secret put TURNSTILE_SECRET

@@ -1,2 +1,8 @@
 include:
   - .well-known
+exclude:
+  - .github
+  - scripts
+  - workers
+  - README.md
+  - wrangler.toml
