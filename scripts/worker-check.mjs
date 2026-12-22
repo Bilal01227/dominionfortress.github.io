@@ -30,7 +30,7 @@ try{
  turnstileValid=true;
  const accepted=await worker.fetch(request({...payload,turnstileToken:'valid-token'}),{...env,TURNSTILE_SECRET:'turnstile-test-secret'});
  assert.equal(accepted.status,200);
- const body=await accepted.json();assert.equal(body.received,true);assert.match(body.message,/one business day/i);
+ const body=await accepted.json();assert.equal(body.received,true);assert.match(body.message,/1 business day/i);
  assert.equal(sent.length,2);
  assert.deepEqual(sent[0].to,['contact.dominionfortress@gmail.com']);assert.deepEqual(sent[0].reply_to,['security@example.test']);
  assert.deepEqual(sent[1].to,['security@example.test']);assert.match(sent[1].text,/one business day/i);
