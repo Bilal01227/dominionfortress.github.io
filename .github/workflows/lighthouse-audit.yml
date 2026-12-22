@@ -48,7 +48,7 @@ jobs:
             if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "$base/?release-check=$GITHUB_RUN_ID" -o /tmp/home.html \
               && grep -q 'Penetration Testing &amp; Cybersecurity for B2B Software' /tmp/home.html \
               && grep -q 'df-pricing-title' /tmp/home.html \
-              && ! grep -Eqi 'Mining|digital software store|account recovery|data engineering|technical SEO agency|since[[:space:]]+2010|\$149|\$299|\$600' /tmp/home.html; then
+              && ! grep -Eqi 'Mining|digital software store|account recovery|data engineering|technical SEO agency|since[[:space:]]+2010' /tmp/home.html; then
               echo 'Current B2B cybersecurity homepage release is visible.'
               exit 0
             fi

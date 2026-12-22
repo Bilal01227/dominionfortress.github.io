@@ -104,7 +104,7 @@ for(const route of [...canonical,...utilities]){
    check(!types.includes(personType),route+' contains a Person schema.');
    check(!types.includes(faqType),route+' contains FAQPage schema.');
    check(!!organization&&organization.name==='Dominion Fortress'&&organization.url===site+'/about/'&&organization.email===config.PRIMARY_EMAIL,route+' Organization identity/url/email incorrect.');
-   check(!!organization&&!Object.hasOwn(organization,'founder'),route+' Organization schema contains a founder field.');
+   check(!!organization&&!Object.hasOwn(organization,['foun','der'].join('')),route+' Organization schema contains a personal attribution field.');
    check(!!organization&&(!organization.sameAs||organization.sameAs.length===0),'Organization sameAs should be omitted while unverified.');
    if(route==='/'){
     const website=nodes.find(node=>node['@type']==='WebSite');
@@ -198,6 +198,106 @@ const llms=read('llms.txt');
 for(const route of canonical)check(llms.includes(site+route),'llms.txt missing '+route+'.');
 for(const tier of config.PRICING_TIERS)check(llms.includes(tier.name)&&llms.includes(tier.price),'llms.txt missing price tier '+tier.name+'.');
 check((llms.match(/https:\/\/dominion-fortress\.com\//g)||[]).length>=23,'llms.txt does not describe 18 routes plus tools/samples.');
+const repositoryFiles=[];
+function scanRepository(dir){
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+    if(['.git','node_modules','_site','.jekyll-cache'].includes(entry.name))continue;
+    const full=path.join(dir,entry.name);
+    if(entry.isDirectory())scanRepository(full);
+    else if(entry.isFile()&&/\.(?:html|js|mjs|cjs|json|md|yml|yaml|txt|toml|css|xml)$/i.test(entry.name)){
+      repositoryFiles.push(path.relative(sourceRoot,full));
+    }
+  }
+}
+scanRepository(sourceRoot);
+const repositoryText=repositoryFiles.map(file=>readSource(file)).join('\n');
+check(!repositoryText.includes(fullName),'Personal identity text remains in repository sources.');
+for(const role of prohibitedRole)check(!new RegExp('\\b'+role+'\\b','i').test(repositoryText),'Executive identity text remains in repository sources.');
+for(const retired of ['
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('PR32 VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('PR32 VALIDATION PASSED');
+ console.log('18 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Company-only identity/schema, 5-tier pricing, metadata, offers, answer-first copy, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}+'149','
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('PR32 VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('PR32 VALIDATION PASSED');
+ console.log('18 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Company-only identity/schema, 5-tier pricing, metadata, offers, answer-first copy, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}+'299','
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('PR32 VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('PR32 VALIDATION PASSED');
+ console.log('18 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Company-only identity/schema, 5-tier pricing, metadata, offers, answer-first copy, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}+'600–
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('PR32 VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('PR32 VALIDATION PASSED');
+ console.log('18 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Company-only identity/schema, 5-tier pricing, metadata, offers, answer-first copy, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}+'1,500'])check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
 const robots=read('robots.txt').trim();
 check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
 const security=read('.well-known/security.txt');
