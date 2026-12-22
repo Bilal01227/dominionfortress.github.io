@@ -9,7 +9,7 @@ on:
       - 'llms.txt'
       - 'assets/**'
       - '.github/workflows/lighthouse-audit.yml'
-        schedule:
+  schedule:
     - cron: '23 3 * * 1'
   workflow_dispatch:
 permissions:
@@ -17,10 +17,15 @@ permissions:
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out site and read sitemap
         uses: actions/checkout@v4
-      - name: Build Lighthouse URL list from every sitemap entry
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build Lighthouse URL list from sitemap
         id: sitemap
         shell: bash
         run: |
@@ -29,7 +34,7 @@ jobs:
           import fs from 'node:fs';
           const xml = fs.readFileSync('sitemap.xml', 'utf8');
           const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
-          if (!urls.length) throw new Error('No URLs found in sitemap.xml');
+          if (urls.length !== 18) throw new Error('Expected exactly 18 canonical sitemap URLs; found ' + urls.length);
           if (new Set(urls).size !== urls.length) throw new Error('Duplicate URLs found in sitemap.xml');
           fs.appendFileSync(process.env.GITHUB_OUTPUT, 'urls<<SITEMAP_URLS\n' + urls.join('\n') + '\nSITEMAP_URLS\n');
           console.log('Auditing ' + urls.length + ' sitemap URLs.');
@@ -41,15 +46,15 @@ jobs:
           base='https://dominion-fortress.com'
           for attempt in $(seq 1 18); do
             if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "$base/?release-check=$GITHUB_RUN_ID" -o /tmp/home.html \
-              && grep -q 'Security audits for AI-built SaaS apps' /tmp/home.html \
-              && grep -q 'audit-pricing' /tmp/home.html \
-              && ! grep -Eqi 'mining|digital software store|account recovery|data engineering|technical SEO agency|since[[:space:]]+2010|Sarah Johnson|Michael Chen|Emily Roberts|\\$297/month' /tmp/home.html; then
-              echo 'Current homepage release is visible.'
+              && grep -q 'Penetration Testing &amp; Cybersecurity for B2B Software' /tmp/home.html \
+              && grep -q 'df-pricing-title' /tmp/home.html \
+              && ! grep -Eqi 'Mining|digital software store|account recovery|data engineering|technical SEO agency|since[[:space:]]+2010|\$149|\$299|\$600' /tmp/home.html; then
+              echo 'Current B2B cybersecurity homepage release is visible.'
               exit 0
             fi
             sleep 10
           done
-          echo 'The updated homepage did not become visible after deployment.' >&2
+          echo 'The current homepage release was not publicly visible.' >&2
           exit 1
       - name: Audit every published sitemap URL
         uses: treosh/lighthouse-ci-action@v12
@@ -58,7 +63,7 @@ jobs:
           runs: 1
           uploadArtifacts: true
           temporaryPublicStorage: false
-      - name: Publish scores and Core Web Vitals to the workflow summary
+      - name: Publish Lighthouse scores and Core Web Vitals
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -104,12 +109,12 @@ jobs:
             '',
             '| URL | Performance | Accessibility | Best practices | SEO | LCP | INP* | CLS |',
             '|---|---:|---:|---:|---:|---:|---:|---:|',
-            ...uniqueRows.map(r => `| ${r.url} | ${r.performance} | ${r.accessibility} | ${r.bestPractices} | ${r.seo} | ${r.lcp} | ${r.inp} | ${r.cls} |`),
+            ...uniqueRows.map(r => '| ' + r.url + ' | ' + r.performance + ' | ' + r.accessibility + ' | ' + r.bestPractices + ' | ' + r.seo + ' | ' + r.lcp + ' | ' + r.inp + ' | ' + r.cls + ' |'),
             '',
             '*INP is field data when available; Lighthouse may not provide a lab value for every run.',
             '',
             '### Accessibility opportunities',
-            ...uniqueRows.flatMap(r => r.accessibilityIssues.map(issue => `- ${r.url}: ${issue}`)),
+            ...uniqueRows.flatMap(r => r.accessibilityIssues.map(issue => '- ' + r.url + ': ' + issue))
           ];
           const summary = lines.join('\n');
           console.log(summary);
