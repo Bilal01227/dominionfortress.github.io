@@ -1,0 +1,15 @@
+
+/* PR32 commercial pricing, intake and early-engagement components */
+.df-pricing{margin:2.5rem 0;padding:clamp(1.1rem,2vw,2rem);border:1px solid rgba(130,164,213,.24);border-radius:22px;background:linear-gradient(135deg,rgba(19,38,67,.5),rgba(7,11,18,.25))}
+.df-pricing h2{margin-top:0}.df-pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+.df-price-card{padding:1.15rem;border:1px solid rgba(130,164,213,.24);border-radius:16px;background:rgba(12,22,38,.75)}
+.df-price-card h3{margin:.15rem 0 .6rem;font-size:1.05rem;line-height:1.35}.df-price-value{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;color:#eaf2ff}.df-price-scope{font-size:.94rem;line-height:1.6;color:#c4d0e2}.df-price-days{font-size:.83rem;color:#9cb1cc}
+.df-commercial-terms,.df-early-cohort,.df-scan-comparison{padding:1rem;border-radius:14px;background:rgba(47,91,151,.16);border:1px solid rgba(130,164,213,.2);margin-top:1rem}
+.df-scan-comparison h3{margin-top:0}.df-scan-comparison ul{margin-bottom:0}.df-cohort-label{font-size:.8rem;font-weight:700;color:#a9c9ff;text-transform:uppercase;letter-spacing:.06em}
+.df-intake-card{margin:1.25rem 0;padding:clamp(1rem,2vw,1.5rem);border:1px solid rgba(100,150,220,.28);border-radius:18px;background:rgba(10,22,38,.75)}
+.df-intake-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.df-intake-form .field{display:flex;flex-direction:column;gap:.35rem;min-width:0}.df-intake-form .field.full{grid-column:1/-1}
+.df-intake-form label{font-weight:650;font-size:.92rem}.df-intake-form input,.df-intake-form select,.df-intake-form textarea{width:100%;min-height:46px;padding:.7rem .8rem;border-radius:9px;border:1px solid rgba(142,171,211,.38);background:#0b1423;color:#f3f7ff;font:inherit}
+.df-intake-form textarea{min-height:76px;resize:vertical}.df-intake-form button{justify-self:start}.df-intake-direct{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.8rem;font-size:.92rem}.df-intake-status{min-height:1.5rem;margin:.6rem 0;font-weight:650}.df-intake-message{margin:.6rem 0;padding:.8rem 1rem;border-radius:10px;background:rgba(49,122,88,.2);border:1px solid rgba(77,181,128,.35)}
+.df-intake-fallback{margin-top:.6rem;padding:.85rem;border:1px solid rgba(226,177,92,.35);border-radius:10px;background:rgba(139,87,18,.12)}.df-honeypot-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important}.df-turnstile{margin:.5rem 0}
+.df-tool-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+@media(max-width:760px){.df-pricing-grid{grid-template-columns:1fr}.df-intake-form{grid-template-columns:1fr}.df-intake-form .field.full{grid-column:auto}.df-price-value{font-size:1.3rem}}

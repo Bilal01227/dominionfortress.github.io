@@ -1,4 +1,7 @@
-```
-# No build artifacts, dependencies, or temp files detected in changes
-# Only source/config files present (.html, .js, .css)
-```
+_site/
+.jekyll-cache/
+node_modules/
+.wrangler/
+workers/intake-worker/wrangler.toml
+dist/
+coverage/
