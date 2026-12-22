@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Notify IndexNow (skips cleanly before key setup)
+      - name: Notify IndexNow (skips successfully until configured)
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || secrets.INDEXNOW_KEY }}
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}

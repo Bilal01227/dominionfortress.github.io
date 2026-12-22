@@ -1,41 +1,54 @@
-name: Static site build and security SEO validation
+name: PR32 static build, security and conversion verification
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - seo/inventory-prune-and-trust-overhaul
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build-and-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build configured pricing, schema and AI discovery files
+        run: node scripts/build-site.mjs
+      - name: Syntax-check site and Worker JavaScript
+        run: |
+          node --check assets/df-experience.js
+          node --check assets/public-checks.js
+          node --check assets/intake.js
+          node --check scripts/build-site.mjs
+          node --check scripts/validate-site.mjs
+          node --check scripts/browser-check.cjs
+          node --check scripts/worker-check.mjs
+          node --check scripts/submit-indexnow.mjs
+          node --check workers/intake-worker/index.js
+      - name: Exercise Worker security and Resend integration with mocks
+        run: node scripts/worker-check.mjs
       - name: Build GitHub Pages static output
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
-      - name: Syntax-check scripts
-        run: |
-          node --check assets/df-experience.js
-          node --check assets/public-checks.js
-          node --check scripts/validate-site.mjs
-          node --check scripts/browser-check.cjs
-      - name: Validate generated HTML, sitemap, links and structured data
+      - name: Validate generated HTML, schema and crawl inventory
         env:
           SITE_ROOT: _site
+          SOURCE_ROOT: .
         run: node scripts/validate-site.mjs
       - name: Install Playwright Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/df-browser" --no-save playwright
           "$RUNNER_TEMP/df-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Serve Jekyll output and run browser tests
+      - name: Serve built site and run desktop/mobile browser checks
         run: |
           python3 -m http.server 8031 --directory _site >/tmp/df-http.log 2>&1 &
           SERVER_PID=$!
