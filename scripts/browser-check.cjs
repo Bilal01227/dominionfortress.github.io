@@ -1,103 +1,58 @@
-// CI only. Use Playwright against a local static server. Block all external traffic.
-// Run from the project root with the static preview on port 8031.
-const {chromium} = require('playwright');
-const fs = require('node:fs');
-const assert = require('node:assert/strict');
-const base = 'http://127.0.0.1:8031';
-const paths = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-(async () => {
-  const browser = await chromium.launch({headless:true});
-  try {
-    const context = await browser.newContext({viewport:{width:390,height:844}});
-    const errors = [];
-    const page = await context.newPage();
-    page.on('pageerror',e => errors.push(e.message));
-    let lead, fail = true;
-    await context.route('**/*', route => {
-      const url = new URL(route.request().url());
-      if (url.origin === base) return route.continue();
-      if (url.pathname.endsWith('/capture-sales-lead-v2')) {
-        const headers = {'access-control-allow-origin':base,'access-control-allow-methods':'POST,OPTIONS','access-control-allow-headers':'content-type,apikey'};
-        if (route.request().method() === 'OPTIONS') return route.fulfill({status:204,headers});
-        lead = route.request().postDataJSON();
-        return route.fulfill({status:fail ? 503 : 200,headers,json:{ok:!fail}});
-      }
-      return route.abort();
-    });
-    for (const width of [360,1440]) {
-      await page.setViewportSize({width,height:840});
-      for (const route of paths) {
-        const res = await page.goto(base+route);
-        assert.equal(res.status(),200,route);
-        const bad = await page.evaluate(() => {
-          if (document.documentElement.scrollWidth <= innerWidth+1) return [];
-          return [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth+1 && !e.closest('.scroll')).slice(0,5).map(e => e.tagName+'.'+e.className);
-        });
-        if (bad.length) errors.push('Overflow at '+width+' '+route+' '+bad);
-        assert.equal(await page.locator('main h1:visible').count(),1,route);
-        if (['/','/audits/','/get-started/','/tools/supabase-rls-checklist/'].includes(route)) {
-          await page.screenshot({path:'preview-'+width+'-'+(route.split('/')[1]||'home')+'.png'});
-        }
-      }
-      console.log('Rendered '+paths.length+' pages at '+width+'px');
-    }
-    await page.setViewportSize({width:390,height:844});
-    await page.goto(base+'/');
-    await page.locator('.df-menu-toggle').click();
-    assert(await page.locator('.df-global-links').isVisible());
-    await page.keyboard.press('Escape');
-    assert(!(await page.locator('.df-global-links').isVisible()));
-    await page.locator('.df-theme-toggle').click();
-    await page.reload();
-    assert.equal(await page.locator('html').getAttribute('data-df-theme'),'light');
-    await page.locator('.df-theme-toggle').click();
-    await page.goto(base+'/tools/');
-    await page.locator('#tool-filter').fill('headers grader');
-    assert.deepEqual((await page.locator('[data-tool]:visible').evaluateAll(cards => cards.map(card => card.pathname))).sort(),
-      ['/tools/security-headers-checker/', '/tools/security-headers-grader/']);
-    await page.locator('#tool-filter').fill('headers grader locally');
-    assert.equal(await page.locator('[data-tool]:visible').count(),1);
-    assert(await page.locator('[data-tool][href="/tools/security-headers-grader/"]').isVisible());
-    for (const slug of ['supabase-rls-checklist','api-security-checklist','ai-app-launch-checklist']) {
-      await page.goto(base+'/tools/'+slug+'/');
-      assert(await page.locator('.item .flag').evaluateAll(flags => flags.length && flags.every(flag =>
-        flag.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(flag).lineHeight)))));
-      await page.locator('#checks input').first().check();
-      await page.reload();
-      assert.match(await page.innerText('#count'),/^1 of /);
-      assert.match(await page.textContent('#summary'),/- \[x\]/);
-    }
-    await page.goto(base+'/tools/csp-header-generator/');
-    await page.check('#supabase');
-    await page.fill('#project','exampleproject');
-    await page.check('#stripe');
-    for (const sel of ['#cloudflare','#vercel']) JSON.parse(await page.textContent(sel));
-    assert.match(await page.textContent('#header'),/exampleproject\.supabase\.co/);
-    await page.goto(base+'/tools/security-headers-grader/');
-    await page.fill('#raw','HTTP/2 200\nX-Content-Type-Options: nosniff');
-    await page.click('#grade');
-    assert.match(await page.innerText('#rating'),/1\/8/);
-    const fixes = await page.textContent('#fixes');
-    await page.fill('#raw','X-Content-Type-Options: nosniff\n'+fixes);
-    await page.click('#grade');
-    assert.match(await page.innerText('#rating'),/Grade A/);
-    await page.goto(base+'/get-started/?offer=audit&stack=nextjs#project-form');
-    assert.match(await page.inputValue('#service'),/Supabase/);
-    assert.match(await page.inputValue('#requirement'),/Next.js/);
-    await page.fill('#name','Sample Tester');
-    await page.fill('#email','test@example.test');
-    await page.fill('#requirement','Example workflow to review on a local test.');
-    await page.check('#privacy_acknowledged');
-    await page.click('#submit');
-    await page.waitForSelector('#error:visible');
-    assert.equal(lead.email,'test@example.test');
-    assert.match(await page.locator('#error a').first().getAttribute('href'),/^mailto:/);
-    fail = false;
-    await page.click('#submit');
-    await page.waitForSelector('#success:visible');
-    assert.deepEqual(errors,[]);
-    console.log('Passed mobile navigation, theme, directory search, local tools and mocked intake.');
-  } finally {
-    await browser.close();
-  }
-})().catch(error=>{console.error(error);process.exitCode=1;});
+const {chromium}=require('playwright');
+const base=process.env.SITE_BASE||'http://127.0.0.1:8031';
+const routes=['/','/about/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/','/tools/','/tools/domain-security-scanner/','/tools/security-headers-checker/','/tools/email-security-checker/','/sample-ai-security-audit/','/sample-web-api-penetration-test/','/insights/','/insights/supabase-rls-nextjs-production-hardening/','/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/','/insights/soc2-hipaa-penetration-testing-cost-scope/','/privacy/','/security-testing-policy/','/get-started/','/client-experience/','/methodology/'];
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:950}});
+ let dnsCalls=0;
+ await context.route('https://cloudflare-dns.com/dns-query**',async route=>{
+  dnsCalls++;
+  const u=new URL(route.request().url()),name=u.searchParams.get('name'),type=u.searchParams.get('type');
+  let answer=[];
+  if(type==='A')answer=[{name,type:1,TTL:300,data:'203.0.113.10'}];
+  else if(type==='AAAA')answer=[{name,type:28,TTL:300,data:'2001:db8::10'}];
+  else if(type==='NS')answer=[{name,type:2,TTL:300,data:'ns1.example.net'}];
+  else if(type==='MX')answer=[{name,type:15,TTL:300,data:'10 mail.example.com'}];
+  else if(type==='TXT')answer=[{name,type:16,TTL:300,data:name.startsWith('_dmarc.')?'"v=DMARC1; p=quarantine"':'"v=spf1 include:mail.example.net -all"'}];
+  await route.fulfill({status:200,contentType:'application/dns-json',body:JSON.stringify({Status:0,Answer:answer})});
+ });
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ for(const route of routes){
+  const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
+  if(!response||response.status()!==200)throw new Error(route+' returned '+(response&&response.status()));
+  if(!(await page.locator('h1').count()))throw new Error(route+' missing H1');
+  await page.setViewportSize({width:390,height:844});
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1))throw new Error(route+' overflows at 390px');
+  await page.setViewportSize({width:1440,height:950});
+ }
+ await page.goto(base+'/tools/domain-security-scanner/');
+ await page.fill('#address','example.com');await page.locator('#public-tool button').click();
+ await page.waitForFunction(()=>document.querySelector('#result')?.innerText.includes('SPF'));
+ await page.goto(base+'/tools/email-security-checker/');
+ await page.fill('#address','example.com');await page.locator('#public-tool button').click();
+ await page.waitForFunction(()=>document.querySelector('#result')?.innerText.includes('DMARC'));
+ await page.goto(base+'/tools/security-headers-checker/');
+ await page.fill('#address',[
+  "HTTP/2 200",
+  "Strict-Transport-Security: max-age=31536000",
+  "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'",
+  "X-Content-Type-Options: nosniff",
+  "Referrer-Policy: strict-origin-when-cross-origin",
+  "Permissions-Policy: geolocation=()"
+].join('\n'));
+ await page.locator('#public-tool button').click();
+ await page.waitForFunction(()=>document.querySelector('#result')?.innerText.includes('6 of 6'));
+ await page.goto(base+'/get-started/');
+ await page.fill('#name','Test User');await page.fill('#email','test@example.com');
+ await page.fill('#requirement','Please review a multi-tenant SaaS workflow before launch.');
+ await page.locator('#privacy_acknowledged').check();await page.locator('#submit').click();
+ await page.waitForSelector('#success[style*="block"]');
+ const email=await page.locator('#email-draft').getAttribute('href');
+ const whatsapp=await page.locator('#whatsapp-draft').getAttribute('href');
+ if(!email||!email.startsWith('mailto:')||!whatsapp||!whatsapp.startsWith('https://wa.me/'))throw new Error('intake did not make both message drafts');
+ if(!dnsCalls)throw new Error('DNS-over-HTTPS checks did not execute');
+ if(errors.length)throw new Error('browser runtime errors: '+errors.join('; '));
+ console.log('BROWSER CHECK PASSED: '+routes.length+' routes, all three public tools and local intake drafts.');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});

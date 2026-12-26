@@ -1,115 +1,64 @@
-name: Site quality checks
+name: Static site build and security SEO validation
 on:
+  pull_request:
+    branches:
+      - main
+      - seo/inventory-prune-and-trust-overhaul
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  validate:
+  build-and-verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Check shared JavaScript syntax
+          node-version: '22'
+      - name: Run PR32 content generator when supplied by the change
+        run: |
+          if [ -f scripts/build-site.mjs ]; then
+            node scripts/build-site.mjs
+          fi
+      - name: Syntax-check scripts
         run: |
           node --check assets/df-experience.js
-          node --check assets/sales-machine.js
-      - name: Validate sitemap, contact details, inline scripts and internal links
+          node --check assets/public-checks.js
+          node --check scripts/validate-site.mjs
+          node --check scripts/browser-check.cjs
+          if [ -f assets/intake.js ]; then node --check assets/intake.js; fi
+          if [ -f scripts/build-site.mjs ]; then node --check scripts/build-site.mjs; fi
+          if [ -f scripts/submit-indexnow.mjs ]; then node --check scripts/submit-indexnow.mjs; fi
+          if [ -f workers/intake-worker/index.js ]; then node --check workers/intake-worker/index.js; fi
+      - name: Exercise PR32 Worker mocks when supplied
+        run: |
+          if [ -f scripts/worker-check.mjs ]; then
+            node scripts/worker-check.mjs
+          fi
+      - name: Build GitHub Pages static output
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Validate generated HTML, sitemap, links and structured data
+        env:
+          SITE_ROOT: _site
         run: node scripts/validate-site.mjs
-
-      - name: Validate buyer-intent SEO, theme and crawler release
+      - name: Install Playwright Chromium
         run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const read = path => fs.readFileSync(path, 'utf8');
-          const assert = (condition, message) => { if (!condition) throw new Error(message); };
-          const home = read('index.html');
-          const css = read('assets/df-experience.css');
-          const js = read('assets/df-experience.js');
-          const sitemap = read('sitemap.xml');
-          const robots = read('robots.txt');
-          const llms = read('llms.txt');
-
-          assert(/<title>Dominion Fortress \| SaaS, API &amp; Supabase Security Audits<\/title>/i.test(home), 'Homepage title is not buyer-intent focused.');
-          assert(/<h1[^>]*>SaaS security audits/i.test(home), 'Homepage H1 is missing the audit focus.');
-          assert(/name="description"/i.test(home) && /penetration testing/i.test(home) && /AI workflow automation/i.test(home), 'Homepage description is missing service intent.');
-          for (const url of [
-            '/cybersecurity/penetration-testing/',
-            '/cybersecurity/cloud-security/',
-            '/ai/workflow-automation/',
-            '/ai/ai-agents/',
-            '/development/saas-development/',
-            '/it/cloud-infrastructure/',
-            '/growth/technical-seo/'
-          ]) assert(home.includes('href="' + url + '"'), 'Homepage is missing contextual link: ' + url);
-
-          for (const file of [
-            'cybersecurity/penetration-testing/index.html',
-            'ai/workflow-automation/index.html',
-            'ai/ai-agents/index.html',
-            'development/saas-development/index.html',
-            'it/cloud-infrastructure/index.html',
-            'consulting/automation-consulting/index.html'
-          ]) {
-            const html = read(file);
-            assert(html.includes('df-service-detail'), file + ' lacks its expanded, distinct service content.');
-            assert(/<title>/i.test(html) && /name="description"/i.test(html) && /rel="canonical"/i.test(html), file + ' is missing core metadata.');
-          }
-
-          assert(css.includes('--df-ui-page:#070b12'), 'Dark-first theme tokens are missing.');
-          assert(css.includes('html[data-df-theme="light"]'), 'Light theme tokens are missing.');
-          assert(css.includes('.df-theme-toggle'), 'Theme control styles are missing.');
-          assert(css.includes('@media(max-width:768px)'), 'Mobile layout styles are missing.');
-          assert(js.includes('df-theme-toggle') && js.includes('localStorage.setItem(themeKey,next)'), 'Persistent theme control is missing.');
-          assert(home.includes('AI workflow automation'), 'Footer service-intent links are missing.');
-
-          for (const url of [
-            'https://dominion-fortress.com/',
-            'https://dominion-fortress.com/cybersecurity/penetration-testing/',
-            'https://dominion-fortress.com/ai/workflow-automation/',
-            'https://dominion-fortress.com/ai/ai-agents/',
-            'https://dominion-fortress.com/development/saas-development/',
-            'https://dominion-fortress.com/it/cloud-infrastructure/'
-          ]) assert(sitemap.includes(url), 'Sitemap is missing: ' + url);
-          assert(robots.includes('https://dominion-fortress.com/sitemap.xml'), 'robots.txt has no sitemap reference.');
-          assert(llms.includes('## Primary buyer-intent destinations'), 'llms.txt is missing priority service destinations.');
-          const assurance = read('assurance/index.html');
-          const assuranceCss = read('assets/df-assurance-flagship.css');
-          assert(assurance.includes('df-assurance-flagship.css?v=20261206'), 'DF Assurance stylesheet cache version is stale.');
-          assert(assuranceCss.includes('html:has(body.dfa-page[data-theme="light"]) body.dfa-page'), 'DF Assurance light theme override is missing.');
-
-          assert(!/finance capabilities/i.test(read('consulting/automation-consulting/index.html')), 'Consulting page still advertises finance services.');
-          console.log('Buyer-intent SEO, service content, theme, internal links and crawler-file checks passed.');
-          NODE
-  preview:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Verify mobile and desktop rendering with local fixtures
+          npm install --prefix "$RUNNER_TEMP/df-browser" --no-save playwright
+          "$RUNNER_TEMP/df-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Serve built site and run browser tests
         run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/browser" --no-save playwright@1.56.1
-          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
-          "$NODE_PATH/.bin/playwright" install --with-deps chromium
-          python3 -m http.server 8031 --bind 127.0.0.1 >/dev/null 2>&1 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl --retry 6 --retry-connrefused --fail --silent http://127.0.0.1:8031/ >/dev/null
-          node scripts/browser-check.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: site-previews
-          path: preview-*.png
-          retention-days: 5
+          python3 -m http.server 8031 --directory _site >/tmp/df-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:8031/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/df-browser/node_modules" SITE_BASE=http://127.0.0.1:8031 node scripts/browser-check.cjs

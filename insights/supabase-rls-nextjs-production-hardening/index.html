@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Supabase and Next.js Production Architecture Review</title>
-<meta name="description" content="Map trust boundaries across Next.js and Supabase, from the browser through RLS, server code, storage and production deployment.">
+<title>Supabase RLS & Next.js Security | Production Guide</title>
+<meta name="description" content="Harden multi-tenant Supabase and Next.js apps with membership-based RLS, server-only service keys, protected Server Actions and CSP guidance.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/">
 <meta property="og:type" content="article">
@@ -23,20 +23,18 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
 <noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},{"@type":"WebPage","name":"Supabase and Next.js Production Architecture Review","description":"Map trust boundaries across Next.js and Supabase, from the browser through RLS, server code, storage and production deployment.","url":"https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"All guides","item":"https://dominion-fortress.com/insights/"},{"@type":"ListItem","position":3,"name":"Supabase and Next.js Production Architecture Review","item":"https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/"}]},{"@type":"Article","headline":"Production architecture for Supabase and Next.js","description":"Map trust boundaries across Next.js and Supabase, from the browser through RLS, server code, storage and production deployment.","image":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","url":"https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/","author":{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp enquiries","telephone":"+447352407926","url":"https://wa.me/447352407926","email":"contact.dominionfortress@gmail.com","areaServed":"Worldwide"}},"publisher":{"@id":"https://dominion-fortress.com/#organization"},"dateModified":"2026-12-19","datePublished":"2026-12-13"}]}</script>
+
 <script src="/assets/df-experience.js?v=20261219" defer></script>
-<script src="/assets/sales-machine.js?v=20261219" defer></script>
+<meta property="og:type" content="article"><meta property="og:title" content="Supabase RLS & Next.js Security | Production Guide"><meta property="og:description" content="Harden multi-tenant Supabase and Next.js apps with membership-based RLS, server-only service keys, protected Server Actions and CSP guidance."><meta property="og:url" content="https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Supabase RLS & Next.js Security | Production Guide"><meta name="twitter:description" content="Harden multi-tenant Supabase and Next.js apps with membership-based RLS, server-only service keys, protected Server Actions and CSP guidance."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","founder":{"@id":"https://dominion-fortress.com/about/#founder"}},{"@type":"Person","@id":"https://dominion-fortress.com/about/#founder","name":"Muhammad Bilal Anwar","jobTitle":"Founder & CEO","worksFor":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"WebSite","url":"https://dominion-fortress.com/","name":"Dominion Fortress"},{"@type":"TechArticle","headline":"Supabase RLS & Next.js Security | Production Guide","description":"Harden multi-tenant Supabase and Next.js apps with membership-based RLS, server-only service keys, protected Server Actions and CSP guidance.","url":"https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/","dateModified":"2026-12-22","author":{"@id":"https://dominion-fortress.com/about/#founder"},"publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://dominion-fortress.com/insights/"},{"@type":"ListItem","position":3,"name":"Supabase RLS & Next.js Security | Production Guide","item":"https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you test systems without written permission?","acceptedAnswer":{"@type":"Answer","text":"No. Active testing begins only after the system owner approves the assets, methods, dates and exclusions in writing."}},{"@type":"Question","name":"Does a free public check test private application workflows?","acceptedAnswer":{"@type":"Answer","text":"No. Public DNS, email and response-header signals do not verify authenticated workflows or tenant isolation."}}]}]}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
-<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a>
-<nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/audits/">Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Guides</a><a href="/sample-security-assessment/">Sample Report</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
-<div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check <span aria-hidden="true">↗</span></a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
+<header class="df-global-nav"><div class="mast"><a class="brand-link" href="/">DOMINION<br>FORTRESS</a><nav class="df-global-links" id="df-site-links" aria-label="Main"><a href="/cybersecurity/">Cybersecurity</a><a href="/ai/ai-security/">AI Security</a><a href="/sample-ai-security-audit/">Sample Audits</a><a href="/tools/">Free Tools</a><a href="/insights/">Insights</a><a href="/about/">About</a></nav><div class="df-controls"><button class="df-theme-toggle" type="button" aria-label="Switch to light theme">☼</button><a href="/get-started/" class="btn">Get started ↗</a><button class="df-menu-toggle" type="button" aria-controls="df-site-links" aria-expanded="false" aria-label="Open navigation menu">☰</button></div></div></header>
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">All guides</a><span aria-hidden="true">/</span>Supabase and Next.js Production Architecture Review</nav>
 <main id="main" class="reading">
 <h1>Production architecture for Supabase and Next.js</h1>
 <p class="intro">Map the complete path from a Next.js request to Postgres and back. Use this architecture review to identify ownership gaps between application code, database policy and deployments.</p>
-<p class="muted">Technical buyer guide · Updated December 13, 2026 · Scope-first guidance for B2B teams</p>
+<p class="muted">By <a href="/about/#founder">Muhammad Bilal Anwar, Founder &amp; CEO</a> · Last updated: 2026-12-22</p>
 <section><h2>Map the application trust boundaries</h2><p>A production Supabase and Next.js application combines a browser client, server components, route handlers, database APIs, authentication, storage, edge functions and third-party services. Draw the data flow and trust boundaries. Identify which requests originate from an anonymous browser, an authenticated user, a server-side function or a privileged background worker. Each execution context should use only the credentials and database permissions it needs.</p><p>Separate public product data from tenant data, internal operations and secrets. Document which tables are exposed through the Data API, which schemas are exposed, which roles can access each table and how row-level security policies constrain rows. A table hidden from the UI is not private if a role can query it directly through an exposed API.</p></section>
 <section><h2>Make RLS the tenant boundary</h2><p>Enable row-level security on every table in an exposed schema that contains user or tenant data. Then write policies that express the actual ownership model. A typical tenant table includes organization_id, and a membership table maps authenticated users to organizations. A policy should verify membership for the row’s organization rather than trusting a client-supplied organization ID. If users can belong to multiple organizations, the policy must account for that relationship.</p><p>Do not use user-editable user_metadata as an authorization source. Supabase documents that user metadata can be modified by the user and may appear in JWT claims. Store authorization attributes in trusted app metadata or, preferably, relational membership and role tables protected by RLS. Use TO authenticated and explicit ownership predicates. Authentication alone does not prove that a user may access a record.</p></section>
 <section><h2>Understand INSERT, UPDATE and DELETE policies</h2><p>For INSERT, use WITH CHECK to constrain the row being created. For UPDATE, use USING to limit which existing rows can be targeted and WITH CHECK to ensure the updated row remains within the caller’s permitted ownership boundary. UPDATE also requires a SELECT policy that allows the row to be found; otherwise a request may affect zero rows without an obvious authorization error. Test allowed and denied paths.</p><p>For DELETE, restrict the target row with an ownership predicate and verify related records, storage objects and audit events are handled correctly. Avoid policies that simply allow every authenticated user to perform every operation. Build tests for anonymous access, same-tenant users, different-tenant users, suspended memberships and deleted users.</p></section>
@@ -50,59 +48,71 @@
 <section><h2>Production release checklist</h2><p>Before launch, confirm every exposed table has RLS enabled and appropriate policies, every view has an intentional security mode, every function has reviewed privileges, and every storage bucket has an explicit public/private decision. Check that no privileged key is shipped to the browser, all server-side mutations validate identity and ownership, and cache settings cannot leak private responses.</p><p>Verify migrations run from a clean environment, backups and restore procedures are understood, error monitoring is active, and deployment workflows have least-privilege permissions. Review Supabase security and performance advisors, but treat their output as a starting point for investigation rather than a substitute for application-specific testing. Record unresolved risks and assign owners before release.</p></section>
 <section><h2>Putting the guidance into practice</h2><p>Use this guide as a planning framework, not as a substitute for legal advice, a formal audit opinion, a penetration test or an environment-specific architecture review. Adapt the recommendations to your system boundaries, data classification, threat model, contractual obligations and risk tolerance. Keep decisions, owners, assumptions and unresolved risks visible so the work can be reviewed and repeated.</p><p>Dominion Fortress scopes cybersecurity and software engineering engagements around written objectives, defined access, clear exclusions and practical deliverables. A discovery discussion can establish whether a focused assessment or implementation project is appropriate.</p><p><a class="btn" href="/get-started/?source=insight">Discuss a B2B project →</a> <a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a></p></section>
 
-<section class="group-block"><h2>Related tools and reviews</h2><div class="tiles"><a class="stack-link" href="/tools/supabase-rls-checklist/">Supabase RLS checklist<span aria-hidden="true">↗</span></a><a class="stack-link" href="/audits/supabase-security/">Supabase security<span aria-hidden="true">↗</span></a><a class="stack-link" href="/sample-security-assessment/">Sample report<span aria-hidden="true">↗</span></a><a class="stack-link" href="/insights/supabase-rls-policies/">Multi-tenant RLS policies<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/" class="btn secondary">Send a project brief</a></div>
-</main>
-<footer class="base-foot"><div class="foot-wrap">
-<div class="foot-grid">
-<div><h2>Audits</h2><a href="/audits/">Compare audits</a>
-<a href="/audits/supabase-security/">Supabase security</a>
-<a href="/audits/lovable-security-audit/">Lovable security audit</a>
-<a href="/audits/bolt-security-audit/">Bolt.new security audit</a>
-<a href="/audits/cursor-security-audit/">Cursor &amp; Replit audit</a>
-<a href="/audits/nextjs-security-audit/">Next.js security audit</a>
-<a href="/audits/api-web-vapt/">Web app &amp; API VAPT</a>
-<a href="/assurance/">DF Assurance prototype</a></div>
-<div><h2>Free Tools</h2><a href="/tools/">All free tools</a>
-<a href="/tools/supabase-rls-checklist/">Supabase RLS checklist</a>
-<a href="/tools/csp-header-generator/">CSP header generator</a>
-<a href="/tools/security-headers-grader/">Security headers grader</a>
-<a href="/tools/api-security-checklist/">API security checklist</a>
-<a href="/tools/ai-app-launch-checklist/">AI app launch checklist</a>
-<a href="/tools/domain-security-scanner/">Domain security scanner</a>
-<a href="/tools/email-security-checker/">Email security checker</a>
-<a href="/tools/security-headers-checker/">Security headers checker</a>
-<a href="/tools/seo-audit/">SEO audit</a>
-<a href="/tools/website-audit/">Website audit</a>
-<a href="/tools/ai-search-readiness/">AI search readiness</a></div>
-<div><h2>Guides &amp; Proof</h2><a href="/insights/">All guides</a>
-<a href="/insights/supabase-rls-policies/">Multi-tenant RLS policies</a>
-<a href="/insights/nextjs-app-router-security/">Next.js App Router security</a>
-<a href="/insights/ai-app-pre-launch-security/">One-hour AI app launch review</a>
-<a href="/insights/owasp-api-security-top-10/">OWASP API Top 10</a>
-<a href="/sample-security-assessment/">Sample report</a>
-<a href="/sample-ai-security-audit/">AI sample report</a>
-<a href="/sample-web-api-penetration-test/">Web &amp; API sample report</a>
-<a href="/methodology/">Methodology</a>
-<a href="/client-experience/">Public work &amp; evidence</a></div>
-<div><h2>Company &amp; Other Services</h2><a href="/about/">About</a>
-<a href="/get-started/">Project intake</a>
-<a href="/privacy/">Privacy notice</a>
-<a href="/security-testing-policy/">Security testing policy</a>
-<a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp +44 7352 407926</a><a href="https://cal.com/dominion-fortress/discovery">Schedule a call</a><details><summary>Other Services</summary><a href="/cybersecurity/">Cybersecurity</a>
-<a href="/ai/">AI &amp; automation</a>
-<a href="/development/">Software development</a>
-<a href="/it/">Cloud &amp; IT</a>
-<a href="/data/">Data engineering</a>
-<a href="/growth/">Growth</a>
-<a href="/consulting/">Consulting</a>
-<a href="/digital-store/">Digital software store</a>
-<a href="/industries/mining/">Mining</a>
-<a href="/platform/">Delivery platform</a>
-<a href="/intelligence/">Research</a>
-<a href="/capital-partners/">Partners</a></details></div>
-</div><div class="endline"><a class="brand-link" href="/" aria-label="Dominion Fortress home"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"><path d="M3 5v19q0 9 17 17 17-8 17-17V5h-8v6h-6V3h-6v8h-6V5z"/><path d="M11 17h18m-18 6h13m-13 0v-6m9 6v10"/></svg>DOMINION<br>FORTRESS</a><small>© 2026 Dominion Fortress · Worldwide delivery</small>
-<details id="privacy-options"><summary>Privacy choices</summary><p id="privacy-choice" aria-live="polite">Optional analytics off</p><button type="button" data-consent="accepted">Allow analytics</button> <button type="button" data-consent="rejected">Turn off</button></details>
-<a href="#top">Back to top ↑</a></div></div></footer>
+<section class="group-block"><h2>Related tools and reviews</h2><div class="tiles"><a class="stack-link" href="/insights/supabase-rls-nextjs-production-hardening/">Supabase RLS hardening guide</a><a class="stack-link" href="/insights/supabase-rls-nextjs-production-hardening/">Supabase RLS security guide</a><a class="stack-link" href="/sample-web-api-penetration-test/">Illustrative web and API penetration-test report</a><a class="stack-link" href="/insights/supabase-rls-nextjs-production-hardening/">Multi-tenant RLS policies<span aria-hidden="true">↗</span></a></div></section><div class="actions"><a href="/get-started/?offer=free#project-form" class="btn">Get Free Check</a><a href="/get-started/" class="btn secondary">Send a project brief</a></div>
+<section><h2>Harden overly permissive Row Level Security policies</h2><p>Inventory all grants and policies first. PostgreSQL permissive policies can combine with OR, so adding a narrow policy does not neutralize an existing <code>USING (true)</code> allowance. Remove or replace broad policies after confirming the intended access model.</p><pre><code>alter table public.documents enable row level security;
+drop policy if exists "documents_read_all" on public.documents;
+
+create policy "documents_member_read"
+on public.documents for select to authenticated
+using (exists (
+  select 1 from public.organization_members m
+  where m.organization_id = documents.organization_id
+    and m.user_id = (select auth.uid())
+    and m.status = 'active'
+));
+
+create policy "documents_member_insert"
+on public.documents for insert to authenticated
+with check (exists (
+  select 1 from public.organization_members m
+  where m.organization_id = documents.organization_id
+    and m.user_id = (select auth.uid())
+    and m.status = 'active'
+    and m.role in ('owner', 'editor')
+));</code></pre><p>Adapt table and column names to your schema. Review grants as well as RLS. UPDATE needs row conditions in both <code>USING</code> and <code>WITH CHECK</code>; INSERT needs a <code>WITH CHECK</code> condition. Test anonymous users, authenticated members, non-members, revoked members and admins with synthetic data.</p></section>
+<section><h2>Keep the service-role key server-only</h2><p>Supabase service-role and secret keys have elevated authority and can bypass Row Level Security. Never prefix a privileged credential with <code>NEXT_PUBLIC_</code> or <code>VITE_</code>; those prefixes make build-time values public in the browser bundle.</p><pre><code>// lib/supabase/admin.ts — trusted server module only
+import 'server-only';
+import { createClient } from '@supabase/supabase-js';
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!url || !serviceRoleKey) throw new Error('Missing server configuration');
+
+export const supabaseAdmin = createClient(url, serviceRoleKey, {
+  auth: { persistSession: false, autoRefreshToken: false }
+});</code></pre><p>Import this module only from trusted server jobs that independently authenticate and authorize every operation. Prefer a user-scoped server client for normal requests so RLS remains active. Never serialize the privileged client, key or unrestricted query results into a Client Component.</p></section>
+<section><h2>Re-check identity and membership in each Next.js Server Action</h2><p>Middleware and Proxy redirects are navigation helpers, not authorization. Fetch the current user on the server, check membership and role, validate submitted fields and constrain every write to the authorized tenant.</p><pre><code>'use server';
+import 'server-only';
+import { createClient } from '@/utils/supabase/server';
+
+export async function renameWorkspace(formData: FormData) {
+  const id = formData.get('workspaceId');
+  const name = formData.get('displayName');
+  if (typeof id !== 'string' || !id ||
+      typeof name !== 'string' || !name.trim() || name.length > 80) {
+    return { ok: false };
+  }
+
+  const supabase = await createClient();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) return { ok: false };
+
+  const { data: member } = await supabase
+    .from('organization_members').select('role')
+    .eq('organization_id', id).eq('user_id', user.id)
+    .eq('status', 'active').maybeSingle();
+  if (!member || !['owner', 'editor'].includes(member.role)) return { ok: false };
+
+  const { error: updateError } = await supabase
+    .from('workspaces').update({ display_name: name.trim() }).eq('id', id);
+  return { ok: !updateError };
+}</code></pre><p>This assumes a user-scoped server client and database policy independently enforce the same boundary. Keep RLS in place; do not switch to service-role credentials to make an ordinary user action succeed.</p></section>
+<section><h2>Deploy browser security headers deliberately</h2><p>Start with a report-only Content Security Policy to discover required resources. Generate an unpredictable nonce per response and apply it only to approved scripts. The allowlist depends on the model provider, Supabase project, payment processor and required asset hosts.</p><pre><code>Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:; connect-src 'self' https://PROJECT_REF.supabase.co wss://PROJECT_REF.supabase.co; script-src 'self' 'nonce-{PER_RESPONSE_NONCE}'
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY</code></pre><p>Do not use a static nonce. Review framing needs and deploy HSTS only after HTTPS readiness is verified. Use the <a href="/tools/security-headers-checker/">local security headers checker</a>, compare reporting structure in the <a href="/sample-ai-security-audit/">illustrative AI audit</a>, or <a href="/get-started/">request a scoped review</a>.</p></section>
+<section id="df-trust-faq"><h2>Questions before an engagement</h2><h3>Do you test systems without written permission?</h3><p>No. Active testing begins only after the system owner approves the assets, methods, dates and exclusions in writing. Read the <a href="/security-testing-policy/">authorized security testing policy</a>.</p><h3>Does a free public check test private application workflows?</h3><p>No. Public DNS, email and response-header signals do not verify authenticated workflows or tenant isolation. <a href="/get-started/">Request a scoped review</a>.</p></section></main>
+<footer class="base-foot"><div class="foot-wrap"><div class="foot-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><h2>Core Services</h2><a href="/cybersecurity/">Cybersecurity</a><a href="/cybersecurity/penetration-testing/">Penetration testing</a><a href="/cybersecurity/web-application-security/">Web application security</a><a href="/cybersecurity/cloud-security/">Cloud security</a><a href="/ai/ai-security/">AI app security</a><a href="/ai/ai-agents/">AI agent security</a></div><div><h2>Proof &amp; Free Tools</h2><a href="/sample-ai-security-audit/">AI audit sample</a><a href="/sample-web-api-penetration-test/">Web/API sample</a><a href="/tools/">Free tools</a><a href="/tools/domain-security-scanner/">Domain scanner</a><a href="/tools/security-headers-checker/">Headers checker</a><a href="/tools/email-security-checker/">Email checker</a></div><div><h2>Company &amp; Policies</h2><a href="/about/">About</a><a href="/insights/">Insights</a><a href="/insights/supabase-rls-nextjs-production-hardening/">Supabase and Next.js guide</a><a href="/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/">SaaS architecture guide</a><a href="/insights/soc2-hipaa-penetration-testing-cost-scope/">SOC 2 / HIPAA scope</a><a href="/client-experience/">Public work</a><a href="/methodology/">Methodology</a><a href="/get-started/">Get started</a><a href="/privacy/">Privacy</a><a href="/security-testing-policy/">Testing policy</a><a href="mailto:contact.dominionfortress@gmail.com">contact.dominionfortress@gmail.com</a><a href="https://wa.me/447352407926">WhatsApp</a></div></div></div></footer>
 
 </body>
 </html>
