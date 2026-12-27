@@ -1,6 +1,7 @@
 name: PR32 static build, security and conversion verification
 on:
   pull_request:
+    types: [opened, synchronize, reopened]
     branches:
       - main
       - seo/inventory-prune-and-trust-overhaul
