@@ -285,9 +285,9 @@ check(config.INTAKE_ENDPOINT==='', 'Default endpoint should be unset; add a depl
 const sampleFormRoutes=['/sample-ai-security-audit/','/sample-web-api-penetration-test/'];
 for(const route of sampleFormRoutes)if(exists(route))check(read(fileFor(route)).includes('data-intake-form'),route+' missing sample report intake form.');
 const projectIntake=read(fileFor('/get-started/'));
-check(/<form\\b[^>]*id=["']project-form["']/i.test(projectIntake),'/get-started/ missing project intake form.');
+check(projectIntake.includes('<form id="project-form"'),'/get-started/ missing project intake form.');
 const cyberPage=read(fileFor('/cybersecurity/'));
-check(/href=["']\\/get-started\\/(?:[^"']*#project-form)?["']/.test(cyberPage),'/cybersecurity/ missing clear project intake link.');
+check(cyberPage.includes('href="/get-started/'),'/cybersecurity/ missing clear project intake link.');
 const intakeScript=read('assets/intake.js');
 for(const eventName of ['form_submit_success','form_submit_error','mailto_click','whatsapp_click'])check(intakeScript.includes(eventName),'Intake script missing event '+eventName+'.');
 const publicTools=read('assets/public-checks.js');
