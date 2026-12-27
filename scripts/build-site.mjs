@@ -10,6 +10,8 @@ const ORG_ID = SITE + '/#organization';
 const ORG_REF = { '@id': ORG_ID };
 
 if (config.CANONICAL_ROUTES?.length !== 38) throw new Error('Expected exactly 38 canonical routes.');
+if (config.STAGED_NOINDEX_ROUTES?.length !== 5) throw new Error('Expected five staged noindex routes.');
+if (config.STAGED_NOINDEX_RELEASE_GATE?.minimumTier1IndexationPercent !== 80 || config.STAGED_NOINDEX_RELEASE_GATE?.requiresCompleteTier1Inspection !== true) throw new Error('Staged route release gate is missing.');
 if (config.AUTHOR_NAME !== 'Dominion Fortress') throw new Error('AUTHOR_NAME must be the organization only.');
 if (!Array.isArray(config.SAME_AS_URLS)) throw new Error('SAME_AS_URLS must be an array.');
 config.INTAKE_ENDPOINT = String(process.env.INTAKE_ENDPOINT || config.INTAKE_ENDPOINT || '').trim();
@@ -58,6 +60,14 @@ const answerFirst = {
 };
 
 const canonicalFile = route => route === '/' ? 'index.html' : route.replace(/^\//, '') + 'index.html';
+for (const route of config.STAGED_NOINDEX_ROUTES) {
+  const file = path.join(root, canonicalFile(route));
+  if (!fs.existsSync(file)) throw new Error('Missing staged noindex source page: ' + route);
+  const html = fs.readFileSync(file, 'utf8');
+  if (!html.includes('<meta name="robots" content="noindex,follow">')) throw new Error('Staged route must remain noindex,follow: ' + route);
+  if (!html.includes('<link rel="canonical" href="' + SITE + route + '">')) throw new Error('Staged route must keep a self canonical: ' + route);
+}
+
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function collectOffers() {
@@ -404,4 +414,4 @@ const llms = [
   ''
 ].join('\\n');
 fs.writeFileSync(path.join(root, 'llms.txt'), llms);
-console.log('Dominion Fortress build: 44 canonical routes, sector pages, LLC identity, service offers and llms.txt generated.');
+console.log('Dominion Fortress build: 38 canonical routes, five staged noindex service pages, sector pages, LLC identity, service offers and llms.txt generated.');
