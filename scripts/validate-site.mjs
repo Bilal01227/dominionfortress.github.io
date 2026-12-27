@@ -117,7 +117,7 @@ for(const route of [...canonical,...utilities]){
     check(!!service,route+' missing Service schema.');
     check(!!service&&service.provider?.['@id']===site+'/#organization',route+' Service provider is not Organization.');
     const offers=service?.offers||[];
-    const industrialRoutes=['/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/'];
+    const industrialRoutes=['/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/dental-practices/','/industries/accounting-cpa-firms/','/industries/architecture-engineering/','/industries/education-providers/','/industries/nonprofits-associations/','/industries/retail-ecommerce/','/industries/hospitality-hotels-restaurants/','/industries/hvac-mechanical-contractors/','/industries/property-management/','/industries/energy-oil-gas-suppliers/','/industries/insurance-agencies/','/industries/biotech-life-sciences/'];
     if(route==='/'||industrialRoutes.includes(route)){
      const expected=config.INDUSTRIAL_OFFERS.filter(offer=>route==='/'||offer.routes.includes(route));
      for(const offer of expected)check(offers.some(item=>item.name===offer.name),route+' Service schema missing industrial offer '+offer.name+'.');
@@ -144,7 +144,7 @@ for(const route of [...canonical,...utilities]){
   }
   if(route==='/'){
    check(html.includes('industrial-offer-grid'),route+' missing industrial package cards.');
-   check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer')&&html.includes('Business Workflow & Portal Starter'),route+' missing one or more industrial package offers.');
+   check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer')&&html.includes('Business Workflow &amp; Portal Starter'),route+' missing one or more industrial package offers.');
   }
   if(['/cybersecurity/','/ai/ai-security/'].includes(route)){
    check(html.includes('df-pricing-grid')&&html.includes('$1,500–$2,500')&&html.includes('$3,000–$5,000')&&html.includes('$6,500–$10,000'),route+' does not display the full updated pricing tiers.');
