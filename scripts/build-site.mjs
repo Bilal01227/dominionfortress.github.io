@@ -9,7 +9,7 @@ const UPDATED = '2026-12-27';
 const ORG_ID = SITE + '/#organization';
 const ORG_REF = { '@id': ORG_ID };
 
-if (config.CANONICAL_ROUTES?.length !== 44) throw new Error('Expected exactly 44 canonical routes.');
+if (config.CANONICAL_ROUTES?.length !== 38) throw new Error('Expected exactly 38 canonical routes.');
 if (config.AUTHOR_NAME !== 'Dominion Fortress') throw new Error('AUTHOR_NAME must be the organization only.');
 if (!Array.isArray(config.SAME_AS_URLS)) throw new Error('SAME_AS_URLS must be an array.');
 config.INTAKE_ENDPOINT = String(process.env.INTAKE_ENDPOINT || config.INTAKE_ENDPOINT || '').trim();
@@ -17,7 +17,7 @@ config.ENABLE_GOOGLE_FAVORITES_BUTTON = false;
 fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
 
 const answerFirst = {
-  '/': 'Industrial, professional, healthcare, education, retail and service businesses rely on secure systems and dependable workflows. Dominion Fortress provides remote cybersecurity, software, AI automation and managed IT with defined scopes.',
+'/': 'Industrial, professional, healthcare, education, retail and service businesses rely on secure systems and dependable workflows. Dominion Fortress provides remote cybersecurity, software, AI automation and managed IT with defined scopes.',
   '/industries/': 'The industry directory maps cybersecurity, software, AI workflow automation and managed remote IT to the operational needs of industrial companies, healthcare practices, professional firms, schools, retailers and service businesses.',
   '/industries/manufacturing-supply-chain/': 'Factory downtime, compromised ERP access and fake supplier-payment instructions can interrupt production. Dominion Fortress helps manufacturers strengthen email, endpoint, cloud and vendor-security controls with a defined remote scope.',
   '/industries/industrial-equipment-wholesale/': 'Industrial buyers need accurate product data, fast technical answers and dependable RFQ handling. Dominion Fortress builds searchable B2B catalogues, BOQ workflows and practical inventory integrations for equipment dealers and wholesalers.',
@@ -52,15 +52,13 @@ const answerFirst = {
   "/industries/dental-practices/": "Secure patient intake, staff accounts, email and practice workflows with remote IT, backup reviews and carefully scoped integrations for dental groups.",
   "/industries/accounting-cpa-firms/": "Secure client tax documents, staff accounts and approval workflows with remote IT, document portals and practical automation for accounting and CPA firms.",
   "/industries/architecture-engineering/": "Protect project files, CAD/BIM collaboration and tender documents with secure access, document portals and workflow automation for architecture firms.",
-  "/industries/education-providers/": "Support admissions, student information workflows and staff access with secure cloud systems, document portals and remote IT for education providers.",
-  "/industries/nonprofits-associations/": "Protect donor and member records, grant documents and online giving workflows with remote IT, account security and practical automation for nonprofits.",
   "/industries/retail-ecommerce/": "Connect ecommerce catalogues, inventory and order workflows while strengthening account security and remote IT for independent retailers and online stores.",
-  "/industries/hospitality-hotels-restaurants/": "Support bookings, point-of-sale and guest operations with secure staff access, backups and integrations for hotels, restaurants and hospitality groups.",
   "/industries/hvac-mechanical-contractors/": "Streamline dispatch, estimates, service records and parts enquiries with secure mobile workflows and remote IT for HVAC and mechanical contractors.",
   "/industries/property-management/": "Connect tenant, owner and vendor requests with secure portals, maintenance workflows, access controls and remote IT for property managers.",
   "/industries/energy-oil-gas-suppliers/": "Protect supplier documents, tender workflows and payment instructions with secure cloud access, workflow automation and remote IT for energy suppliers.",
-  "/industries/insurance-agencies/": "Protect policy documents, client portals and quote intake with role-based access, email security and remote IT for independent insurance agencies.",
-  "/industries/biotech-life-sciences/": "Secure research collaboration, controlled document access and lab-system integrations with cloud security and remote IT for biotech teams."
+  '/services/': 'Dominion Fortress provides remote cybersecurity, custom software and AI-assisted workflow automation for industrial, professional and service businesses. Each engagement begins with written scope, authorized access and defined deliverables.',
+  '/development/': 'Businesses need software that fits how orders, people, approvals and information move. Dominion Fortress builds scoped B2B portals, applications, SaaS foundations and integrations with clear acceptance criteria and handover.',
+  '/digital-store/': 'The Dominion Fortress Digital Store is a curated directory of 44 business software platforms across AI, research, design, productivity, development and cybersecurity, with official provider links and a request-for-quote route.'
 };
 
 const canonicalFile = route => route === '/' ? 'index.html' : route.replace(/^\//, '') + 'index.html';
@@ -207,6 +205,7 @@ function walk(dir) {
           'url': SITE + '/about/',
           'logo': SITE + '/Dominion%20Fortress%20Logo.jpg',
           'email': config.PRIMARY_EMAIL,
+          'legalName': config.LEGAL_ENTITY_NAME,
           'legalName': config.LEGAL_ENTITY_NAME
         };
         if (config.SAME_AS_URLS.length) organization.sameAs = config.SAME_AS_URLS;
@@ -243,24 +242,31 @@ function walk(dir) {
           website.publisher = ORG_REF;
         }
         const serviceRoutes = [
-          '/', '/cybersecurity/', '/cybersecurity/penetration-testing/',
-          '/cybersecurity/web-application-security/', '/cybersecurity/cloud-security/',
-          '/ai/ai-security/', '/ai/ai-agents/',
-          '/industries/manufacturing-supply-chain/',
-          '/industries/industrial-equipment-wholesale/',
-          '/industries/logistics-freight-forwarders/',
-          '/solutions/ai-tender-automation/',
-          '/industries/construction-engineering/',
-          '/industries/wholesale-distribution/',
-          '/industries/food-beverage-distribution/',
-          '/industries/automotive-parts-distribution/',
-          '/industries/packaging-printing/',
-          '/industries/agricultural-equipment-suppliers/',
-          '/industries/facility-management/',
-          '/industries/medical-equipment-distribution/',
-          '/industries/import-export-trading/',
-          '/industries/dental-practices/', '/industries/accounting-cpa-firms/', '/industries/architecture-engineering/', '/industries/education-providers/', '/industries/nonprofits-associations/', '/industries/retail-ecommerce/', '/industries/hospitality-hotels-restaurants/', '/industries/hvac-mechanical-contractors/', '/industries/property-management/', '/industries/energy-oil-gas-suppliers/', '/industries/insurance-agencies/', '/industries/biotech-life-sciences/'
-        ];
+  "/",
+  "/cybersecurity/",
+  "/cybersecurity/penetration-testing/",
+  "/cybersecurity/web-application-security/",
+  "/cybersecurity/cloud-security/",
+  "/ai/ai-security/",
+  "/ai/ai-agents/",
+  "/industries/construction-engineering/",
+  "/industries/wholesale-distribution/",
+  "/industries/automotive-parts-distribution/",
+  "/industries/packaging-printing/",
+  "/industries/import-export-trading/",
+  "/industries/manufacturing-supply-chain/",
+  "/industries/industrial-equipment-wholesale/",
+  "/industries/logistics-freight-forwarders/",
+  "/industries/dental-practices/",
+  "/industries/accounting-cpa-firms/",
+  "/industries/architecture-engineering/",
+  "/industries/retail-ecommerce/",
+  "/industries/hvac-mechanical-contractors/",
+  "/industries/property-management/",
+  "/industries/energy-oil-gas-suppliers/",
+  "/solutions/ai-tender-automation/",
+  "/development/"
+];
         if (serviceRoutes.includes(route)) {
           let service = graph['@graph'].find(node => node['@type'] === 'Service');
           if (!service) {
@@ -275,35 +281,27 @@ function walk(dir) {
           }
           service.provider = ORG_REF;
           service.areaServed = ['GCC', 'United States', 'United Kingdom', 'European Union', 'Canada'];
-          const industrialRoutes = [
-            '/industries/construction-engineering/',
-'/industries/wholesale-distribution/',
-'/industries/food-beverage-distribution/',
-'/industries/automotive-parts-distribution/',
-'/industries/packaging-printing/',
-'/industries/agricultural-equipment-suppliers/',
-'/industries/facility-management/',
-'/industries/medical-equipment-distribution/',
-'/industries/import-export-trading/',
-'/industries/manufacturing-supply-chain/',
-'/industries/industrial-equipment-wholesale/',
-'/industries/logistics-freight-forwarders/',
-'/solutions/ai-tender-automation/',
-'/industries/dental-practices/',
-'/industries/accounting-cpa-firms/',
-'/industries/architecture-engineering/',
-'/industries/education-providers/',
-'/industries/nonprofits-associations/',
-'/industries/retail-ecommerce/',
-'/industries/hospitality-hotels-restaurants/',
-'/industries/hvac-mechanical-contractors/',
-'/industries/property-management/',
-'/industries/energy-oil-gas-suppliers/',
-'/industries/insurance-agencies/',
-'/industries/biotech-life-sciences/'
-          ];
+          const configuredOfferRoutes = [
+  "/industries/construction-engineering/",
+  "/industries/wholesale-distribution/",
+  "/industries/automotive-parts-distribution/",
+  "/industries/packaging-printing/",
+  "/industries/import-export-trading/",
+  "/industries/manufacturing-supply-chain/",
+  "/industries/industrial-equipment-wholesale/",
+  "/industries/logistics-freight-forwarders/",
+  "/industries/dental-practices/",
+  "/industries/accounting-cpa-firms/",
+  "/industries/architecture-engineering/",
+  "/industries/retail-ecommerce/",
+  "/industries/hvac-mechanical-contractors/",
+  "/industries/property-management/",
+  "/industries/energy-oil-gas-suppliers/",
+  "/solutions/ai-tender-automation/",
+  "/development/"
+];
           const industrialOffers = (config.INDUSTRIAL_OFFERS || [])
-            .filter(offer => route === '/' || offer.routes?.includes(route))
+            .filter(offer => route === '/' ? offer.homepage !== false : offer.routes?.includes(route))
             .map(offer => ({
               '@type': 'Offer',
               'name': offer.name,
@@ -318,7 +316,7 @@ function walk(dir) {
               },
               'url': SITE + '/get-started/'
             }));
-          if (route === '/' || industrialRoutes.includes(route)) {
+          if (route === '/' || configuredOfferRoutes.includes(route)) {
             service.offers = industrialOffers;
             service.name = route === '/' ? 'Industrial B2B technology services' : (service.name || 'Industrial technology services');
           } else {
@@ -377,6 +375,7 @@ const llms = [
   '> Remote-first technology and cybersecurity partner for industrial companies, professional firms, healthcare practices, education, retail, hospitality and service businesses.',
   '',
   'Company: ' + config.BRAND_NAME,
+  'Legal entity: ' + config.LEGAL_ENTITY_NAME,
   'Legal entity: ' + config.LEGAL_ENTITY_NAME,
   'Website: ' + SITE + '/',
   'About: ' + SITE + '/about/',
