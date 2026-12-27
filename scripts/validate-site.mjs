@@ -8,10 +8,10 @@ const site='https://dominion-fortress.com';
 const config=JSON.parse(fs.readFileSync(path.join(root,'site-config.json'),'utf8'));
 const canonical=config.CANONICAL_ROUTES||[];
 const utilities=config.UTILITY_ROUTES||[];
+const stagedNoindex=config.STAGED_NOINDEX_ROUTES||[];
 const redirects={
  '/ai/':'/ai/ai-agents/',
  '/ai/llm-rag/':'/ai/ai-security/',
- '/ai/workflow-automation/':'/ai/ai-agents/',
  '/cybersecurity/security-assessment/':'/cybersecurity/penetration-testing/',
  '/cybersecurity/vulnerability-assessment/':'/cybersecurity/penetration-testing/',
  '/cybersecurity/attack-surface-assessment/':'/cybersecurity/',
@@ -28,13 +28,10 @@ const pruned=[
   "/growth/",
   "/growth/ai-search-visibility/",
   "/growth/content-strategy/",
-  "/growth/technical-seo/",
   "/data/",
   "/data/data-engineering/",
   "/data/machine-learning/",
   "/it/",
-  "/it/cloud-infrastructure/",
-  "/it/devops/",
   "/it/networking-systems/",
   "/consulting/",
   "/consulting/automation-consulting/",
@@ -42,7 +39,6 @@ const pruned=[
   "/assurance/",
   "/development/api-backend/",
   "/development/backend-development/",
-  "/development/saas-development/",
   "/development/software-modernization/",
   "/development/web-development/",
   "/insights/automation-consulting-discovery-checklist/",
@@ -84,8 +80,11 @@ walk(root);
 check(canonical.length===38,'Configuration must declare exactly 38 canonical routes.');
 check(config.INDUSTRIAL_OFFERS?.length===7,'Expected seven configured service offers in configuration.');
 check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
-check(Object.keys(redirects).length===12,'Validator redirect inventory must contain 11 routes.');
-check(pruned.length===40,'Validator pruned inventory must contain 33 routes.');
+check(Object.keys(redirects).length===11,'Validator redirect inventory must contain 11 routes.');
+check((config.REDIRECT_ROUTES||[]).join('|')===Object.keys(redirects).join('|'),'Configured redirects do not match validator redirect map.');
+check(stagedNoindex.join('|')==='/ai/workflow-automation/|/development/saas-development/|/it/cloud-infrastructure/|/it/devops/|/growth/technical-seo/','Unexpected staged route inventory.');
+check(config.STAGED_NOINDEX_RELEASE_GATE?.minimumTier1IndexationPercent===80&&config.STAGED_NOINDEX_RELEASE_GATE?.requiresCompleteTier1Inspection===true,'Staged indexation release gate is missing.');
+check(pruned.length===36,'Validator retired inventory must contain 36 paths.');
 check(config.AUTHOR_NAME===config.BRAND_NAME&&config.BRAND_NAME==='Dominion Fortress'&&config.LEGAL_ENTITY_NAME==='Dominion Fortress LLC','Configured author must be the company only.');
 check(config.INTAKE_ENDPOINT==='', 'The default intake endpoint must remain empty until Worker delivery is configured.');
 check(config.ENABLE_GOOGLE_FAVORITES_BUTTON===false,'Google Favorites integration must remain disabled by default.');
@@ -101,10 +100,23 @@ check(lastmods.length===canonical.length&&lastmods.every(date=>date==='2026-12-2
 for(const route of canonical)check(exists(route),'Missing canonical HTML: '+route);
 for(const route of utilities){check(exists(route),'Missing utility HTML: '+route);check(!locs.includes(site+route),'Utility route must not be in sitemap: '+route);}
 
+for(const route of stagedNoindex){
+ check(exists(route),'Missing staged noindex HTML: '+route+'.');
+ if(exists(route)){
+  const html=read(fileFor(route));
+  const robotsTag=(html.match(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/i)||[])[0]||'';
+  const canonicalTag=(html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/i)||[])[0]||'';
+  const robotsContent=attr(robotsTag,'content');
+  check(/\bnoindex\b/i.test(robotsContent)&&/\bfollow\b/i.test(robotsContent),route+' must be noindex,follow.');
+  check(attr(canonicalTag,'href')===site+route,route+' must retain self canonical.');
+  check(!locs.includes(site+route),route+' must not appear in sitemap.');
+  check(!Object.hasOwn(redirects,route),route+' must not be a redirect stub.');
+ }
+}
 const incoming=new Map(canonical.map(route=>[route,new Set()]));
 const titles=[];
 const canonicalHtml=[];
-for(const route of [...canonical,...utilities]){
+for(const route of [...canonical,...utilities,...stagedNoindex]){
  if(!exists(route))continue;
  const file=fileFor(route);
  const html=read(file);
@@ -284,6 +296,7 @@ for(const route of ['/tools/domain-security-scanner/','/tools/security-headers-c
 }
 const llms=read('llms.txt');
 for(const route of canonical)check(llms.includes(site+route),'llms.txt missing '+route+'.');
+for(const route of stagedNoindex)check(!llms.includes(site+route),'Staged route must not appear in llms.txt: '+route+'.');
 for(const tier of config.PRICING_TIERS)check(llms.includes(tier.name)&&llms.includes(tier.price),'llms.txt missing price tier '+tier.name+'.');
 check((llms.match(/https:\/\/dominion-fortress\.com\//g)||[]).length>=canonical.length+5,'llms.txt does not describe all canonical routes plus tools/samples.');
 const repositoryFiles=[];
@@ -321,6 +334,6 @@ if(errors.length){
  process.exitCode=1;
 }else{
  console.log('INDUSTRIAL B2B VALIDATION PASSED');
- console.log('38 canonical URLs; 5 utility pages; 12 redirects; 40 pruned paths.');
+ console.log('38 canonical URLs; 5 utility pages; 11 redirects; 36 retired paths; 5 staged noindex routes.');
  console.log('Service offers, LLC identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
 }
