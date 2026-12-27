@@ -75,15 +75,14 @@
   "CANONICAL_ROUTES": [
     "/",
     "/about/",
+    "/services/",
+    "/development/",
+    "/digital-store/",
     "/industries/",
     "/industries/construction-engineering/",
     "/industries/wholesale-distribution/",
-    "/industries/food-beverage-distribution/",
     "/industries/automotive-parts-distribution/",
     "/industries/packaging-printing/",
-    "/industries/agricultural-equipment-suppliers/",
-    "/industries/facility-management/",
-    "/industries/medical-equipment-distribution/",
     "/industries/import-export-trading/",
     "/industries/manufacturing-supply-chain/",
     "/industries/industrial-equipment-wholesale/",
@@ -91,15 +90,10 @@
     "/industries/dental-practices/",
     "/industries/accounting-cpa-firms/",
     "/industries/architecture-engineering/",
-    "/industries/education-providers/",
-    "/industries/nonprofits-associations/",
     "/industries/retail-ecommerce/",
-    "/industries/hospitality-hotels-restaurants/",
     "/industries/hvac-mechanical-contractors/",
     "/industries/property-management/",
     "/industries/energy-oil-gas-suppliers/",
-    "/industries/insurance-agencies/",
-    "/industries/biotech-life-sciences/",
     "/solutions/ai-tender-automation/",
     "/cybersecurity/",
     "/cybersecurity/penetration-testing/",
@@ -136,10 +130,11 @@
     "/insights/penetration-testing-vs-vulnerability-assessment/",
     "/insights/secure-ai-agents-checklist/",
     "/insights/llm-rag-ai-agent-security-audit-checklist/",
-    "/insights/saas-mvp-scope-checklist/"
+    "/insights/saas-mvp-scope-checklist/",
+    "/intelligence/"
   ],
   "PAGE_SUMMARIES": {
-    "/": "Remote cybersecurity, B2B software, AI automation and managed IT for industrial, professional, healthcare, education, retail, hospitality and service businesses.",
+    "/": "Remote cybersecurity, custom B2B software, AI automation and managed IT for industrial, professional, dental, retail and field-service businesses.",
     "/about/": "Company methodology, authorization policy, standards references, sample deliverables and contact information.",
     "/cybersecurity/": "Core B2B security service hub covering manual penetration testing, web/API, cloud, AI/LLM and multi-tenant SaaS hardening.",
     "/cybersecurity/penetration-testing/": "Manual web and API penetration testing with chained proof-of-concept evidence, CVSS findings, remediation and retest.",
@@ -161,28 +156,22 @@
     "/industries/industrial-equipment-wholesale/": "Build searchable industrial product catalogues, BOQ upload tools and RFQ portals connected to inventory, ERP systems and WhatsApp sales workflows.",
     "/industries/logistics-freight-forwarders/": "Secure freight operations with supplier email fraud controls, shipment-system integrations, cloud resilience and scoped remote IT maintenance.",
     "/solutions/ai-tender-automation/": "Automate tender intake with AI-assisted PDF and Excel BOQ extraction, catalogue matching, exception checks and draft quotations for human review.",
-    "/industries/": "Sector-specific technology services for industrial companies, clinics, professional firms, schools, nonprofits, retailers, hospitality operators and service businesses.",
+    "/industries/": "Sector-specific cybersecurity, software and workflow automation for manufacturers, distributors, contractors, accountants, dental practices, retailers and field-service businesses.",
     "/industries/construction-engineering/": "Tender and BOQ automation, subcontractor portals, project document control and email security for construction and engineering contractors.",
     "/industries/wholesale-distribution/": "B2B wholesale ordering portals, customer price lists, inventory and ERP integrations, repeat orders and supplier account security.",
-    "/industries/food-beverage-distribution/": "Food and beverage trade catalogues, customer ordering, batch and expiry data visibility, delivery updates and secure cloud systems.",
     "/industries/automotive-parts-distribution/": "Automotive parts catalogues, licensed fitment search, dealer RFQs, price and stock integration and secure ordering workflows.",
     "/industries/packaging-printing/": "Specification-led packaging and print RFQs, artwork upload and approvals, repeat-order workflows and secure customer portals.",
-    "/industries/agricultural-equipment-suppliers/": "Agricultural machinery and spare-parts catalogues, dealer RFQs, parts data, seasonal inventory requests and remote IT support.",
-    "/industries/facility-management/": "Facility work-order portals, asset maintenance records, supplier access, multi-site workflows and secure cloud maintenance.",
-    "/industries/medical-equipment-distribution/": "Medical equipment catalogues, tender workflows, distributor service records, warranty information and secure non-clinical IT workflows.",
     "/industries/import-export-trading/": "Import and export document workflows, supplier payment fraud controls, buyer RFQs, shipment integrations and secure remote IT.",
     "/industries/dental-practices/": "Secure patient intake, staff accounts, email and practice workflows with remote IT, backup reviews and carefully scoped integrations for dental groups.",
     "/industries/accounting-cpa-firms/": "Secure client tax documents, staff accounts and approval workflows with remote IT, document portals and practical automation for accounting and CPA firms.",
     "/industries/architecture-engineering/": "Protect project files, CAD/BIM collaboration and tender documents with secure access, document portals and workflow automation for architecture firms.",
-    "/industries/education-providers/": "Support admissions, student information workflows and staff access with secure cloud systems, document portals and remote IT for education providers.",
-    "/industries/nonprofits-associations/": "Protect donor and member records, grant documents and online giving workflows with remote IT, account security and practical automation for nonprofits.",
     "/industries/retail-ecommerce/": "Connect ecommerce catalogues, inventory and order workflows while strengthening account security and remote IT for independent retailers and online stores.",
-    "/industries/hospitality-hotels-restaurants/": "Support bookings, point-of-sale and guest operations with secure staff access, backups and integrations for hotels, restaurants and hospitality groups.",
     "/industries/hvac-mechanical-contractors/": "Streamline dispatch, estimates, service records and parts enquiries with secure mobile workflows and remote IT for HVAC and mechanical contractors.",
     "/industries/property-management/": "Connect tenant, owner and vendor requests with secure portals, maintenance workflows, access controls and remote IT for property managers.",
     "/industries/energy-oil-gas-suppliers/": "Protect supplier documents, tender workflows and payment instructions with secure cloud access, workflow automation and remote IT for energy suppliers.",
-    "/industries/insurance-agencies/": "Protect policy documents, client portals and quote intake with role-based access, email security and remote IT for independent insurance agencies.",
-    "/industries/biotech-life-sciences/": "Secure research collaboration, controlled document access and lab-system integrations with cloud security and remote IT for biotech teams."
+    "/services/": "Focused service hub for authorized cybersecurity, custom B2B software, AI-assisted document automation and scoped remote IT support.",
+    "/development/": "Custom B2B software and SaaS development for portals, internal business applications, APIs, workflow integrations and secure application foundations.",
+    "/digital-store/": "Curated directory of 44 business software platforms across AI, research, design, productivity, development and cybersecurity, with official provider links and subscription enquiry."
   },
   "INDUSTRIAL_OFFERS": [
     {
@@ -195,29 +184,12 @@
       "routes": [
         "/industries/construction-engineering/",
         "/industries/wholesale-distribution/",
-        "/industries/food-beverage-distribution/",
         "/industries/automotive-parts-distribution/",
         "/industries/packaging-printing/",
-        "/industries/agricultural-equipment-suppliers/",
-        "/industries/facility-management/",
-        "/industries/medical-equipment-distribution/",
         "/industries/import-export-trading/",
         "/industries/manufacturing-supply-chain/",
         "/industries/industrial-equipment-wholesale/",
-        "/industries/logistics-freight-forwarders/",
-        "/solutions/ai-tender-automation/",
-        "/industries/dental-practices/",
-        "/industries/accounting-cpa-firms/",
-        "/industries/architecture-engineering/",
-        "/industries/education-providers/",
-        "/industries/nonprofits-associations/",
-        "/industries/retail-ecommerce/",
-        "/industries/hospitality-hotels-restaurants/",
-        "/industries/hvac-mechanical-contractors/",
-        "/industries/property-management/",
-        "/industries/energy-oil-gas-suppliers/",
-        "/industries/insurance-agencies/",
-        "/industries/biotech-life-sciences/"
+        "/industries/logistics-freight-forwarders/"
       ]
     },
     {
@@ -231,11 +203,10 @@
         "/industries/industrial-equipment-wholesale/",
         "/industries/construction-engineering/",
         "/industries/wholesale-distribution/",
-        "/industries/food-beverage-distribution/",
         "/industries/automotive-parts-distribution/",
         "/industries/packaging-printing/",
-        "/industries/agricultural-equipment-suppliers/",
-        "/industries/medical-equipment-distribution/"
+        "/industries/import-export-trading/",
+        "/development/"
       ]
     },
     {
@@ -249,9 +220,9 @@
         "/solutions/ai-tender-automation/",
         "/industries/construction-engineering/",
         "/industries/packaging-printing/",
-        "/industries/medical-equipment-distribution/",
         "/industries/import-export-trading/",
-        "/industries/logistics-freight-forwarders/"
+        "/industries/logistics-freight-forwarders/",
+        "/development/"
       ]
     },
     {
@@ -264,29 +235,12 @@
       "routes": [
         "/industries/construction-engineering/",
         "/industries/wholesale-distribution/",
-        "/industries/food-beverage-distribution/",
         "/industries/automotive-parts-distribution/",
         "/industries/packaging-printing/",
-        "/industries/agricultural-equipment-suppliers/",
-        "/industries/facility-management/",
-        "/industries/medical-equipment-distribution/",
         "/industries/import-export-trading/",
         "/industries/manufacturing-supply-chain/",
         "/industries/industrial-equipment-wholesale/",
-        "/industries/logistics-freight-forwarders/",
-        "/solutions/ai-tender-automation/",
-        "/industries/dental-practices/",
-        "/industries/accounting-cpa-firms/",
-        "/industries/architecture-engineering/",
-        "/industries/education-providers/",
-        "/industries/nonprofits-associations/",
-        "/industries/retail-ecommerce/",
-        "/industries/hospitality-hotels-restaurants/",
-        "/industries/hvac-mechanical-contractors/",
-        "/industries/property-management/",
-        "/industries/energy-oil-gas-suppliers/",
-        "/industries/insurance-agencies/",
-        "/industries/biotech-life-sciences/"
+        "/industries/logistics-freight-forwarders/"
       ]
     },
     {
@@ -300,16 +254,49 @@
         "/industries/dental-practices/",
         "/industries/accounting-cpa-firms/",
         "/industries/architecture-engineering/",
-        "/industries/education-providers/",
-        "/industries/nonprofits-associations/",
         "/industries/retail-ecommerce/",
-        "/industries/hospitality-hotels-restaurants/",
         "/industries/hvac-mechanical-contractors/",
         "/industries/property-management/",
         "/industries/energy-oil-gas-suppliers/",
-        "/industries/insurance-agencies/",
-        "/industries/biotech-life-sciences/"
-      ]
+        "/development/"
+      ],
+      "homepage": true
+    },
+    {
+      "id": "business-security-baseline",
+      "name": "Business Security Baseline Audit",
+      "min": 399,
+      "max": 799,
+      "unit": "per engagement",
+      "scope": "A limited five-business-day baseline for one business email tenant, one domain, up to five agreed users or endpoints and one agreed cloud account. Includes an executive summary and prioritised remediation checklist. Authenticated application testing, forensics and on-site work are excluded.",
+      "routes": [
+        "/industries/dental-practices/",
+        "/industries/accounting-cpa-firms/",
+        "/industries/architecture-engineering/",
+        "/industries/retail-ecommerce/",
+        "/industries/hvac-mechanical-contractors/",
+        "/industries/property-management/",
+        "/industries/energy-oil-gas-suppliers/"
+      ],
+      "homepage": false
+    },
+    {
+      "id": "business-it-security-support",
+      "name": "Business IT & Security Support",
+      "min": 199,
+      "max": 399,
+      "unit": "per month",
+      "scope": "Business-hours scheduled support for up to five users or endpoints, one website or cloud tenant and up to two remote support hours per month. Includes update coordination, basic availability checks and backup-status review. No 24/7 SOC or incident response.",
+      "routes": [
+        "/industries/dental-practices/",
+        "/industries/accounting-cpa-firms/",
+        "/industries/architecture-engineering/",
+        "/industries/retail-ecommerce/",
+        "/industries/hvac-mechanical-contractors/",
+        "/industries/property-management/",
+        "/industries/energy-oil-gas-suppliers/"
+      ],
+      "homepage": false
     }
   ],
   "LEGAL_ENTITY_NAME": "Dominion Fortress LLC"
