@@ -282,8 +282,12 @@ for(const price of ['$'+'149–$'+'299','$'+'600–$'+'1,500'])check(!allHtmlTex
 const scripts=['assets/df-experience.js','assets/intake.js','assets/public-checks.js'].map(read).join('\n');
 check(!/history\s*\.\s*pushState|history\s*\.\s*replaceState|onpopstate\s*=/.test(scripts),'A script intercepts browser history/back navigation.');
 check(config.INTAKE_ENDPOINT==='', 'Default endpoint should be unset; add a deployment variable only when Worker is ready.');
-const formRoutes=['/get-started/','/cybersecurity/','/sample-ai-security-audit/','/sample-web-api-penetration-test/'];
-for(const route of formRoutes)if(exists(route))check(read(fileFor(route)).includes('data-intake-form'),route+' missing inline intake form.');
+const sampleFormRoutes=['/sample-ai-security-audit/','/sample-web-api-penetration-test/'];
+for(const route of sampleFormRoutes)if(exists(route))check(read(fileFor(route)).includes('data-intake-form'),route+' missing sample report intake form.');
+const projectIntake=read(fileFor('/get-started/'));
+check(/<form\\b[^>]*id=["']project-form["']/i.test(projectIntake),'/get-started/ missing project intake form.');
+const cyberPage=read(fileFor('/cybersecurity/'));
+check(/href=["']\\/get-started\\/(?:[^"']*#project-form)?["']/.test(cyberPage),'/cybersecurity/ missing clear project intake link.');
 const intakeScript=read('assets/intake.js');
 for(const eventName of ['form_submit_success','form_submit_error','mailto_click','whatsapp_click'])check(intakeScript.includes(eventName),'Intake script missing event '+eventName+'.');
 const publicTools=read('assets/public-checks.js');
