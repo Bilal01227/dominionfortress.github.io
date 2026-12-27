@@ -43,6 +43,32 @@
   };
 
   const consentKey = 'df_analytics_consent';
+  if (!find('#privacy-options')) {
+    const footer = find('footer');
+    if (footer) {
+      const details = document.createElement('details');
+      details.id = 'privacy-options';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Privacy choices';
+      const status = document.createElement('p');
+      status.id = 'privacy-choice';
+      status.setAttribute('aria-live','polite');
+      status.textContent = 'Optional analytics off';
+      const actions = document.createElement('div');
+      actions.className = 'df-privacy-actions';
+      const allow = document.createElement('button');
+      allow.type = 'button';
+      allow.dataset.consent = 'accepted';
+      allow.textContent = 'Allow analytics';
+      const reject = document.createElement('button');
+      reject.type = 'button';
+      reject.dataset.consent = 'rejected';
+      reject.textContent = 'Turn off';
+      actions.append(allow,reject);
+      details.append(summary,status,actions);
+      footer.append(details);
+    }
+  }
   window.DFGetAnalyticsConsent = () => {
     if (window.__dfAnalyticsConsent) return window.__dfAnalyticsConsent;
     try { return localStorage.getItem(consentKey); } catch { return null; }
@@ -56,10 +82,73 @@
     window.__dfAnalyticsConsent = value;
     try { localStorage.setItem(consentKey, value); } catch {}
     window.dispatchEvent(new CustomEvent('df:analytics-consent', {detail:value}));
+    if (window.gtag) window.gtag('consent','update',{analytics_storage:value==='accepted'?'granted':'denied'});
+    if (value === 'accepted') ensureAnalytics();
     showChoice();
   };
   document.querySelectorAll('[data-consent]').forEach(b => b.onclick = () => window.DFSetAnalyticsConsent(b.dataset.consent));
   showChoice();
+
+  // Google Analytics loads only after explicit opt-in. Enquiry content is never sent.
+  const ga4Id = 'G-1JRZ8TH5SY';
+  function ensureAnalytics() {
+    if (window.DFGetAnalyticsConsent() !== 'accepted') return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    if (!window.__dfGa4Configured) {
+      window.gtag('js', new Date());
+      window.gtag('config', ga4Id, {send_page_view:false});
+      window.gtag('event','page_view',{
+        page_path:location.pathname,
+        page_location:location.origin + location.pathname,
+        page_title:document.title
+      });
+      window.__dfGa4Configured = true;
+    }
+    if (!document.querySelector('script[data-df-ga4]')) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+      script.dataset.dfGa4 = '1';
+      document.head.append(script);
+    }
+  }
+
+  window.DFTrackEvent = (name, parameters = {}) => {
+    if (window.DFGetAnalyticsConsent() !== 'accepted' || !/^[a-z0-9_]{2,40}$/.test(name)) return false;
+    ensureAnalytics();
+    const safe = {};
+    for (const key of ['method','placement','reason']) {
+      if (typeof parameters[key] === 'string') safe[key] = parameters[key].slice(0,40);
+    }
+    window.gtag('event', name, safe);
+    return true;
+  };
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const placement = link.closest('.df-global-nav') ? 'header' :
+      link.closest('footer') ? 'footer' :
+      link.closest('form') ? 'form' : 'content';
+    if (href.toLowerCase().startsWith('mailto:')) {
+      window.DFTrackEvent('contact_click', {method:'email',placement});
+      return;
+    }
+    let target;
+    try { target = new URL(href, location.href); } catch {}
+    if (target && ['wa.me','api.whatsapp.com'].includes(target.hostname.toLowerCase())) {
+      window.DFTrackEvent('contact_click', {method:'whatsapp',placement});
+      return;
+    }
+    if (target && target.origin === location.origin &&
+        (target.pathname === '/get-started/' || target.pathname === '/get-started')) {
+      window.DFTrackEvent('project_cta_click', {placement});
+    }
+  });
+
+  if (window.DFGetAnalyticsConsent() === 'accepted') ensureAnalytics();
 
   const bar = find('.mobile-check');
   if (bar && 'IntersectionObserver' in window) {

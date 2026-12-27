@@ -87,8 +87,10 @@
         form.reset();form.querySelector('[data-fallback]').hidden=true;form.querySelector('[data-success]').hidden=false;
         status.textContent='Received — we reply within 1 business day.';button.textContent='Request received';
         emit('form_submit_success',{tier:payload.tier,stack:payload.stack});
+        window.DFTrackEvent?.('generate_lead',{method:'secure_intake_form'});
       }catch(error){
         emit('form_submit_error',{reason:error.name==='AbortError'?'timeout':'endpoint_unavailable'});
+        window.DFTrackEvent?.('intake_delivery_error',{reason:error.name==='AbortError'?'timeout':'endpoint_unavailable'});
         prepareFallback(form,payload,status);button.textContent='Use direct contact';
       }finally{button.disabled=false;}
     });

@@ -105,7 +105,7 @@
   </style><link rel="stylesheet" href="/assets/df-experience.css?v=20261219">
 <noscript><style>.df-global-links{display:flex;position:static;flex-wrap:wrap;gap:12px;padding:8px 0}.df-global-nav{position:static}.mast{display:block;padding:15px 0}.df-menu-toggle,.df-theme-toggle,[data-copy],#privacy-options,.js-only,#project-form{display:none}</style></noscript>
 
-<script src="/assets/df-experience.js?v=20261219" defer></script>
+<script src="/assets/df-experience.js?v=20261227" defer></script>
 <meta property="og:type" content="website"><meta property="og:title" content="Request a SaaS Security Audit | Dominion Fortress"><meta property="og:description" content="Request an authorized AI-app, SaaS, web or API security review. Choose a free public check, scoped audit, Fix Sprint or VAPT proposal."><meta property="og:url" content="https://dominion-fortress.com/get-started/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Request a SaaS Security Audit | Dominion Fortress"><meta name="twitter:description" content="Request an authorized AI-app, SaaS, web or API security review. Choose a free public check, scoped audit, Fix Sprint or VAPT proposal.">
 <link rel="stylesheet" href="/assets/pricing-intake.css?v=20261222">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dominion-fortress.com/#organization","name":"Dominion Fortress","url":"https://dominion-fortress.com/about/","logo":"https://dominion-fortress.com/Dominion%20Fortress%20Logo.jpg","email":"contact.dominionfortress@gmail.com","company":{"@id":"https://dominion-fortress.com/about/#company"}},{"@type":"WebSite","url":"https://dominion-fortress.com/","name":"Dominion Fortress"},{"@type":"ContactPage","name":"Request a SaaS Security Audit | Dominion Fortress","description":"Request an authorized AI-app, SaaS, web or API security review. Choose a free public check, scoped audit, Fix Sprint or VAPT proposal.","url":"https://dominion-fortress.com/get-started/","publisher":{"@id":"https://dominion-fortress.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dominion-fortress.com/"},{"@type":"ListItem","position":2,"name":"Get started","item":"https://dominion-fortress.com/get-started/"}]}]}</script>
@@ -315,6 +315,7 @@
     document.getElementById('email-draft').href='mailto:contact.dominionfortress@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
     document.getElementById('whatsapp-draft').href='https://wa.me/447352407926?text='+encodeURIComponent(message);
     success.style.display='block';success.focus();
+    window.DFTrackEvent?.('project_brief_prepared',{method:'email_or_whatsapp_draft'});
     submit.textContent='Draft links prepared';
   });
   checkPhone();
