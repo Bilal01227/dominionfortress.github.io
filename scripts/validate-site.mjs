@@ -47,12 +47,12 @@ function walk(dir){
 }
 walk(root);
 
-check(canonical.length===32,'Configuration must declare exactly 32 canonical routes.');
-check(config.INDUSTRIAL_OFFERS?.length===4,'Expected four industrial service offers in configuration.');
+check(canonical.length===44,'Configuration must declare exactly 44 canonical routes.');
+check(config.INDUSTRIAL_OFFERS?.length===5,'Expected five industrial service offers in configuration.');
 check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
 check(Object.keys(redirects).length===11,'Validator redirect inventory must contain 11 routes.');
 check(pruned.length===33,'Validator pruned inventory must contain 33 routes.');
-check(config.AUTHOR_NAME===config.BRAND_NAME&&config.BRAND_NAME==='Dominion Fortress','Configured author must be the company only.');
+check(config.AUTHOR_NAME===config.BRAND_NAME&&config.BRAND_NAME==='Dominion Fortress'&&config.LEGAL_ENTITY_NAME==='Dominion Fortress LLC','Configured author must be the company only.');
 check(config.INTAKE_ENDPOINT==='', 'The default intake endpoint must remain empty until Worker delivery is configured.');
 check(config.ENABLE_GOOGLE_FAVORITES_BUTTON===false,'Google Favorites integration must remain disabled by default.');
 check(Array.isArray(config.SAME_AS_URLS)&&config.SAME_AS_URLS.length===0,'SAME_AS_URLS must stay empty until verified public profiles exist.');
@@ -104,14 +104,14 @@ for(const route of [...canonical,...utilities]){
    const faqType='FAQ'+'Page';
    check(!types.includes(personType),route+' contains a Person schema.');
    check(!types.includes(faqType),route+' contains FAQPage schema.');
-   check(!!organization&&organization.name==='Dominion Fortress'&&organization.url===site+'/about/'&&organization.email===config.PRIMARY_EMAIL,route+' Organization identity/url/email incorrect.');
+   check(!!organization&&organization.name==='Dominion Fortress'&&organization.legalName===config.LEGAL_ENTITY_NAME&&organization.url===site+'/about/'&&organization.email===config.PRIMARY_EMAIL,route+' Organization identity/url/email incorrect.');
    check(!!organization&&!Object.hasOwn(organization,['foun','der'].join('')),route+' Organization schema contains a personal attribution field.');
    check(!!organization&&(!organization.sameAs||organization.sameAs.length===0),'Organization sameAs should be omitted while unverified.');
    if(route==='/'){
     const website=nodes.find(node=>node['@type']==='WebSite');
     check(!!website&&website.name==='Dominion Fortress'&&website.url===site+'/', 'Homepage WebSite schema is incorrect.');
    }
-   const serviceRoutes=['/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/'];
+   const serviceRoutes=['/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/','/industries/dental-practices/', '/industries/accounting-cpa-firms/', '/industries/architecture-engineering/', '/industries/education-providers/', '/industries/nonprofits-associations/', '/industries/retail-ecommerce/', '/industries/hospitality-hotels-restaurants/', '/industries/hvac-mechanical-contractors/', '/industries/property-management/', '/industries/energy-oil-gas-suppliers/', '/industries/insurance-agencies/', '/industries/biotech-life-sciences/'];
    if(serviceRoutes.includes(route)){
     const service=nodes.find(node=>node['@type']==='Service');
     check(!!service,route+' missing Service schema.');
@@ -144,10 +144,10 @@ for(const route of [...canonical,...utilities]){
   }
   if(route==='/'){
    check(html.includes('industrial-offer-grid'),route+' missing industrial package cards.');
-   check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer'),route+' missing one or more industrial package offers.');
+   check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer')&&html.includes('Business Workflow & Portal Starter'),route+' missing one or more industrial package offers.');
   }
   if(['/cybersecurity/','/ai/ai-security/'].includes(route)){
-   check(html.includes('df-pricing-grid')&&html.includes('$2,500–$4,500')&&html.includes('$5,500–$9,500')&&html.includes('$10,000–$18,000'),route+' does not display the full updated pricing tiers.');
+   check(html.includes('df-pricing-grid')&&html.includes('$1,500–$2,500')&&html.includes('$3,000–$5,000')&&html.includes('$6,500–$10,000'),route+' does not display the full updated pricing tiers.');
    check(html.includes('How to tell a $500 automated scan PDF from a manual penetration test'),route+' missing scan-versus-manual comparison.');
   }
   if(route==='/sample-ai-security-audit/'||route==='/sample-web-api-penetration-test/'){
@@ -224,7 +224,145 @@ scanRepository(sourceRoot);
 const repositoryText=repositoryFiles.map(file=>readSource(file)).join('\n');
 check(!repositoryText.includes(fullName),'Personal identity text remains in repository sources.');
 for(const role of prohibitedRole)check(!new RegExp('\\b'+role+'\\b','i').test(repositoryText),'Executive identity text remains in repository sources.');
-for(const retired of ['$'+'149','$'+'299','$'+'600–$'+'1,500'])check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+for(const retired of ['check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+const robots=read('robots.txt').trim();
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('INDUSTRIAL B2B VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('INDUSTRIAL B2B VALIDATION PASSED');
+ console.log('44 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Industrial offers, company-only identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}
++'2,500–check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+const robots=read('robots.txt').trim();
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('INDUSTRIAL B2B VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('INDUSTRIAL B2B VALIDATION PASSED');
+ console.log('32 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Industrial offers, company-only identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}
++'4,500','check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+const robots=read('robots.txt').trim();
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('INDUSTRIAL B2B VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('INDUSTRIAL B2B VALIDATION PASSED');
+ console.log('32 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Industrial offers, company-only identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}
++'5,500–check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+const robots=read('robots.txt').trim();
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('INDUSTRIAL B2B VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('INDUSTRIAL B2B VALIDATION PASSED');
+ console.log('32 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Industrial offers, company-only identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}
++'9,500','check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+const robots=read('robots.txt').trim();
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('INDUSTRIAL B2B VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('INDUSTRIAL B2B VALIDATION PASSED');
+ console.log('32 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Industrial offers, company-only identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}
++'10,000–check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+const robots=read('robots.txt').trim();
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
+
+if(errors.length){
+ console.error('INDUSTRIAL B2B VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('INDUSTRIAL B2B VALIDATION PASSED');
+ console.log('32 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('Industrial offers, company-only identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
+}
++'18,000'])check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
 const robots=read('robots.txt').trim();
 check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
 const security=read('.well-known/security.txt');
