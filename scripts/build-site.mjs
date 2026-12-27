@@ -17,8 +17,8 @@ config.ENABLE_GOOGLE_FAVORITES_BUTTON = false;
 fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
 
 const answerFirst = {
-  '/': 'Manufacturers, distributors, contractors and trade suppliers rely on connected systems to keep orders, projects, payments and customer service moving. Dominion Fortress provides remote cybersecurity, B2B software, AI automation and managed IT with defined scopes.',
-  '/industries/': 'The industry directory maps cybersecurity, B2B software, AI workflow automation and managed remote IT to the operational needs of manufacturers, distributors, contractors and specialist suppliers.',
+  '/': 'Industrial, professional, healthcare, education, retail and service businesses rely on secure systems and dependable workflows. Dominion Fortress provides remote cybersecurity, software, AI automation and managed IT with defined scopes.',
+  '/industries/': 'The industry directory maps cybersecurity, software, AI workflow automation and managed remote IT to the operational needs of industrial companies, healthcare practices, professional firms, schools, retailers and service businesses.',
   '/industries/manufacturing-supply-chain/': 'Factory downtime, compromised ERP access and fake supplier-payment instructions can interrupt production. Dominion Fortress helps manufacturers strengthen email, endpoint, cloud and vendor-security controls with a defined remote scope.',
   '/industries/industrial-equipment-wholesale/': 'Industrial buyers need accurate product data, fast technical answers and dependable RFQ handling. Dominion Fortress builds searchable B2B catalogues, BOQ workflows and practical inventory integrations for equipment dealers and wholesalers.',
   '/industries/logistics-freight-forwarders/': 'Freight operators depend on trusted shipment instructions, accessible systems and reliable communication. Dominion Fortress helps secure shared mailboxes, cloud infrastructure, shipment integrations and remote teams.',
@@ -274,21 +274,33 @@ function walk(dir) {
             graph['@graph'].push(service);
           }
           service.provider = ORG_REF;
-          service.areaServed = ['GCC', 'United States', 'United Kingdom', 'European Union'];
+          service.areaServed = ['GCC', 'United States', 'United Kingdom', 'European Union', 'Canada'];
           const industrialRoutes = [
-            '/industries/manufacturing-supply-chain/',
-            '/industries/industrial-equipment-wholesale/',
-            '/industries/logistics-freight-forwarders/',
-            '/solutions/ai-tender-automation/',
             '/industries/construction-engineering/',
-            '/industries/wholesale-distribution/',
-            '/industries/food-beverage-distribution/',
-            '/industries/automotive-parts-distribution/',
-            '/industries/packaging-printing/',
-            '/industries/agricultural-equipment-suppliers/',
-            '/industries/facility-management/',
-            '/industries/medical-equipment-distribution/',
-            '/industries/import-export-trading/'
+'/industries/wholesale-distribution/',
+'/industries/food-beverage-distribution/',
+'/industries/automotive-parts-distribution/',
+'/industries/packaging-printing/',
+'/industries/agricultural-equipment-suppliers/',
+'/industries/facility-management/',
+'/industries/medical-equipment-distribution/',
+'/industries/import-export-trading/',
+'/industries/manufacturing-supply-chain/',
+'/industries/industrial-equipment-wholesale/',
+'/industries/logistics-freight-forwarders/',
+'/solutions/ai-tender-automation/',
+'/industries/dental-practices/',
+'/industries/accounting-cpa-firms/',
+'/industries/architecture-engineering/',
+'/industries/education-providers/',
+'/industries/nonprofits-associations/',
+'/industries/retail-ecommerce/',
+'/industries/hospitality-hotels-restaurants/',
+'/industries/hvac-mechanical-contractors/',
+'/industries/property-management/',
+'/industries/energy-oil-gas-suppliers/',
+'/industries/insurance-agencies/',
+'/industries/biotech-life-sciences/'
           ];
           const industrialOffers = (config.INDUSTRIAL_OFFERS || [])
             .filter(offer => route === '/' || offer.routes?.includes(route))
