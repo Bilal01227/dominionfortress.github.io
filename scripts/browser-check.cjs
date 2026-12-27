@@ -68,6 +68,7 @@ if(canonicalRoutes.length!==38||utilityRoutes.length!==5||stagedRoutes.length!==
  await projectForm.locator('[name="email"]').fill('security@example.test');
  await projectForm.locator('[name="service"]').selectOption('Business Security Baseline Audit');
  await projectForm.locator('[name="requirement"]').fill('Review company email security, cloud access and supplier payment approval workflow.');
+ await projectForm.locator('details summary').first().click();
  await projectForm.locator('[name="project_type"]').selectOption({label:'Agency / white-label partnership'});
  await projectForm.locator('[name="company"]').fill('Example Manufacturing Ltd');
  await projectForm.locator('[name="country"]').fill('United Kingdom');
