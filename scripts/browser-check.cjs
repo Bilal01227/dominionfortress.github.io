@@ -142,7 +142,16 @@ if(canonicalRoutes.length!==38||utilityRoutes.length!==5||stagedRoutes.length!==
   const url='https://dominion-fortress.com'+route;
   if(urls.includes(url)||llms.includes(url))throw new Error('Staged noindex route leaked into sitemap or llms.txt: '+route);
  }
- for(const price of ['$1,500–$2,500','$3,000–$5,000','$6,500–$10,000'])if(!llms.includes(price))throw new Error('llms.txt missing current price '+price);
+ const llmsLines=llms.split(/\\n|\r?\n/);
+const requiredPriceLines=[
+ ['Pre-Launch AI-App & SaaS Security Review','1,500','2,500'],
+ ['Web App & API Penetration Test','3,000','5,000'],
+ ['Full AI-SaaS & Multi-Tenant Security Audit (Compliance-Mapped)','6,500','10,000']
+];
+for(const [offer,low,high] of requiredPriceLines){
+ const line=llmsLines.find(item=>item.includes(offer));
+ if(!line||!line.includes(low)||!line.includes(high))throw new Error('llms.txt missing configured price range for '+offer+': '+(line||'offer line not found'));
+}
  if(dnsRequests<5)throw new Error('Public tools did not call the mocked DNS resolver.');
  if(errors.length)throw new Error('Browser runtime errors: '+errors.join('; '));
  console.log('DOMINION FORTRESS BROWSER CHECK PASSED: 48 routes, desktop/mobile, public tools, project email/WhatsApp drafts, secure intake, fallback, sitemap and pricing.');
