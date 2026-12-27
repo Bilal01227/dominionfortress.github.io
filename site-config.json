@@ -139,7 +139,7 @@
     "/insights/saas-mvp-scope-checklist/"
   ],
   "PAGE_SUMMARIES": {
-    "/": "Remote industrial cybersecurity, B2B catalogues, procurement automation and managed IT for manufacturers, distributors, contractors and export companies.",
+    "/": "Remote cybersecurity, B2B software, AI automation and managed IT for industrial, professional, healthcare, education, retail, hospitality and service businesses.",
     "/about/": "Company methodology, authorization policy, standards references, sample deliverables and contact information.",
     "/cybersecurity/": "Core B2B security service hub covering manual penetration testing, web/API, cloud, AI/LLM and multi-tenant SaaS hardening.",
     "/cybersecurity/penetration-testing/": "Manual web and API penetration testing with chained proof-of-concept evidence, CVSS findings, remediation and retest.",
@@ -161,7 +161,7 @@
     "/industries/industrial-equipment-wholesale/": "Build searchable industrial product catalogues, BOQ upload tools and RFQ portals connected to inventory, ERP systems and WhatsApp sales workflows.",
     "/industries/logistics-freight-forwarders/": "Secure freight operations with supplier email fraud controls, shipment-system integrations, cloud resilience and scoped remote IT maintenance.",
     "/solutions/ai-tender-automation/": "Automate tender intake with AI-assisted PDF and Excel BOQ extraction, catalogue matching, exception checks and draft quotations for human review.",
-    "/industries/": "Sector-specific remote IT, cybersecurity, B2B software and AI workflow automation for manufacturers, distributors, contractors and trade suppliers.",
+    "/industries/": "Sector-specific technology services for industrial companies, clinics, professional firms, schools, nonprofits, retailers, hospitality operators and service businesses.",
     "/industries/construction-engineering/": "Tender and BOQ automation, subcontractor portals, project document control and email security for construction and engineering contractors.",
     "/industries/wholesale-distribution/": "B2B wholesale ordering portals, customer price lists, inventory and ERP integrations, repeat orders and supplier account security.",
     "/industries/food-beverage-distribution/": "Food and beverage trade catalogues, customer ordering, batch and expiry data visibility, delivery updates and secure cloud systems.",
