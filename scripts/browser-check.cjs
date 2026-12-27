@@ -94,6 +94,19 @@ if(canonicalRoutes.length!==38||utilityRoutes.length!==5||stagedRoutes.length!==
   await page.goto(base+route,{waitUntil:'domcontentloaded'});
   if(!(await page.locator('[data-intake-form]').count()))throw new Error(route+' lacks compact security intake.');
  }
+ // Verify every visible secure-enquiry control has an associated label.
+ for(const route of ['/sample-ai-security-audit/','/sample-web-api-penetration-test/']){
+  await page.goto(base+route,{waitUntil:'domcontentloaded'});
+  const forms=page.locator('[data-intake-form]');
+  for(let i=0;i<await forms.count();i++){
+   const form=forms.nth(i);
+   for(const name of ['workEmail','appUrl','stack','tier','scopeNote']){
+    const control=form.locator('[name="'+name+'"]');
+    const id=await control.getAttribute('id');
+    if(!id||!(await form.locator('label[for="'+id+'"]').count()))throw new Error(route+' '+name+' has no associated label.');
+   }
+  }
+ }
  // Test configured secure intake on sample AI report.
  await page.route('**/site-config.json',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({INTAKE_ENDPOINT:'https://intake.mock/submit',TURNSTILE_SITE_KEY:''})}));
  let posted=null;
