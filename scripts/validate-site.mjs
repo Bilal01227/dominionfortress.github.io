@@ -266,7 +266,7 @@ const prohibitedRole=['Foun'+'der','CE'+'O'];
 check(!allHtmlText.includes(fullName),'Personal name remains in built HTML.');
 for(const role of prohibitedRole)check(!new RegExp('\\b'+role+'\\b','i').test(allHtmlText),'Prohibited executive identity term remains in built HTML: '+role+'.');
 check(!allHtmlText.includes('"@type":"Per'+'son"')&&!allHtmlText.includes('"@type": "Per'+'son"'),'Person schema remains in built HTML.');
-for(const price of ['check(!allHtmlText.includes(price),'Old pricing remains in HTML: '+price+'.');
+for(const price of ['$'+'149–$'+'299','$'+'600–$'+'1,500'])check(!allHtmlText.includes(price),'Old pricing remains in HTML: '+price+'.');
 const scripts=['assets/df-experience.js','assets/intake.js','assets/public-checks.js'].map(read).join('\n');
 check(!/history\s*\.\s*pushState|history\s*\.\s*replaceState|onpopstate\s*=/.test(scripts),'A script intercepts browser history/back navigation.');
 check(config.INTAKE_ENDPOINT==='', 'Default endpoint should be unset; add a deployment variable only when Worker is ready.');
