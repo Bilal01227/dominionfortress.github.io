@@ -235,12 +235,7 @@
         "/industries/automotive-parts-distribution/",
         "/industries/packaging-printing/",
         "/industries/agricultural-equipment-suppliers/",
-        "/industries/medical-equipment-distribution/",
-        "/industries/retail-ecommerce/",
-        "/industries/hvac-mechanical-contractors/",
-        "/industries/energy-oil-gas-suppliers/",
-        "/industries/biotech-life-sciences/",
-        "/industries/dental-practices/"
+        "/industries/medical-equipment-distribution/"
       ]
     },
     {
@@ -256,15 +251,7 @@
         "/industries/packaging-printing/",
         "/industries/medical-equipment-distribution/",
         "/industries/import-export-trading/",
-        "/industries/logistics-freight-forwarders/",
-        "/industries/accounting-cpa-firms/",
-        "/industries/architecture-engineering/",
-        "/industries/education-providers/",
-        "/industries/nonprofits-associations/",
-        "/industries/property-management/",
-        "/industries/energy-oil-gas-suppliers/",
-        "/industries/insurance-agencies/",
-        "/industries/biotech-life-sciences/"
+        "/industries/logistics-freight-forwarders/"
       ]
     },
     {
