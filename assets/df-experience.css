@@ -154,3 +154,11 @@ html[data-df-theme=light] body.special:not(.dfa-page) main{--ink:#f2f6ff;--dim:#
 @media(max-width:380px){.mast .btn{font-size:11px;padding:9px 6px}.mast .btn span{display:none}.foot-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.df-global-nav,.base-foot,.mobile-check,.actions,.callout,button{display:none!important}body{background:white;color:black}.scroll table{min-width:0}h1,h2,h3,p,td,li,strong{color:black!important}}
+
+
+/* Final accessibility polish: keep CTA targets separated and related links easy to tap. */
+.normal p:has(> a.btn){display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.normal p:has(> a.btn)>.btn{margin:0}
+.normal p:has(> a.btn)>a:not(.btn){display:inline-flex;align-items:center;min-height:32px;padding:5px 8px;border-radius:6px}
+.df-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.df-links a{display:inline-flex;align-items:center;min-height:32px;padding:6px 8px;border-radius:6px}
