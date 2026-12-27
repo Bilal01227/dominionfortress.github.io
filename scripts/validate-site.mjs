@@ -282,6 +282,21 @@ for(const price of ['$'+'149–$'+'299','$'+'600–$'+'1,500'])check(!allHtmlTex
 const scripts=['assets/df-experience.js','assets/intake.js','assets/public-checks.js'].map(read).join('\n');
 check(!/history\s*\.\s*pushState|history\s*\.\s*replaceState|onpopstate\s*=/.test(scripts),'A script intercepts browser history/back navigation.');
 check(config.INTAKE_ENDPOINT==='', 'Default endpoint should be unset; add a deployment variable only when Worker is ready.');
+for(const route of ['/sample-ai-security-audit/','/sample-web-api-penetration-test/']){
+ if(exists(route)){
+  const html=read(fileFor(route));
+  const forms=[...html.matchAll(/<form\b[\s\S]*?<\/form>/gi)].map(match=>match[0]).filter(form=>form.includes('data-intake-form'));
+  check(forms.length===2,route+' must contain two secure enquiry forms.');
+  for(const form of forms){
+   const controls=[...form.matchAll(/<(?:input|select|textarea)\b[^>]*name="(workEmail|appUrl|stack|tier|scopeNote)"[^>]*>/gi)];
+   for(const control of controls){
+    const id=attr(control[0],'id');
+    check(!!id&&form.includes('for="'+id+'"'),route+' field '+control[1]+' must have a matching label.');
+   }
+   check(controls.length===5,route+' secure form must expose five labelled visible fields.');
+  }
+ }
+}
 const sampleFormRoutes=['/sample-ai-security-audit/','/sample-web-api-penetration-test/'];
 for(const route of sampleFormRoutes)if(exists(route))check(read(fileFor(route)).includes('data-intake-form'),route+' missing sample report intake form.');
 const projectIntake=read(fileFor('/get-started/'));
