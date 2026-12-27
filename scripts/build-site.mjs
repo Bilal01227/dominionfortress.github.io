@@ -378,10 +378,9 @@ fs.writeFileSync(sitemapPath, sitemap);
 const llms = [
   '# Dominion Fortress',
   '',
-  '> Remote-first technology and cybersecurity partner for industrial companies, professional firms, healthcare practices, education, retail, hospitality and service businesses.',
+  '> Remote-first technology and cybersecurity partner for industrial, distribution, professional, dental, retail, property and field-service businesses.',
   '',
   'Company: ' + config.BRAND_NAME,
-  'Legal entity: ' + config.LEGAL_ENTITY_NAME,
   'Legal entity: ' + config.LEGAL_ENTITY_NAME,
   'Website: ' + SITE + '/',
   'About: ' + SITE + '/about/',
