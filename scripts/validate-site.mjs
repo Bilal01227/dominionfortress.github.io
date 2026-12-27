@@ -47,7 +47,7 @@ function walk(dir){
 }
 walk(root);
 
-check(canonical.length===22,'Configuration must declare exactly 22 canonical routes.');
+check(canonical.length===32,'Configuration must declare exactly 32 canonical routes.');
 check(config.INDUSTRIAL_OFFERS?.length===4,'Expected four industrial service offers in configuration.');
 check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
 check(Object.keys(redirects).length===11,'Validator redirect inventory must contain 11 routes.');
@@ -111,13 +111,13 @@ for(const route of [...canonical,...utilities]){
     const website=nodes.find(node=>node['@type']==='WebSite');
     check(!!website&&website.name==='Dominion Fortress'&&website.url===site+'/', 'Homepage WebSite schema is incorrect.');
    }
-   const serviceRoutes=['/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/'];
+   const serviceRoutes=['/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/'];
    if(serviceRoutes.includes(route)){
     const service=nodes.find(node=>node['@type']==='Service');
     check(!!service,route+' missing Service schema.');
     check(!!service&&service.provider?.['@id']===site+'/#organization',route+' Service provider is not Organization.');
     const offers=service?.offers||[];
-    const industrialRoutes=['/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/'];
+    const industrialRoutes=['/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/'];
     if(route==='/'||industrialRoutes.includes(route)){
      const expected=config.INDUSTRIAL_OFFERS.filter(offer=>route==='/'||offer.routes.includes(route));
      for(const offer of expected)check(offers.some(item=>item.name===offer.name),route+' Service schema missing industrial offer '+offer.name+'.');
@@ -244,6 +244,6 @@ if(errors.length){
  process.exitCode=1;
 }else{
  console.log('INDUSTRIAL B2B VALIDATION PASSED');
- console.log('22 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('32 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
  console.log('Industrial offers, company-only identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
 }
