@@ -9,7 +9,7 @@ const config=JSON.parse(fs.readFileSync(path.join(root,'site-config.json'),'utf8
 const canonical=config.CANONICAL_ROUTES||[];
 const utilities=config.UTILITY_ROUTES||[];
 const redirects={
- '/ai/':'/ai/ai-security/',
+ '/ai/':'/ai/ai-agents/',
  '/ai/llm-rag/':'/ai/ai-security/',
  '/ai/workflow-automation/':'/ai/ai-agents/',
  '/cybersecurity/security-assessment/':'/cybersecurity/penetration-testing/',
@@ -19,16 +19,50 @@ const redirects={
  '/insights/penetration-testing-vs-vulnerability-assessment/':'/cybersecurity/penetration-testing/',
  '/insights/secure-ai-agents-checklist/':'/ai/ai-security/',
  '/insights/llm-rag-ai-agent-security-audit-checklist/':'/ai/ai-security/',
- '/insights/saas-mvp-scope-checklist/':'/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/'
+ '/insights/saas-mvp-scope-checklist/':'/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/',
+ '/intelligence/':'/insights/'
 };
 const pruned=[
- '/industries/mining/','/capital-partners/','/growth/','/growth/ai-search-visibility/','/growth/content-strategy/','/growth/technical-seo/',
- '/data/','/data/data-engineering/','/data/machine-learning/','/it/','/it/cloud-infrastructure/','/it/devops/','/it/networking-systems/',
- '/consulting/','/consulting/automation-consulting/','/intelligence/','/platform/','/assurance/','/development/','/development/api-backend/',
- '/development/backend-development/','/development/saas-development/','/development/software-modernization/','/development/web-development/',
- '/insights/automation-consulting-discovery-checklist/','/insights/business-software-subscription-buying-checklist/','/insights/cloud-migration-readiness-checklist/',
- '/insights/data-pipeline-reliability-checklist/','/insights/international-b2b-seo-service-pages/','/insights/technical-seo-audit-checklist/',
- '/tools/seo-audit/','/tools/website-audit/','/tools/ai-search-readiness/'
+  "/industries/mining/",
+  "/capital-partners/",
+  "/growth/",
+  "/growth/ai-search-visibility/",
+  "/growth/content-strategy/",
+  "/growth/technical-seo/",
+  "/data/",
+  "/data/data-engineering/",
+  "/data/machine-learning/",
+  "/it/",
+  "/it/cloud-infrastructure/",
+  "/it/devops/",
+  "/it/networking-systems/",
+  "/consulting/",
+  "/consulting/automation-consulting/",
+  "/platform/",
+  "/assurance/",
+  "/development/api-backend/",
+  "/development/backend-development/",
+  "/development/saas-development/",
+  "/development/software-modernization/",
+  "/development/web-development/",
+  "/insights/automation-consulting-discovery-checklist/",
+  "/insights/business-software-subscription-buying-checklist/",
+  "/insights/cloud-migration-readiness-checklist/",
+  "/insights/data-pipeline-reliability-checklist/",
+  "/insights/international-b2b-seo-service-pages/",
+  "/insights/technical-seo-audit-checklist/",
+  "/tools/seo-audit/",
+  "/tools/website-audit/",
+  "/tools/ai-search-readiness/",
+  "/industries/food-beverage-distribution/",
+  "/industries/agricultural-equipment-suppliers/",
+  "/industries/facility-management/",
+  "/industries/medical-equipment-distribution/",
+  "/industries/education-providers/",
+  "/industries/nonprofits-associations/",
+  "/industries/hospitality-hotels-restaurants/",
+  "/industries/insurance-agencies/",
+  "/industries/biotech-life-sciences/"
 ];
 const errors=[];
 const check=(condition,message)=>{if(!condition)errors.push(message);};
@@ -47,11 +81,11 @@ function walk(dir){
 }
 walk(root);
 
-check(canonical.length===44,'Configuration must declare exactly 44 canonical routes.');
-check(config.INDUSTRIAL_OFFERS?.length===5,'Expected five industrial service offers in configuration.');
+check(canonical.length===38,'Configuration must declare exactly 38 canonical routes.');
+check(config.INDUSTRIAL_OFFERS?.length===7,'Expected seven configured service offers in configuration.');
 check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
-check(Object.keys(redirects).length===11,'Validator redirect inventory must contain 11 routes.');
-check(pruned.length===33,'Validator pruned inventory must contain 33 routes.');
+check(Object.keys(redirects).length===12,'Validator redirect inventory must contain 11 routes.');
+check(pruned.length===40,'Validator pruned inventory must contain 33 routes.');
 check(config.AUTHOR_NAME===config.BRAND_NAME&&config.BRAND_NAME==='Dominion Fortress'&&config.LEGAL_ENTITY_NAME==='Dominion Fortress LLC','Configured author must be the company only.');
 check(config.INTAKE_ENDPOINT==='', 'The default intake endpoint must remain empty until Worker delivery is configured.');
 check(config.ENABLE_GOOGLE_FAVORITES_BUTTON===false,'Google Favorites integration must remain disabled by default.');
@@ -111,14 +145,57 @@ for(const route of [...canonical,...utilities]){
     const website=nodes.find(node=>node['@type']==='WebSite');
     check(!!website&&website.name==='Dominion Fortress'&&website.url===site+'/', 'Homepage WebSite schema is incorrect.');
    }
-   const serviceRoutes=['/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/','/industries/dental-practices/', '/industries/accounting-cpa-firms/', '/industries/architecture-engineering/', '/industries/education-providers/', '/industries/nonprofits-associations/', '/industries/retail-ecommerce/', '/industries/hospitality-hotels-restaurants/', '/industries/hvac-mechanical-contractors/', '/industries/property-management/', '/industries/energy-oil-gas-suppliers/', '/industries/insurance-agencies/', '/industries/biotech-life-sciences/'];
+   const serviceRoutes=[
+  "/",
+  "/cybersecurity/",
+  "/cybersecurity/penetration-testing/",
+  "/cybersecurity/web-application-security/",
+  "/cybersecurity/cloud-security/",
+  "/ai/ai-security/",
+  "/ai/ai-agents/",
+  "/industries/construction-engineering/",
+  "/industries/wholesale-distribution/",
+  "/industries/automotive-parts-distribution/",
+  "/industries/packaging-printing/",
+  "/industries/import-export-trading/",
+  "/industries/manufacturing-supply-chain/",
+  "/industries/industrial-equipment-wholesale/",
+  "/industries/logistics-freight-forwarders/",
+  "/industries/dental-practices/",
+  "/industries/accounting-cpa-firms/",
+  "/industries/architecture-engineering/",
+  "/industries/retail-ecommerce/",
+  "/industries/hvac-mechanical-contractors/",
+  "/industries/property-management/",
+  "/industries/energy-oil-gas-suppliers/",
+  "/solutions/ai-tender-automation/",
+  "/development/"
+];
    if(serviceRoutes.includes(route)){
     const service=nodes.find(node=>node['@type']==='Service');
     check(!!service,route+' missing Service schema.');
     check(!!service&&service.provider?.['@id']===site+'/#organization',route+' Service provider is not Organization.');
     const offers=service?.offers||[];
-    const industrialRoutes=['/industries/construction-engineering/','/industries/wholesale-distribution/','/industries/food-beverage-distribution/','/industries/automotive-parts-distribution/','/industries/packaging-printing/','/industries/agricultural-equipment-suppliers/','/industries/facility-management/','/industries/medical-equipment-distribution/','/industries/import-export-trading/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/','/industries/dental-practices/','/industries/accounting-cpa-firms/','/industries/architecture-engineering/','/industries/education-providers/','/industries/nonprofits-associations/','/industries/retail-ecommerce/','/industries/hospitality-hotels-restaurants/','/industries/hvac-mechanical-contractors/','/industries/property-management/','/industries/energy-oil-gas-suppliers/','/industries/insurance-agencies/','/industries/biotech-life-sciences/'];
-    if(route==='/'||industrialRoutes.includes(route)){
+    const configuredOfferRoutes=[
+  "/industries/construction-engineering/",
+  "/industries/wholesale-distribution/",
+  "/industries/automotive-parts-distribution/",
+  "/industries/packaging-printing/",
+  "/industries/import-export-trading/",
+  "/industries/manufacturing-supply-chain/",
+  "/industries/industrial-equipment-wholesale/",
+  "/industries/logistics-freight-forwarders/",
+  "/industries/dental-practices/",
+  "/industries/accounting-cpa-firms/",
+  "/industries/architecture-engineering/",
+  "/industries/retail-ecommerce/",
+  "/industries/hvac-mechanical-contractors/",
+  "/industries/property-management/",
+  "/industries/energy-oil-gas-suppliers/",
+  "/solutions/ai-tender-automation/",
+  "/development/"
+];
+    if(route==='/'||configuredOfferRoutes.includes(route)){
      const expected=config.INDUSTRIAL_OFFERS.filter(offer=>route==='/'||offer.routes.includes(route));
      for(const offer of expected)check(offers.some(item=>item.name===offer.name),route+' Service schema missing industrial offer '+offer.name+'.');
     }else{
