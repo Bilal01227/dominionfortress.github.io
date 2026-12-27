@@ -49,6 +49,15 @@ WhatsApp: https://wa.me/447352407926
 - https://dominion-fortress.com/industries/insurance-agencies/ — Protect policy documents, client portals and quote intake with role-based access, email security and remote IT for independent insurance agencies.
 - https://dominion-fortress.com/industries/biotech-life-sciences/ — Secure research collaboration, controlled document access and lab-system integrations with cloud security and remote IT for biotech teams.
 
+## Free public tools
+- https://dominion-fortress.com/tools/domain-security-scanner/ — public DNS and HTTPS signals.
+- https://dominion-fortress.com/tools/security-headers-checker/ — local review of CSP, HSTS and browser security headers.
+- https://dominion-fortress.com/tools/email-security-checker/ — public MX, SPF, selected DKIM-selector and DMARC checks.
+
+## Illustrative sample reports
+- https://dominion-fortress.com/sample-ai-security-audit/ — fictional AI-app security findings, remediation and verification examples.
+- https://dominion-fortress.com/sample-web-api-penetration-test/ — fictional web/API findings, evidence and retest examples.
+
 ## Other canonical pages
 - https://dominion-fortress.com/ — Remote industrial cybersecurity, B2B catalogues, procurement automation and managed IT for manufacturers, distributors, contractors and export companies.
 - https://dominion-fortress.com/about/ — Company methodology, authorization policy, standards references, sample deliverables and contact information.
