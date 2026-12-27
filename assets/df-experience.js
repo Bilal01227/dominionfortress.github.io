@@ -43,6 +43,32 @@
   };
 
   const consentKey = 'df_analytics_consent';
+  if (!find('#privacy-options')) {
+    const footer = find('footer');
+    if (footer) {
+      const details = document.createElement('details');
+      details.id = 'privacy-options';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Privacy choices';
+      const status = document.createElement('p');
+      status.id = 'privacy-choice';
+      status.setAttribute('aria-live','polite');
+      status.textContent = 'Optional analytics off';
+      const actions = document.createElement('div');
+      actions.className = 'df-privacy-actions';
+      const allow = document.createElement('button');
+      allow.type = 'button';
+      allow.dataset.consent = 'accepted';
+      allow.textContent = 'Allow analytics';
+      const reject = document.createElement('button');
+      reject.type = 'button';
+      reject.dataset.consent = 'rejected';
+      reject.textContent = 'Turn off';
+      actions.append(allow,reject);
+      details.append(summary,status,actions);
+      footer.append(details);
+    }
+  }
   window.DFGetAnalyticsConsent = () => {
     if (window.__dfAnalyticsConsent) return window.__dfAnalyticsConsent;
     try { return localStorage.getItem(consentKey); } catch { return null; }

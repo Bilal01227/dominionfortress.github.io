@@ -282,6 +282,7 @@ check(!allHtmlText.includes('"@type":"Per'+'son"')&&!allHtmlText.includes('"@typ
 for(const price of ['$'+'149–$'+'299','$'+'600–$'+'1,500'])check(!allHtmlText.includes(price),'Old pricing remains in HTML: '+price+'.');
 const scripts=['assets/df-experience.js','assets/intake.js','assets/public-checks.js'].map(read).join('\n');
 check(scripts.includes("G-1JRZ8TH5SY")&&scripts.includes("DFTrackEvent")&&scripts.includes("data-df-ga4")&&scripts.includes("DFGetAnalyticsConsent"),'Consent-gated GA4 tracking is missing.');
+check(scripts.includes("privacy-options")&&scripts.includes("Allow analytics")&&scripts.includes("Turn off")&&scripts.includes("df-privacy-actions"),'Site-wide privacy controls are missing.');
 check(scripts.includes("generate_lead")&&read(fileFor('/get-started/')).includes("project_brief_prepared"),'Lead conversion and project-intent events are missing.');
 const digitalStore=read(fileFor('/digital-store/'));
 check(!digitalStore.includes('sales-machine.js'),'Digital Store references the missing sales-machine.js asset.');

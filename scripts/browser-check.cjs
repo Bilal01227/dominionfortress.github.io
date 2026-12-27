@@ -14,7 +14,11 @@ if(canonicalRoutes.length!==38||utilityRoutes.length!==5||stagedRoutes.length!==
  const context=await browser.newContext({viewport:{width:1440,height:960},permissions:['clipboard-read','clipboard-write']});
  const page=await context.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(error.message));
- let dnsRequests=0;
+ let dnsRequests=0,gaLoads=0;
+ await context.route('https://www.googletagmanager.com/**',async route=>{
+  gaLoads++;
+  await route.fulfill({status:200,contentType:'text/javascript',body:'window.__dfGaStubLoaded=true;'});
+ });
  await context.route('https://cloudflare-dns.com/dns-query**',async route=>{
   dnsRequests++;
   const u=new URL(route.request().url()),name=u.searchParams.get('name'),type=u.searchParams.get('type');
@@ -60,6 +64,21 @@ if(canonicalRoutes.length!==38||utilityRoutes.length!==5||stagedRoutes.length!==
   const href=await page.locator('#result-cta').getAttribute('href');
   if(!href||!href.includes(encodeURIComponent(item.tier)))throw new Error(item.route+' CTA did not preselect matching tier.');
  }
+ // The shared script provides privacy controls on every page and never loads GA4 before opt-in.
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ if(!(await page.locator('#privacy-options').count()))throw new Error('Homepage is missing global privacy choices.');
+ if(await page.locator('script[data-df-ga4]').count())throw new Error('GA4 loaded before explicit consent.');
+ const gaRequest=page.waitForRequest(req=>req.url().includes('googletagmanager.com/gtag/js'));
+ await page.locator('[data-consent="accepted"]').click();
+ await gaRequest;
+ await page.waitForFunction(()=>window.__dfGa4Configured===true);
+ if(gaLoads!==1)throw new Error('GA4 should load exactly once after opt-in.');
+ const allowed=await page.evaluate(()=>window.DFTrackEvent('contact_click',{method:'email',placement:'test'}));
+ if(allowed!==true)throw new Error('Consent-approved event was not accepted.');
+ await page.locator('[data-consent="rejected"]').click();
+ const suppressed=await page.evaluate(()=>window.DFTrackEvent('contact_click',{method:'email',placement:'test'}));
+ if(suppressed!==false)throw new Error('Analytics events were not blocked after opt-out.');
+
  // The main intake creates local email/WhatsApp drafts; it does not claim to transmit or store.
  await page.goto(base+'/get-started/?service=Business%20Security%20Baseline%20Audit',{waitUntil:'domcontentloaded'});
  const projectForm=page.locator('#project-form');
