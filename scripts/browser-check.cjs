@@ -68,6 +68,7 @@ if(canonicalRoutes.length!==38||utilityRoutes.length!==5||stagedRoutes.length!==
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
  if(!(await page.locator('#privacy-options').count()))throw new Error('Homepage is missing global privacy choices.');
  if(await page.locator('script[data-df-ga4]').count())throw new Error('GA4 loaded before explicit consent.');
+ await page.locator('#privacy-options > summary').click();
  const gaRequest=page.waitForRequest(req=>req.url().includes('googletagmanager.com/gtag/js'));
  await page.locator('[data-consent="accepted"]').click();
  await gaRequest;
