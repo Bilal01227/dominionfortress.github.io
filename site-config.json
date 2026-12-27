@@ -122,7 +122,6 @@
   "REDIRECT_ROUTES": [
     "/ai/",
     "/ai/llm-rag/",
-    "/ai/workflow-automation/",
     "/cybersecurity/security-assessment/",
     "/cybersecurity/vulnerability-assessment/",
     "/cybersecurity/attack-surface-assessment/",
@@ -299,5 +298,17 @@
       "homepage": false
     }
   ],
-  "LEGAL_ENTITY_NAME": "Dominion Fortress LLC"
+  "LEGAL_ENTITY_NAME": "Dominion Fortress LLC",
+  "STAGED_NOINDEX_ROUTES": [
+    "/ai/workflow-automation/",
+    "/development/saas-development/",
+    "/it/cloud-infrastructure/",
+    "/it/devops/",
+    "/growth/technical-seo/"
+  ],
+  "STAGED_NOINDEX_RELEASE_GATE": {
+    "minimumTier1IndexationPercent": 80,
+    "requiresCompleteTier1Inspection": true,
+    "instruction": "Keep staged routes noindex and outside the sitemap until the complete Tier-1 URL set has been inspected and at least 80% is indexed."
+  }
 }
