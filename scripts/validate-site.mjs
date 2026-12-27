@@ -231,7 +231,7 @@ const security=read('.well-known/security.txt');
 for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
 const worker=readSource('workers/intake-worker/index.js');
 check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
-check(!/console\\.(?:log|info|warn|error)\\s*\\(/.test(worker),'Worker must not log enquiry details.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
 const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
 check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
 check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
