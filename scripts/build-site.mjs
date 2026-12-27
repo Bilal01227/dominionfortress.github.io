@@ -9,7 +9,7 @@ const UPDATED = '2026-12-27';
 const ORG_ID = SITE + '/#organization';
 const ORG_REF = { '@id': ORG_ID };
 
-if (config.CANONICAL_ROUTES?.length !== 32) throw new Error('Expected exactly 32 canonical routes.');
+if (config.CANONICAL_ROUTES?.length !== 44) throw new Error('Expected exactly 44 canonical routes.');
 if (config.AUTHOR_NAME !== 'Dominion Fortress') throw new Error('AUTHOR_NAME must be the organization only.');
 if (!Array.isArray(config.SAME_AS_URLS)) throw new Error('SAME_AS_URLS must be an array.');
 config.INTAKE_ENDPOINT = String(process.env.INTAKE_ENDPOINT || config.INTAKE_ENDPOINT || '').trim();
@@ -48,7 +48,19 @@ const answerFirst = {
   '/insights/': 'These guides explain practical B2B software security. Topics include Supabase RLS, Next.js App Router, multi-tenant architecture and evidence-based penetration-test scoping.',
   '/insights/supabase-rls-nextjs-production-hardening/': 'Tenant-aware RLS protects organization data. This guide covers auth.uid() membership policies, server-only privileged keys, Server Action authorization and browser security headers.',
   '/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/': 'A focused MVP starts with explicit tenant boundaries. Scope the core workflow, roles, data ownership, integrations, acceptance tests and operating responsibilities before expanding features.',
-  '/insights/soc2-hipaa-penetration-testing-cost-scope/': 'Penetration tests provide technical evidence, not attestation. This guide separates test scope, PHI boundaries, reporting and retesting from SOC 2 reports and HIPAA obligations.'
+  '/insights/soc2-hipaa-penetration-testing-cost-scope/': 'Penetration tests provide technical evidence, not attestation. This guide separates test scope, PHI boundaries, reporting and retesting from SOC 2 reports and HIPAA obligations.',
+  "/industries/dental-practices/": "Secure patient intake, staff accounts, email and practice workflows with remote IT, backup reviews and carefully scoped integrations for dental groups.",
+  "/industries/accounting-cpa-firms/": "Secure client tax documents, staff accounts and approval workflows with remote IT, document portals and practical automation for accounting and CPA firms.",
+  "/industries/architecture-engineering/": "Protect project files, CAD/BIM collaboration and tender documents with secure access, document portals and workflow automation for architecture firms.",
+  "/industries/education-providers/": "Support admissions, student information workflows and staff access with secure cloud systems, document portals and remote IT for education providers.",
+  "/industries/nonprofits-associations/": "Protect donor and member records, grant documents and online giving workflows with remote IT, account security and practical automation for nonprofits.",
+  "/industries/retail-ecommerce/": "Connect ecommerce catalogues, inventory and order workflows while strengthening account security and remote IT for independent retailers and online stores.",
+  "/industries/hospitality-hotels-restaurants/": "Support bookings, point-of-sale and guest operations with secure staff access, backups and integrations for hotels, restaurants and hospitality groups.",
+  "/industries/hvac-mechanical-contractors/": "Streamline dispatch, estimates, service records and parts enquiries with secure mobile workflows and remote IT for HVAC and mechanical contractors.",
+  "/industries/property-management/": "Connect tenant, owner and vendor requests with secure portals, maintenance workflows, access controls and remote IT for property managers.",
+  "/industries/energy-oil-gas-suppliers/": "Protect supplier documents, tender workflows and payment instructions with secure cloud access, workflow automation and remote IT for energy suppliers.",
+  "/industries/insurance-agencies/": "Protect policy documents, client portals and quote intake with role-based access, email security and remote IT for independent insurance agencies.",
+  "/industries/biotech-life-sciences/": "Secure research collaboration, controlled document access and lab-system integrations with cloud security and remote IT for biotech teams."
 };
 
 const canonicalFile = route => route === '/' ? 'index.html' : route.replace(/^\//, '') + 'index.html';
@@ -169,6 +181,7 @@ function walk(dir) {
         }
         return paragraph;
       });
+      html = html.replace(/©\s*2026\s+Dominion Fortress(?!\s+LLC)/g, '© 2026 ' + config.LEGAL_ENTITY_NAME);
       html = html.replaceAll(identity, config.BRAND_NAME)
         .replace(new RegExp(personalRole + '[- ]led', 'gi'), 'independent, specialist-led')
         .replace(new RegExp('\\b' + personalRole + '\\b', 'gi'), 'company')
@@ -193,7 +206,8 @@ function walk(dir) {
           'name': config.BRAND_NAME,
           'url': SITE + '/about/',
           'logo': SITE + '/Dominion%20Fortress%20Logo.jpg',
-          'email': config.PRIMARY_EMAIL
+          'email': config.PRIMARY_EMAIL,
+          'legalName': config.LEGAL_ENTITY_NAME
         };
         if (config.SAME_AS_URLS.length) organization.sameAs = config.SAME_AS_URLS;
         const orgIndex = graph['@graph'].findIndex(node => node['@type'] === 'Organization');
@@ -244,7 +258,8 @@ function walk(dir) {
           '/industries/agricultural-equipment-suppliers/',
           '/industries/facility-management/',
           '/industries/medical-equipment-distribution/',
-          '/industries/import-export-trading/'
+          '/industries/import-export-trading/',
+          '/industries/dental-practices/', '/industries/accounting-cpa-firms/', '/industries/architecture-engineering/', '/industries/education-providers/', '/industries/nonprofits-associations/', '/industries/retail-ecommerce/', '/industries/hospitality-hotels-restaurants/', '/industries/hvac-mechanical-contractors/', '/industries/property-management/', '/industries/energy-oil-gas-suppliers/', '/industries/insurance-agencies/', '/industries/biotech-life-sciences/'
         ];
         if (serviceRoutes.includes(route)) {
           let service = graph['@graph'].find(node => node['@type'] === 'Service');
@@ -347,9 +362,10 @@ fs.writeFileSync(sitemapPath, sitemap);
 const llms = [
   '# Dominion Fortress',
   '',
-  '> Remote-first B2B technology partner for manufacturing, industrial wholesale, logistics and export companies: industrial cybersecurity, payment-fraud controls, B2B catalogues, AI tender automation and managed remote IT.',
+  '> Remote-first technology and cybersecurity partner for industrial companies, professional firms, healthcare practices, education, retail, hospitality and service businesses.',
   '',
   'Company: ' + config.BRAND_NAME,
+  'Legal entity: ' + config.LEGAL_ENTITY_NAME,
   'Website: ' + SITE + '/',
   'About: ' + SITE + '/about/',
   'Contact: ' + config.PRIMARY_EMAIL,
@@ -381,4 +397,4 @@ const llms = [
   ''
 ].join('\\n');
 fs.writeFileSync(path.join(root, 'llms.txt'), llms);
-console.log('Industrial B2B build: 22 canonical routes, service offers, company-only schema and llms.txt generated.');
+console.log('Dominion Fortress build: 44 canonical routes, sector pages, LLC identity, service offers and llms.txt generated.');
