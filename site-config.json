@@ -75,6 +75,20 @@
   "CANONICAL_ROUTES": [
     "/",
     "/about/",
+    "/industries/",
+    "/industries/construction-engineering/",
+    "/industries/wholesale-distribution/",
+    "/industries/food-beverage-distribution/",
+    "/industries/automotive-parts-distribution/",
+    "/industries/packaging-printing/",
+    "/industries/agricultural-equipment-suppliers/",
+    "/industries/facility-management/",
+    "/industries/medical-equipment-distribution/",
+    "/industries/import-export-trading/",
+    "/industries/manufacturing-supply-chain/",
+    "/industries/industrial-equipment-wholesale/",
+    "/industries/logistics-freight-forwarders/",
+    "/solutions/ai-tender-automation/",
     "/industries/manufacturing-supply-chain/",
     "/industries/industrial-equipment-wholesale/",
     "/industries/logistics-freight-forwarders/",
@@ -117,7 +131,7 @@
     "/insights/saas-mvp-scope-checklist/"
   ],
   "PAGE_SUMMARIES": {
-    "/": "Remote industrial cybersecurity, B2B catalogues, procurement automation and managed IT for manufacturers, wholesalers, logistics and export companies.",
+    "/": "Remote industrial cybersecurity, B2B catalogues, procurement automation and managed IT for manufacturers, distributors, contractors and export companies.",
     "/about/": "Company methodology, authorization policy, standards references, sample deliverables and contact information.",
     "/cybersecurity/": "Core B2B security service hub covering manual penetration testing, web/API, cloud, AI/LLM and multi-tenant SaaS hardening.",
     "/cybersecurity/penetration-testing/": "Manual web and API penetration testing with chained proof-of-concept evidence, CVSS findings, remediation and retest.",
@@ -138,54 +152,97 @@
     "/industries/manufacturing-supply-chain/": "Protect factory operations with ERP hardening, ransomware controls, email security and vendor questionnaire readiness from a remote IT partner.",
     "/industries/industrial-equipment-wholesale/": "Build searchable industrial product catalogues, BOQ upload tools and RFQ portals connected to inventory, ERP systems and WhatsApp sales workflows.",
     "/industries/logistics-freight-forwarders/": "Secure freight operations with supplier email fraud controls, shipment-system integrations, cloud resilience and scoped remote IT maintenance.",
-    "/solutions/ai-tender-automation/": "Automate tender intake with AI-assisted PDF and Excel BOQ extraction, catalogue matching, exception checks and draft quotations for human review."
+    "/solutions/ai-tender-automation/": "Automate tender intake with AI-assisted PDF and Excel BOQ extraction, catalogue matching, exception checks and draft quotations for human review.",
+    "/industries/": "Sector-specific remote IT, cybersecurity, B2B software and AI workflow automation for manufacturers, distributors, contractors and trade suppliers.",
+    "/industries/construction-engineering/": "Tender and BOQ automation, subcontractor portals, project document control and email security for construction and engineering contractors.",
+    "/industries/wholesale-distribution/": "B2B wholesale ordering portals, customer price lists, inventory and ERP integrations, repeat orders and supplier account security.",
+    "/industries/food-beverage-distribution/": "Food and beverage trade catalogues, customer ordering, batch and expiry data visibility, delivery updates and secure cloud systems.",
+    "/industries/automotive-parts-distribution/": "Automotive parts catalogues, licensed fitment search, dealer RFQs, price and stock integration and secure ordering workflows.",
+    "/industries/packaging-printing/": "Specification-led packaging and print RFQs, artwork upload and approvals, repeat-order workflows and secure customer portals.",
+    "/industries/agricultural-equipment-suppliers/": "Agricultural machinery and spare-parts catalogues, dealer RFQs, parts data, seasonal inventory requests and remote IT support.",
+    "/industries/facility-management/": "Facility work-order portals, asset maintenance records, supplier access, multi-site workflows and secure cloud maintenance.",
+    "/industries/medical-equipment-distribution/": "Medical equipment catalogues, tender workflows, distributor service records, warranty information and secure non-clinical IT workflows.",
+    "/industries/import-export-trading/": "Import and export document workflows, supplier payment fraud controls, buyer RFQs, shipment integrations and secure remote IT."
   },
   "INDUSTRIAL_OFFERS": [
     {
       "id": "industrial-security-audit",
       "name": "Industrial Security & Wire-Fraud Audit",
-      "min": 1200,
-      "max": 2500,
+      "min": 499,
+      "max": 999,
       "unit": "per engagement",
-      "scope": "A seven-day scoped review of agreed corporate email, public email-authentication posture, endpoints, cloud and business-system controls, followed by an executive summary and remediation roadmap.",
+      "scope": "A limited 5-business-day baseline for one business email tenant, one domain, up to 10 endpoints and one agreed cloud account. Includes a findings summary and prioritised remediation checklist. OT/ICS, forensic response and on-site work are excluded.",
       "routes": [
+        "/industries/construction-engineering/",
+        "/industries/wholesale-distribution/",
+        "/industries/food-beverage-distribution/",
+        "/industries/automotive-parts-distribution/",
+        "/industries/packaging-printing/",
+        "/industries/agricultural-equipment-suppliers/",
+        "/industries/facility-management/",
+        "/industries/medical-equipment-distribution/",
+        "/industries/import-export-trading/",
         "/industries/manufacturing-supply-chain/",
-        "/industries/logistics-freight-forwarders/"
+        "/industries/industrial-equipment-wholesale/",
+        "/industries/logistics-freight-forwarders/",
+        "/solutions/ai-tender-automation/"
       ]
     },
     {
       "id": "b2b-catalog-rfq",
       "name": "B2B Catalog & RFQ Engine Build",
-      "min": 2500,
-      "max": 6000,
-      "unit": "per project",
-      "scope": "A fixed-scope industrial product catalogue, RFQ and BOQ upload workflow, quotation request process and technical SEO foundations. Complex ERP integrations are scoped separately.",
+      "min": 1500,
+      "max": 3500,
+      "unit": "per starter project",
+      "scope": "A starter B2B catalogue with up to 100 approved SKUs, basic category structure, product detail templates, RFQ/BOQ enquiry intake and technical SEO foundations. Large data cleanup, ERP sync and custom buyer pricing are scoped separately.",
       "routes": [
-        "/industries/industrial-equipment-wholesale/"
+        "/industries/industrial-equipment-wholesale/",
+        "/industries/construction-engineering/",
+        "/industries/wholesale-distribution/",
+        "/industries/food-beverage-distribution/",
+        "/industries/automotive-parts-distribution/",
+        "/industries/packaging-printing/",
+        "/industries/agricultural-equipment-suppliers/",
+        "/industries/medical-equipment-distribution/"
       ]
     },
     {
       "id": "ai-tender-automation",
       "name": "AI Tender & Quote Automation",
-      "min": 1500,
-      "max": 3500,
-      "unit": "initial setup",
-      "scope": "A configured workflow for agreed tender and BOQ formats, extraction, catalogue matching, exception handling and quotation drafts with human approval.",
+      "min": 750,
+      "max": 1800,
+      "unit": "initial starter setup",
+      "scope": "A starter workflow for one agreed document family, up to two quotation templates and one approved catalogue source. Includes extraction, candidate matching, exception handling and a human-reviewed quote draft. Hosting, model usage and custom integrations are separate.",
       "routes": [
-        "/solutions/ai-tender-automation/"
+        "/solutions/ai-tender-automation/",
+        "/industries/construction-engineering/",
+        "/industries/packaging-printing/",
+        "/industries/medical-equipment-distribution/",
+        "/industries/import-export-trading/",
+        "/industries/logistics-freight-forwarders/"
       ]
     },
     {
       "id": "remote-it-security-retainer",
       "name": "Remote IT & Security Shield Retainer",
-      "min": 500,
-      "max": 1500,
+      "min": 249,
+      "max": 599,
       "unit": "per month",
-      "scope": "Recurring remote maintenance for the agreed websites, cloud services, endpoints, backups, patches and monitoring sources. Support hours, response targets and out-of-hours coverage are defined in the service agreement.",
+      "scope": "Business-hours scheduled maintenance for a small agreed system set, including update coordination, basic website/SSL checks, backup verification and a defined support queue. 24/7 monitoring, incident response, SOC coverage and out-of-hours response are not included unless separately contracted.",
       "routes": [
+        "/industries/construction-engineering/",
+        "/industries/wholesale-distribution/",
+        "/industries/food-beverage-distribution/",
+        "/industries/automotive-parts-distribution/",
+        "/industries/packaging-printing/",
+        "/industries/agricultural-equipment-suppliers/",
+        "/industries/facility-management/",
+        "/industries/medical-equipment-distribution/",
+        "/industries/import-export-trading/",
         "/industries/manufacturing-supply-chain/",
         "/industries/industrial-equipment-wholesale/",
-        "/industries/logistics-freight-forwarders/"
+        "/industries/logistics-freight-forwarders/",
+        "/solutions/ai-tender-automation/"
       ]
     }
   ]
