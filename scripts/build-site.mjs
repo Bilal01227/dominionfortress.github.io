@@ -17,7 +17,6 @@ config.ENABLE_GOOGLE_FAVORITES_BUTTON = false;
 fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
 
 const answerFirst = {
-  '/': 'Manual security testing validates real application attack paths. Dominion Fortress tests web applications, APIs, cloud environments and AI-enabled SaaS against agreed scope, with evidence, remediation and a defined retest.',
   '/': 'Manufacturers, wholesalers and logistics firms rely on connected systems to keep production, payments and shipments moving. Dominion Fortress provides remote industrial cybersecurity, B2B software, procurement automation and managed IT with defined scopes and handovers.',
   '/industries/manufacturing-supply-chain/': 'Factory downtime, compromised ERP access and fake supplier-payment instructions can interrupt production. Dominion Fortress helps manufacturers strengthen email, endpoint, cloud and vendor-security controls with a defined remote scope.',
   '/industries/industrial-equipment-wholesale/': 'Industrial buyers need accurate product data, fast technical answers and dependable RFQ handling. Dominion Fortress builds searchable B2B catalogues, BOQ workflows and practical inventory integrations for equipment dealers and wholesalers.',
@@ -329,54 +328,10 @@ const llms = [
   'WhatsApp: https://wa.me/447352407926',
   '',
   '## Industrial & trade offers (USD)',
-  ...(config.INDUSTRIAL_OFFERS || []).map(offer => '- ' + offer.name + ': 
-  '',
-  '## Free public tools',
-  '- ' + SITE + '/tools/domain-security-scanner/ — automated public DNS and HTTPS signals.',
-  '- ' + SITE + '/tools/security-headers-checker/ — local response-header review for CSP, HSTS and browser controls.',
-  '- ' + SITE + '/tools/email-security-checker/ — public MX, SPF, selected DKIM-selector and DMARC lookups.',
-  '',
-  '## Illustrative sample reports',
-  '- ' + SITE + '/sample-ai-security-audit/ — fictional AI-app findings with proof-of-concept, remediation and verification examples.',
-  '- ' + SITE + '/sample-web-api-penetration-test/ — fictional web/API report with CVSS rationale and retest criteria.',
-  '',
-  '## Canonical pages',
-  ...config.CANONICAL_ROUTES.map(route => '- ' + SITE + route + ' — ' + (config.PAGE_SUMMARIES[route] || 'Dominion Fortress security information.')),
-  '',
-  '## Engagement and authorization',
-  'Commercial terms: ' + config.COMMERCIAL_TERMS,
-  'Active testing begins only after written authorization and agreed rules of engagement.',
-  'Public examples are illustrative only. Frameworks are references for mapping and scope; no certification or independent attestation is implied.',
-  ''
-].join('\n');
-fs.writeFileSync(path.join(root, 'llms.txt'), llms);
-console.log('Industrial B2B build: 22 canonical routes, service offers, company-only schema and llms.txt generated.');
- + offer.min.toLocaleString('en-US') + '–
-  '',
-  '## Free public tools',
-  '- ' + SITE + '/tools/domain-security-scanner/ — automated public DNS and HTTPS signals.',
-  '- ' + SITE + '/tools/security-headers-checker/ — local response-header review for CSP, HSTS and browser controls.',
-  '- ' + SITE + '/tools/email-security-checker/ — public MX, SPF, selected DKIM-selector and DMARC lookups.',
-  '',
-  '## Illustrative sample reports',
-  '- ' + SITE + '/sample-ai-security-audit/ — fictional AI-app findings with proof-of-concept, remediation and verification examples.',
-  '- ' + SITE + '/sample-web-api-penetration-test/ — fictional web/API report with CVSS rationale and retest criteria.',
-  '',
-  '## Canonical pages',
-  ...config.CANONICAL_ROUTES.map(route => '- ' + SITE + route + ' — ' + (config.PAGE_SUMMARIES[route] || 'Dominion Fortress security information.')),
-  '',
-  '## Engagement and authorization',
-  'Commercial terms: ' + config.COMMERCIAL_TERMS,
-  'Active testing begins only after written authorization and agreed rules of engagement.',
-  'Public examples are illustrative only. Frameworks are references for mapping and scope; no certification or independent attestation is implied.',
-  ''
-].join('\n');
-fs.writeFileSync(path.join(root, 'llms.txt'), llms);
-console.log('PR32 build: pricing, company-only schema, exact sitemap and llms.txt generated.');
- + offer.max.toLocaleString('en-US') + ' ' + offer.unit + ' — ' + offer.scope),
+  ...(config.INDUSTRIAL_OFFERS || []).map(offer => '- ' + offer.name + ': $' + offer.min.toLocaleString('en-US') + '–$' + offer.max.toLocaleString('en-US') + ' ' + offer.unit + ' — ' + offer.scope),
   '',
   '## Cybersecurity specialist offers (USD)',
-  ...config.PRICING_TIERS.map(tier => ' - ' + tier.name + ': ' + tier.price + ' — ' + tier.scope),
+  ...config.PRICING_TIERS.map(tier => '- ' + tier.name + ': ' + tier.price + ' — ' + tier.scope),
   '',
   '## Free public tools',
   '- ' + SITE + '/tools/domain-security-scanner/ — automated public DNS and HTTPS signals.',
@@ -391,10 +346,11 @@ console.log('PR32 build: pricing, company-only schema, exact sitemap and llms.tx
   ...config.CANONICAL_ROUTES.map(route => '- ' + SITE + route + ' — ' + (config.PAGE_SUMMARIES[route] || 'Dominion Fortress security information.')),
   '',
   '## Engagement and authorization',
-  'Commercial terms: ' + config.COMMERCIAL_TERMS,
+  'Industrial engagements are remote-first and fixed-scope where practical. Coverage hours, response targets, integrations, third-party subscriptions and exclusions are agreed in writing.',
   'Active testing begins only after written authorization and agreed rules of engagement.',
+  'ISO 27001 and SOC 2 content describes readiness and technical evidence support only; it is not certification, attestation or a guarantee of procurement approval.',
   'Public examples are illustrative only. Frameworks are references for mapping and scope; no certification or independent attestation is implied.',
   ''
-].join('\n');
+].join('\\n');
 fs.writeFileSync(path.join(root, 'llms.txt'), llms);
-console.log('PR32 build: pricing, company-only schema, exact sitemap and llms.txt generated.');
+console.log('Industrial B2B build: 22 canonical routes, service offers, company-only schema and llms.txt generated.');
