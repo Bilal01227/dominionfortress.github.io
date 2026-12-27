@@ -130,7 +130,11 @@
     "/insights/secure-ai-agents-checklist/",
     "/insights/llm-rag-ai-agent-security-audit-checklist/",
     "/insights/saas-mvp-scope-checklist/",
-    "/intelligence/"
+    "/intelligence/",
+    "/consulting/",
+    "/data/machine-learning/",
+    "/growth/content-strategy/",
+    "/development/api-backend/"
   ],
   "PAGE_SUMMARIES": {
     "/": "Remote cybersecurity, custom B2B software, AI automation and managed IT for industrial, professional, dental, retail and field-service businesses.",
