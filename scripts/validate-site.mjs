@@ -14,30 +14,30 @@ const redirects={
  '/ai/llm-rag/':'/ai/ai-security/',
  '/cybersecurity/security-assessment/':'/cybersecurity/penetration-testing/',
  '/cybersecurity/vulnerability-assessment/':'/cybersecurity/penetration-testing/',
- '/cybersecurity/attack-surface-assessment/':'/cybersecurity/',
+ '/cybersecurity/attack-surface-assessment/':'/cybersecurity/penetration-testing/',
  '/sample-security-assessment/':'/sample-web-api-penetration-test/',
  '/insights/penetration-testing-vs-vulnerability-assessment/':'/cybersecurity/penetration-testing/',
  '/insights/secure-ai-agents-checklist/':'/ai/ai-security/',
  '/insights/llm-rag-ai-agent-security-audit-checklist/':'/ai/ai-security/',
  '/insights/saas-mvp-scope-checklist/':'/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/',
- '/intelligence/':'/insights/'
+ '/intelligence/':'/insights/',
+ '/consulting/':'/services/',
+ '/data/machine-learning/':'/development/',
+ '/growth/content-strategy/':'/services/',
+ '/development/api-backend/':'/development/'
 };
 const pruned=[
   "/industries/mining/",
   "/capital-partners/",
   "/growth/",
   "/growth/ai-search-visibility/",
-  "/growth/content-strategy/",
   "/data/",
   "/data/data-engineering/",
-  "/data/machine-learning/",
   "/it/",
   "/it/networking-systems/",
-  "/consulting/",
   "/consulting/automation-consulting/",
   "/platform/",
   "/assurance/",
-  "/development/api-backend/",
   "/development/backend-development/",
   "/development/software-modernization/",
   "/development/web-development/",
@@ -81,11 +81,11 @@ check(fs.existsSync(path.join(root,'favicon.ico')),'Missing root favicon.ico fal
 check(canonical.length===38,'Configuration must declare exactly 38 canonical routes.');
 check(config.INDUSTRIAL_OFFERS?.length===7,'Expected seven configured service offers in configuration.');
 check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
-check(Object.keys(redirects).length===11,'Validator redirect inventory must contain 11 routes.');
+check(Object.keys(redirects).length===15,'Validator redirect inventory must contain 15 routes.');
 check((config.REDIRECT_ROUTES||[]).join('|')===Object.keys(redirects).join('|'),'Configured redirects do not match validator redirect map.');
 check(stagedNoindex.join('|')==='/ai/workflow-automation/|/development/saas-development/|/it/cloud-infrastructure/|/it/devops/|/growth/technical-seo/','Unexpected staged route inventory.');
 check(config.STAGED_NOINDEX_RELEASE_GATE?.minimumTier1IndexationPercent===80&&config.STAGED_NOINDEX_RELEASE_GATE?.requiresCompleteTier1Inspection===true,'Staged indexation release gate is missing.');
-check(pruned.length===36,'Validator retired inventory must contain 36 paths.');
+check(pruned.length===32,'Validator retired inventory must contain 32 paths.');
 check(config.AUTHOR_NAME===config.BRAND_NAME&&config.BRAND_NAME==='Dominion Fortress'&&config.LEGAL_ENTITY_NAME==='Dominion Fortress LLC','Configured author must be the company only.');
 check(config.INTAKE_ENDPOINT==='', 'The default intake endpoint must remain empty until Worker delivery is configured.');
 check(config.ENABLE_GOOGLE_FAVORITES_BUTTON===false,'Google Favorites integration must remain disabled by default.');
@@ -363,6 +363,6 @@ if(errors.length){
  process.exitCode=1;
 }else{
  console.log('INDUSTRIAL B2B VALIDATION PASSED');
- console.log('38 canonical URLs; 5 utility pages; 11 redirects; 36 retired paths; 5 staged noindex routes.');
+ console.log('38 canonical URLs; 5 utility pages; 15 redirects; 32 retired paths; 5 staged noindex routes.');
  console.log('Service offers, LLC identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
 }
