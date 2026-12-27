@@ -75,6 +75,10 @@
   "CANONICAL_ROUTES": [
     "/",
     "/about/",
+    "/industries/manufacturing-supply-chain/",
+    "/industries/industrial-equipment-wholesale/",
+    "/industries/logistics-freight-forwarders/",
+    "/solutions/ai-tender-automation/",
     "/cybersecurity/",
     "/cybersecurity/penetration-testing/",
     "/cybersecurity/web-application-security/",
@@ -113,7 +117,7 @@
     "/insights/saas-mvp-scope-checklist/"
   ],
   "PAGE_SUMMARIES": {
-    "/": "B2B penetration testing, web/API security, cloud reviews, AI/LLM security and SaaS hardening.",
+    "/": "Remote industrial cybersecurity, B2B catalogues, procurement automation and managed IT for manufacturers, wholesalers, logistics and export companies.",
     "/about/": "Company methodology, authorization policy, standards references, sample deliverables and contact information.",
     "/cybersecurity/": "Core B2B security service hub covering manual penetration testing, web/API, cloud, AI/LLM and multi-tenant SaaS hardening.",
     "/cybersecurity/penetration-testing/": "Manual web and API penetration testing with chained proof-of-concept evidence, CVSS findings, remediation and retest.",
@@ -130,6 +134,59 @@
     "/insights/": "Practical B2B engineering guides for SaaS security and testing scope.",
     "/insights/supabase-rls-nextjs-production-hardening/": "Supabase RLS, Next.js Server Actions, server-only keys and CSP hardening.",
     "/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/": "Fixed-scope MVP planning, tenant isolation, workflow and acceptance-test design.",
-    "/insights/soc2-hipaa-penetration-testing-cost-scope/": "Penetration test scope, evidence and procurement context for SOC 2 and HIPAA."
-  }
+    "/insights/soc2-hipaa-penetration-testing-cost-scope/": "Penetration test scope, evidence and procurement context for SOC 2 and HIPAA.",
+    "/industries/manufacturing-supply-chain/": "Protect factory operations with ERP hardening, ransomware controls, email security and vendor questionnaire readiness from a remote IT partner.",
+    "/industries/industrial-equipment-wholesale/": "Build searchable industrial product catalogues, BOQ upload tools and RFQ portals connected to inventory, ERP systems and WhatsApp sales workflows.",
+    "/industries/logistics-freight-forwarders/": "Secure freight operations with supplier email fraud controls, shipment-system integrations, cloud resilience and scoped remote IT maintenance.",
+    "/solutions/ai-tender-automation/": "Automate tender intake with AI-assisted PDF and Excel BOQ extraction, catalogue matching, exception checks and draft quotations for human review."
+  },
+  "INDUSTRIAL_OFFERS": [
+    {
+      "id": "industrial-security-audit",
+      "name": "Industrial Security & Wire-Fraud Audit",
+      "min": 1200,
+      "max": 2500,
+      "unit": "per engagement",
+      "scope": "A seven-day scoped review of agreed corporate email, public email-authentication posture, endpoints, cloud and business-system controls, followed by an executive summary and remediation roadmap.",
+      "routes": [
+        "/industries/manufacturing-supply-chain/",
+        "/industries/logistics-freight-forwarders/"
+      ]
+    },
+    {
+      "id": "b2b-catalog-rfq",
+      "name": "B2B Catalog & RFQ Engine Build",
+      "min": 2500,
+      "max": 6000,
+      "unit": "per project",
+      "scope": "A fixed-scope industrial product catalogue, RFQ and BOQ upload workflow, quotation request process and technical SEO foundations. Complex ERP integrations are scoped separately.",
+      "routes": [
+        "/industries/industrial-equipment-wholesale/"
+      ]
+    },
+    {
+      "id": "ai-tender-automation",
+      "name": "AI Tender & Quote Automation",
+      "min": 1500,
+      "max": 3500,
+      "unit": "initial setup",
+      "scope": "A configured workflow for agreed tender and BOQ formats, extraction, catalogue matching, exception handling and quotation drafts with human approval.",
+      "routes": [
+        "/solutions/ai-tender-automation/"
+      ]
+    },
+    {
+      "id": "remote-it-security-retainer",
+      "name": "Remote IT & Security Shield Retainer",
+      "min": 500,
+      "max": 1500,
+      "unit": "per month",
+      "scope": "Recurring remote maintenance for the agreed websites, cloud services, endpoints, backups, patches and monitoring sources. Support hours, response targets and out-of-hours coverage are defined in the service agreement.",
+      "routes": [
+        "/industries/manufacturing-supply-chain/",
+        "/industries/industrial-equipment-wholesale/",
+        "/industries/logistics-freight-forwarders/"
+      ]
+    }
+  ]
 }
