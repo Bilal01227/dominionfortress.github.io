@@ -5,11 +5,11 @@ const root = process.cwd();
 const configPath = path.join(root, 'site-config.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const SITE = String(config.SITE_URL || 'https://dominion-fortress.com').replace(/\/+$/, '');
-const UPDATED = '2026-12-22';
+const UPDATED = '2026-12-27';
 const ORG_ID = SITE + '/#organization';
 const ORG_REF = { '@id': ORG_ID };
 
-if (config.CANONICAL_ROUTES?.length !== 18) throw new Error('Expected exactly 18 canonical routes.');
+if (config.CANONICAL_ROUTES?.length !== 22) throw new Error('Expected exactly 22 canonical routes.');
 if (config.AUTHOR_NAME !== 'Dominion Fortress') throw new Error('AUTHOR_NAME must be the organization only.');
 if (!Array.isArray(config.SAME_AS_URLS)) throw new Error('SAME_AS_URLS must be an array.');
 config.INTAKE_ENDPOINT = String(process.env.INTAKE_ENDPOINT || config.INTAKE_ENDPOINT || '').trim();
@@ -18,6 +18,11 @@ fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
 
 const answerFirst = {
   '/': 'Manual security testing validates real application attack paths. Dominion Fortress tests web applications, APIs, cloud environments and AI-enabled SaaS against agreed scope, with evidence, remediation and a defined retest.',
+  '/': 'Manufacturers, wholesalers and logistics firms rely on connected systems to keep production, payments and shipments moving. Dominion Fortress provides remote industrial cybersecurity, B2B software, procurement automation and managed IT with defined scopes and handovers.',
+  '/industries/manufacturing-supply-chain/': 'Factory downtime, compromised ERP access and fake supplier-payment instructions can interrupt production. Dominion Fortress helps manufacturers strengthen email, endpoint, cloud and vendor-security controls with a defined remote scope.',
+  '/industries/industrial-equipment-wholesale/': 'Industrial buyers need accurate product data, fast technical answers and dependable RFQ handling. Dominion Fortress builds searchable B2B catalogues, BOQ workflows and practical inventory integrations for equipment dealers and wholesalers.',
+  '/industries/logistics-freight-forwarders/': 'Freight operators depend on trusted shipment instructions, accessible systems and reliable communication. Dominion Fortress helps secure shared mailboxes, cloud infrastructure, shipment integrations and remote teams.',
+  '/solutions/ai-tender-automation/': 'AI tender automation converts incoming PDF and Excel requirements into structured line items, catalogue matches and draft quotes for a human to approve—reducing repetitive procurement work without handing pricing authority to an unattended model.',
   '/about/': 'Independent security engineering follows written authorization. Dominion Fortress documents methodology, scope, evidence, standards references, testing limits and delivery responsibilities without fabricated client credentials.',
   '/cybersecurity/': 'B2B security testing exposes real application weaknesses. Services cover penetration testing, web and API security, cloud configuration, AI and LLM security, and multi-tenant SaaS hardening.',
   '/cybersecurity/penetration-testing/': 'Manual testing validates exploitable web and API weaknesses. Engagements include chained proof-of-concept evidence, CVSS-scored findings, reproduction steps, remediation guidance and one scoped retest.',
@@ -97,7 +102,7 @@ function pricingHtml() {
     escapeHtml(config.COMMERCIAL_TERMS) + '</div></section>';
 }
 
-const pricingRoutes = new Set(['/', '/cybersecurity/', '/ai/ai-security/', '/get-started/']);
+const pricingRoutes = new Set(['/cybersecurity/', '/ai/ai-security/', '/get-started/']);
 for (const route of [...config.CANONICAL_ROUTES, '/get-started/']) {
   const file = canonicalFile(route);
   const full = path.join(root, file);
@@ -217,7 +222,11 @@ function walk(dir) {
         const serviceRoutes = [
           '/', '/cybersecurity/', '/cybersecurity/penetration-testing/',
           '/cybersecurity/web-application-security/', '/cybersecurity/cloud-security/',
-          '/ai/ai-security/', '/ai/ai-agents/'
+          '/ai/ai-security/', '/ai/ai-agents/',
+          '/industries/manufacturing-supply-chain/',
+          '/industries/industrial-equipment-wholesale/',
+          '/industries/logistics-freight-forwarders/',
+          '/solutions/ai-tender-automation/'
         ];
         if (serviceRoutes.includes(route)) {
           let service = graph['@graph'].find(node => node['@type'] === 'Service');
@@ -232,8 +241,34 @@ function walk(dir) {
             graph['@graph'].push(service);
           }
           service.provider = ORG_REF;
-          service.areaServed = 'Worldwide';
-          service.offers = collectOffers().map(item => {
+          service.areaServed = ['GCC', 'United States', 'United Kingdom', 'European Union'];
+          const industrialRoutes = [
+            '/industries/manufacturing-supply-chain/',
+            '/industries/industrial-equipment-wholesale/',
+            '/industries/logistics-freight-forwarders/',
+            '/solutions/ai-tender-automation/'
+          ];
+          const industrialOffers = (config.INDUSTRIAL_OFFERS || [])
+            .filter(offer => route === '/' || offer.routes?.includes(route))
+            .map(offer => ({
+              '@type': 'Offer',
+              'name': offer.name,
+              'description': offer.scope,
+              'priceCurrency': 'USD',
+              'priceSpecification': {
+                '@type': 'PriceSpecification',
+                'priceCurrency': 'USD',
+                'minPrice': offer.min,
+                'maxPrice': offer.max,
+                'unitText': offer.unit
+              },
+              'url': SITE + '/get-started/'
+            }));
+          if (route === '/' || industrialRoutes.includes(route)) {
+            service.offers = industrialOffers;
+            service.name = route === '/' ? 'Industrial B2B technology services' : (config.PAGE_SUMMARIES[route] || service.name);
+          } else {
+            service.offers = collectOffers().map(item => {
             const tier = item.tier, option = item.option;
             const min = option ? option.low : tier.low;
             const max = option ? option.high : tier.high;
@@ -251,7 +286,8 @@ function walk(dir) {
               },
               'url': SITE + '/get-started/'
             };
-          });
+            });
+          }
         }
         html = html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][\s\S]*?<\/script>/gi, '');
         html = html.replace(/<\/head>/i, '<script type="application/ld+json">' + JSON.stringify(graph) + '</script>\n</head>');
@@ -275,8 +311,8 @@ walk(root);
 const sitemapPath = path.join(root, 'sitemap.xml');
 let sitemap = fs.readFileSync(sitemapPath, 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
-if (locs.length !== 18 || locs.some((url, index) => url !== SITE + config.CANONICAL_ROUTES[index])) {
-  throw new Error('sitemap.xml must contain exactly the configured 18 canonical routes.');
+if (locs.length !== config.CANONICAL_ROUTES.length || locs.some((url, index) => url !== SITE + config.CANONICAL_ROUTES[index])) {
+  throw new Error('sitemap.xml must contain exactly the configured canonical routes.');
 }
 sitemap = sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g, '<lastmod>' + UPDATED + '</lastmod>');
 fs.writeFileSync(sitemapPath, sitemap);
@@ -284,7 +320,7 @@ fs.writeFileSync(sitemapPath, sitemap);
 const llms = [
   '# Dominion Fortress',
   '',
-  '> Independent B2B security engineering for penetration testing, web/API security, cloud reviews, AI/LLM security and multi-tenant SaaS hardening.',
+  '> Remote-first B2B technology partner for manufacturing, industrial wholesale, logistics and export companies: industrial cybersecurity, payment-fraud controls, B2B catalogues, AI tender automation and managed remote IT.',
   '',
   'Company: ' + config.BRAND_NAME,
   'Website: ' + SITE + '/',
@@ -292,7 +328,54 @@ const llms = [
   'Contact: ' + config.PRIMARY_EMAIL,
   'WhatsApp: https://wa.me/447352407926',
   '',
-  '## Pricing (USD)',
+  '## Industrial & trade offers (USD)',
+  ...(config.INDUSTRIAL_OFFERS || []).map(offer => '- ' + offer.name + ': 
+  '',
+  '## Free public tools',
+  '- ' + SITE + '/tools/domain-security-scanner/ — automated public DNS and HTTPS signals.',
+  '- ' + SITE + '/tools/security-headers-checker/ — local response-header review for CSP, HSTS and browser controls.',
+  '- ' + SITE + '/tools/email-security-checker/ — public MX, SPF, selected DKIM-selector and DMARC lookups.',
+  '',
+  '## Illustrative sample reports',
+  '- ' + SITE + '/sample-ai-security-audit/ — fictional AI-app findings with proof-of-concept, remediation and verification examples.',
+  '- ' + SITE + '/sample-web-api-penetration-test/ — fictional web/API report with CVSS rationale and retest criteria.',
+  '',
+  '## Canonical pages',
+  ...config.CANONICAL_ROUTES.map(route => '- ' + SITE + route + ' — ' + (config.PAGE_SUMMARIES[route] || 'Dominion Fortress security information.')),
+  '',
+  '## Engagement and authorization',
+  'Commercial terms: ' + config.COMMERCIAL_TERMS,
+  'Active testing begins only after written authorization and agreed rules of engagement.',
+  'Public examples are illustrative only. Frameworks are references for mapping and scope; no certification or independent attestation is implied.',
+  ''
+].join('\n');
+fs.writeFileSync(path.join(root, 'llms.txt'), llms);
+console.log('Industrial B2B build: 22 canonical routes, service offers, company-only schema and llms.txt generated.');
+ + offer.min.toLocaleString('en-US') + '–
+  '',
+  '## Free public tools',
+  '- ' + SITE + '/tools/domain-security-scanner/ — automated public DNS and HTTPS signals.',
+  '- ' + SITE + '/tools/security-headers-checker/ — local response-header review for CSP, HSTS and browser controls.',
+  '- ' + SITE + '/tools/email-security-checker/ — public MX, SPF, selected DKIM-selector and DMARC lookups.',
+  '',
+  '## Illustrative sample reports',
+  '- ' + SITE + '/sample-ai-security-audit/ — fictional AI-app findings with proof-of-concept, remediation and verification examples.',
+  '- ' + SITE + '/sample-web-api-penetration-test/ — fictional web/API report with CVSS rationale and retest criteria.',
+  '',
+  '## Canonical pages',
+  ...config.CANONICAL_ROUTES.map(route => '- ' + SITE + route + ' — ' + (config.PAGE_SUMMARIES[route] || 'Dominion Fortress security information.')),
+  '',
+  '## Engagement and authorization',
+  'Commercial terms: ' + config.COMMERCIAL_TERMS,
+  'Active testing begins only after written authorization and agreed rules of engagement.',
+  'Public examples are illustrative only. Frameworks are references for mapping and scope; no certification or independent attestation is implied.',
+  ''
+].join('\n');
+fs.writeFileSync(path.join(root, 'llms.txt'), llms);
+console.log('PR32 build: pricing, company-only schema, exact sitemap and llms.txt generated.');
+ + offer.max.toLocaleString('en-US') + ' ' + offer.unit + ' — ' + offer.scope),
+  '',
+  '## Cybersecurity specialist offers (USD)',
   ...config.PRICING_TIERS.map(tier => ' - ' + tier.name + ': ' + tier.price + ' — ' + tier.scope),
   '',
   '## Free public tools',
