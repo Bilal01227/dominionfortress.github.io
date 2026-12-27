@@ -77,6 +77,7 @@ function walk(dir){
 }
 walk(root);
 
+check(fs.existsSync(path.join(root,'favicon.ico')),'Missing root favicon.ico fallback for pages without an explicit icon link.');
 check(canonical.length===38,'Configuration must declare exactly 38 canonical routes.');
 check(config.INDUSTRIAL_OFFERS?.length===7,'Expected seven configured service offers in configuration.');
 check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
@@ -280,6 +281,12 @@ for(const role of prohibitedRole)check(!new RegExp('\\b'+role+'\\b','i').test(al
 check(!allHtmlText.includes('"@type":"Per'+'son"')&&!allHtmlText.includes('"@type": "Per'+'son"'),'Person schema remains in built HTML.');
 for(const price of ['$'+'149–$'+'299','$'+'600–$'+'1,500'])check(!allHtmlText.includes(price),'Old pricing remains in HTML: '+price+'.');
 const scripts=['assets/df-experience.js','assets/intake.js','assets/public-checks.js'].map(read).join('\n');
+check(scripts.includes("G-1JRZ8TH5SY")&&scripts.includes("DFTrackEvent")&&scripts.includes("data-df-ga4")&&scripts.includes("DFGetAnalyticsConsent"),'Consent-gated GA4 tracking is missing.');
+check(scripts.includes("generate_lead")&&read(fileFor('/get-started/')).includes("project_brief_prepared"),'Lead conversion and project-intent events are missing.');
+const digitalStore=read(fileFor('/digital-store/'));
+check(!digitalStore.includes('sales-machine.js'),'Digital Store references the missing sales-machine.js asset.');
+const privacyNotice=read(fileFor('/privacy/'));
+check(privacyNotice.includes('Google Analytics 4 (GA4)')&&privacyNotice.includes('Allow analytics'),'Privacy notice does not disclose opt-in GA4.');
 check(!/history\s*\.\s*pushState|history\s*\.\s*replaceState|onpopstate\s*=/.test(scripts),'A script intercepts browser history/back navigation.');
 check(config.INTAKE_ENDPOINT==='', 'Default endpoint should be unset; add a deployment variable only when Worker is ready.');
 for(const route of ['/sample-ai-security-audit/','/sample-web-api-penetration-test/']){

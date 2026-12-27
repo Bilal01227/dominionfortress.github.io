@@ -315,6 +315,7 @@
     document.getElementById('email-draft').href='mailto:contact.dominionfortress@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
     document.getElementById('whatsapp-draft').href='https://wa.me/447352407926?text='+encodeURIComponent(message);
     success.style.display='block';success.focus();
+    window.DFTrackEvent?.('project_brief_prepared',{method:'email_or_whatsapp_draft'});
     submit.textContent='Draft links prepared';
   });
   checkPhone();
