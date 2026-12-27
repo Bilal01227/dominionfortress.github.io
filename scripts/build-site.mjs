@@ -265,7 +265,7 @@ function walk(dir) {
             }));
           if (route === '/' || industrialRoutes.includes(route)) {
             service.offers = industrialOffers;
-            service.name = route === '/' ? 'Industrial B2B technology services' : (config.PAGE_SUMMARIES[route] || service.name);
+            service.name = route === '/' ? 'Industrial B2B technology services' : (service.name || 'Industrial technology services');
           } else {
             service.offers = collectOffers().map(item => {
             const tier = item.tier, option = item.option;
