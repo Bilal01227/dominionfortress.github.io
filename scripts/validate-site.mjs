@@ -286,6 +286,8 @@ const sampleFormRoutes=['/sample-ai-security-audit/','/sample-web-api-penetratio
 for(const route of sampleFormRoutes)if(exists(route))check(read(fileFor(route)).includes('data-intake-form'),route+' missing sample report intake form.');
 const projectIntake=read(fileFor('/get-started/'));
 check(projectIntake.includes('<form id="project-form"'),'/get-started/ missing project intake form.');
+for(const field of ["'Enquiry type: '+(data.project_type||'')","'Company: '+(data.company||'')","'Country: '+(data.country||'')","'Budget: '+(data.budget_range||'')"])check(projectIntake.includes(field),'/get-started/ project draft is missing '+field+'.');
+check(!projectIntake.includes("'Budget: '+(data.budget||'')")&&!projectIntake.includes("'Website: '+(data.website||'')"),'/get-started/ project draft contains obsolete field names.');
 const cyberPage=read(fileFor('/cybersecurity/'));
 check(cyberPage.includes('href="/get-started/'),'/cybersecurity/ missing clear project intake link.');
 const intakeScript=read('assets/intake.js');
