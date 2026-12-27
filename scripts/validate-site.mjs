@@ -47,7 +47,8 @@ function walk(dir){
 }
 walk(root);
 
-check(canonical.length===18,'Configuration must declare exactly 18 canonical routes.');
+check(canonical.length===22,'Configuration must declare exactly 22 canonical routes.');
+check(config.INDUSTRIAL_OFFERS?.length===4,'Expected four industrial service offers in configuration.');
 check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
 check(Object.keys(redirects).length===11,'Validator redirect inventory must contain 11 routes.');
 check(pruned.length===33,'Validator pruned inventory must contain 33 routes.');
@@ -59,10 +60,10 @@ check(Array.isArray(config.SAME_AS_URLS)&&config.SAME_AS_URLS.length===0,'SAME_A
 const sitemap=read('sitemap.xml');
 const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].trim());
 const lastmods=[...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m=>m[1].trim());
-check(locs.length===18,'Sitemap must contain exactly 18 URLs; found '+locs.length+'.');
-check(new Set(locs).size===18,'Sitemap contains duplicate URLs.');
+check(locs.length===canonical.length,'Sitemap must contain '+canonical.length+' canonical URLs; found '+locs.length+'.');
+check(new Set(locs).size===canonical.length,'Sitemap contains duplicate URLs.');
 check(locs.join('|')===canonical.map(route=>site+route).join('|'),'Sitemap URLs/order do not match configured canonical inventory.');
-check(lastmods.length===18&&lastmods.every(date=>date==='2026-12-22'),'Sitemap lastmod values must be 2026-12-22 for this substantive update.');
+check(lastmods.length===canonical.length&&lastmods.every(date=>date==='2026-12-27'),'Sitemap lastmod values must be 2026-12-27 for this substantive update.');
 for(const route of canonical)check(exists(route),'Missing canonical HTML: '+route);
 for(const route of utilities){check(exists(route),'Missing utility HTML: '+route);check(!locs.includes(site+route),'Utility route must not be in sitemap: '+route);}
 
@@ -110,32 +111,42 @@ for(const route of [...canonical,...utilities]){
     const website=nodes.find(node=>node['@type']==='WebSite');
     check(!!website&&website.name==='Dominion Fortress'&&website.url===site+'/', 'Homepage WebSite schema is incorrect.');
    }
-   const serviceRoutes=['/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/'];
+   const serviceRoutes=['/','/cybersecurity/','/cybersecurity/penetration-testing/','/cybersecurity/web-application-security/','/cybersecurity/cloud-security/','/ai/ai-security/','/ai/ai-agents/','/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/'];
    if(serviceRoutes.includes(route)){
     const service=nodes.find(node=>node['@type']==='Service');
     check(!!service,route+' missing Service schema.');
     check(!!service&&service.provider?.['@id']===site+'/#organization',route+' Service provider is not Organization.');
     const offers=service?.offers||[];
-    check(offers.length>=5,route+' Service offers do not cover all five pricing tiers.');
-    for(const tier of config.PRICING_TIERS){
-     const found=offers.some(offer=>offer.name?.includes(tier.name));
-     check(found,route+' Service schema missing offer '+tier.name+'.');
+    const industrialRoutes=['/industries/manufacturing-supply-chain/','/industries/industrial-equipment-wholesale/','/industries/logistics-freight-forwarders/','/solutions/ai-tender-automation/'];
+    if(route==='/'||industrialRoutes.includes(route)){
+     const expected=config.INDUSTRIAL_OFFERS.filter(offer=>route==='/'||offer.routes.includes(route));
+     for(const offer of expected)check(offers.some(item=>item.name===offer.name),route+' Service schema missing industrial offer '+offer.name+'.');
+    }else{
+     check(offers.length>=5,route+' Service offers do not cover all five specialist pricing tiers.');
+     for(const tier of config.PRICING_TIERS){
+      const found=offers.some(offer=>offer.name?.includes(tier.name));
+      check(found,route+' Service schema missing offer '+tier.name+'.');
+     }
     }
    }
    if(route.startsWith('/insights/')){
     const article=nodes.find(node=>node['@type']==='TechArticle');
     check(!!article,route+' missing TechArticle schema.');
     check(!!article&&article.author?.['@id']===site+'/#organization'&&article.publisher?.['@id']===site+'/#organization',route+' TechArticle author/publisher must be Organization.');
-    check(!!article&&article.dateModified==='2026-12-22',route+' TechArticle dateModified must match substantive update.');
+    check(!!article&&article.dateModified==='2026-12-27',route+' TechArticle dateModified must match substantive update.');
    }
   }
   check(/class=["'][^"']*df-answer-first/.test(html),route+' missing answer-first opening text.');
   const nav=(html.match(/<nav class=["']df-global-links["'][\s\S]*?<\/nav>/i)||[])[0]||'';
   check([...nav.matchAll(/<a\b[^>]*href=/gi)].length===6,route+' navigation must contain exactly six links.');
   if(route.startsWith('/sample-')||route.startsWith('/insights/')){
-   check(/By Dominion Fortress/.test(html)&&html.includes('Updated 2026-12-22'),route+' missing company byline or update date.');
+   check(/By Dominion Fortress/.test(html)&&html.includes('Updated 2026-12-27'),route+' missing company byline or update date.');
   }
-  if(['/', '/cybersecurity/','/ai/ai-security/'].includes(route)){
+  if(route==='/'){
+   check(html.includes('industrial-offer-grid'),route+' missing industrial package cards.');
+   check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer'),route+' missing one or more industrial package offers.');
+  }
+  if(['/cybersecurity/','/ai/ai-security/'].includes(route)){
    check(html.includes('df-pricing-grid')&&html.includes('$2,500–$4,500')&&html.includes('$5,500–$9,500')&&html.includes('$10,000–$18,000'),route+' does not display the full updated pricing tiers.');
    check(html.includes('How to tell a $500 automated scan PDF from a manual penetration test'),route+' missing scan-versus-manual comparison.');
   }
@@ -158,7 +169,7 @@ for(const route of [...canonical,...utilities]){
   check(fs.existsSync(path.join(root,targetFile)),route+' has dead internal link '+href+'.');
  }
 }
-check(new Set(titles).size===18,'Canonical page titles must be unique.');
+check(new Set(titles).size===canonical.length,'Canonical page titles must be unique.');
 for(const route of canonical)check((incoming.get(route)?.size||0)>=2,route+' has fewer than two other canonical inbound links.');
 for(const [route,target] of Object.entries(redirects)){
  const file=fileFor(route);
@@ -197,7 +208,7 @@ for(const route of ['/tools/domain-security-scanner/','/tools/security-headers-c
 const llms=read('llms.txt');
 for(const route of canonical)check(llms.includes(site+route),'llms.txt missing '+route+'.');
 for(const tier of config.PRICING_TIERS)check(llms.includes(tier.name)&&llms.includes(tier.price),'llms.txt missing price tier '+tier.name+'.');
-check((llms.match(/https:\/\/dominion-fortress\.com\//g)||[]).length>=23,'llms.txt does not describe 18 routes plus tools/samples.');
+check((llms.match(/https:\/\/dominion-fortress\.com\//g)||[]).length>=canonical.length+5,'llms.txt does not describe all canonical routes plus tools/samples.');
 const repositoryFiles=[];
 function scanRepository(dir){
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
@@ -232,7 +243,7 @@ if(errors.length){
  process.exitCode=1;
 }else{
  console.log('PR32 VALIDATION PASSED');
- console.log('18 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
+ console.log('22 canonical URLs; 5 utility pages; 11 redirects; 33 pruned paths.');
  console.log('Company-only identity/schema, 5-tier pricing, metadata, offers, answer-first copy, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
 }+'149','
 check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
