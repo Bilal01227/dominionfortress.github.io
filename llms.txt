@@ -1,98 +1,87 @@
 # Dominion Fortress
-> Independent, founder-led technology practice connecting cybersecurity, AI engineering, SaaS and software delivery, cloud and data systems, and technical search visibility. Project-scoped, remote-first delivery for international customers.
 
-- Free 10-Min External Surface Check — $0, passive signals only.
-- AI-Built / Supabase Security Audit — $149–$299 fixed, 48–72 hours. 100% of the audit fee is credited toward a Fix Sprint within 14 days.
-- Remediation Fix Sprint — $600–$1,500 fixed. Includes retest and v2 verification report.
-- Web App & API VAPT — $2,000–$5,000 fixed. One retest included.
-- Hardening Kits and DF Assurance Monitoring — early access / waitlist. DF Assurance is a prototype.
-- Email: contact.dominionfortress@gmail.com
-- WhatsApp: https://wa.me/447352407926
-- Discovery: https://cal.com/dominion-fortress/discovery
+> Remote-first B2B technology and cybersecurity partner for industrial, professional, dental, retail and field-service businesses.
 
-## Primary buyer-intent destinations
-- [Dominion Fortress | SaaS, API & Supabase Security Audits](https://dominion-fortress.com/)
-- [All technology services: Secure, Build and Discover](https://dominion-fortress.com/services/)
-- [Project intake](https://dominion-fortress.com/get-started/)
-- [About](https://dominion-fortress.com/about/)
-- [Methodology](https://dominion-fortress.com/methodology/)
-- [Sample report](https://dominion-fortress.com/sample-security-assessment/)
-- [Security testing policy](https://dominion-fortress.com/security-testing-policy/)
-- [Privacy notice](https://dominion-fortress.com/privacy/)
-- [DF Assurance prototype](https://dominion-fortress.com/assurance/)
+Company: Dominion Fortress
+Legal entity: Dominion Fortress LLC
+Website: https://dominion-fortress.com/
+Services: https://dominion-fortress.com/services/
+Industries: https://dominion-fortress.com/industries/
+Software development: https://dominion-fortress.com/development/
+Digital Store: https://dominion-fortress.com/digital-store/
+About: https://dominion-fortress.com/about/
+Contact: contact.dominionfortress@gmail.com
+WhatsApp: https://wa.me/447352407926
 
-## Service divisions
-- Secure: cybersecurity assessments, application and API security, cloud security and AI security — [Cybersecurity](https://dominion-fortress.com/cybersecurity/)
-- Build: SaaS and custom software, AI agents, workflow automation, data and cloud engineering — [Software development](https://dominion-fortress.com/development/) and [AI services](https://dominion-fortress.com/ai/)
-- Discover: technical SEO, content architecture, AEO and GEO readiness — [Growth and search visibility](https://dominion-fortress.com/growth/)
+## Starter offers (USD)
+- Industrial Security & Wire-Fraud Audit: $399–$799 per engagement — A limited five-business-day baseline for one business email tenant, one domain, up to five agreed users or endpoints and one agreed cloud account. Includes an executive summary and prioritised remediation checklist. Authenticated application testing, OT/ICS, forensics and on-site work are excluded.
+- B2B Catalog & RFQ Engine Build: $750–$1,800 per starter project — A starter catalogue with up to 50 approved SKUs, one category structure, template product pages, CSV import and RFQ enquiry intake. Complex ERP/API integration, extensive product data cleanup and custom pricing are separately scoped.
+- AI Tender & Quote Automation: $499–$1,250 initial starter setup — A starter workflow for one agreed document family, one approved data source and up to two quotation or response templates. Includes extraction, candidate matching, exception handling and a human-reviewed draft. Hosting, model usage, regulated decisions and custom integrations are separate.
+- Remote IT & Security Shield Retainer: $199–$399 per month — Business-hours scheduled support for a small agreed system set: up to five users or endpoints, one website or cloud tenant, and up to two remote support hours per month. Includes scheduled update coordination, basic availability/SSL checks and backup-status review. Unused hours do not roll over; 24/7 monitoring, incident response, SOC coverage and out-of-hours support are excluded.
+- Business Workflow & Portal Starter: $750–$1,800 per starter project — A limited first release for one business workflow, up to two user roles, one approved source of business data and one notification or handoff. Includes a responsive interface, acceptance checklist and handover notes. Advanced ERP integrations, payment handling, regulated-data hosting and ongoing support are separately scoped.
+- Business Security Baseline Audit: $399–$799 per engagement — A limited five-business-day baseline for one business email tenant, one domain, up to five agreed users or endpoints and one agreed cloud account. Includes an executive summary and prioritised remediation checklist. Authenticated application testing, forensics and on-site work are excluded.
+- Remote IT & Security Support: $199–$399 per month — Business-hours scheduled support for up to five users or endpoints, one website or cloud tenant and up to two remote support hours per month. Includes update coordination, basic availability checks and backup-status review. No 24/7 SOC or incident response.
 
-## Audits
-- [Compare audits](https://dominion-fortress.com/audits/)
-- [Supabase security](https://dominion-fortress.com/audits/supabase-security/)
-- [Lovable security audit](https://dominion-fortress.com/audits/lovable-security-audit/)
-- [Bolt.new security audit](https://dominion-fortress.com/audits/bolt-security-audit/)
-- [Cursor & Replit audit](https://dominion-fortress.com/audits/cursor-security-audit/)
-- [Next.js security audit](https://dominion-fortress.com/audits/nextjs-security-audit/)
-- [Web app & API VAPT](https://dominion-fortress.com/audits/api-web-vapt/)
+## Cybersecurity offers (USD)
+- Free Surface Check: $0 — Automated public check: client-side DNS and headers, plus public MX, SPF, selected DKIM-selector and DMARC signals. No authenticated testing or manual exploitation.
+- Pre-Launch AI-App & SaaS Security Review: $1,500–$2,500 — Approximately two manual days. One application, up to two roles and 10 agreed API endpoints. Authentication, authorization, tenant boundaries, exposed secrets and core OWASP checks; concise evidence-led report, remediation priorities, walkthrough and one included retest within 30 days. Not a SOC 2 penetration test.
+- Web App & API Penetration Test: $3,000–$5,000 — Approximately three to four manual days. One web application, up to three roles and 25 agreed API endpoints. Includes manual authentication, authorization and business-logic testing, evidence-led findings, developer remediation notes and one included retest within 60 days.
+- Full AI-SaaS & Multi-Tenant Security Audit (Compliance-Mapped): $6,500–$10,000 — Approximately five to seven manual days. One web/API application, one agreed cloud account and one LLM/RAG/agent flow with up to two tools. Map technical observations to one selected framework for readiness context; include an evidence-led report and one retest within 60 days. Certification, attestation and legal opinions are excluded.
+- Continuous Release Gate / Security Retainer: $299–$699/mo OR $1,250–$2,500/mo — Choose automated checks and triage for an agreed application at $299–$699 per month, or a quarterly manual sprint plus pull-request security reviews at $1,250–$2,500 per month. Systems, review volume, service hours and response times are defined in writing.
 
-## Free tools
-- [All free tools](https://dominion-fortress.com/tools/)
-- [Supabase RLS checklist](https://dominion-fortress.com/tools/supabase-rls-checklist/)
-- [CSP header generator](https://dominion-fortress.com/tools/csp-header-generator/)
-- [Security headers grader](https://dominion-fortress.com/tools/security-headers-grader/)
-- [API security checklist](https://dominion-fortress.com/tools/api-security-checklist/)
-- [AI app launch checklist](https://dominion-fortress.com/tools/ai-app-launch-checklist/)
-- [Domain security scanner](https://dominion-fortress.com/tools/domain-security-scanner/)
-- [Email security checker](https://dominion-fortress.com/tools/email-security-checker/)
-- [Security headers checker](https://dominion-fortress.com/tools/security-headers-checker/)
-- [SEO audit](https://dominion-fortress.com/tools/seo-audit/)
-- [Website audit](https://dominion-fortress.com/tools/website-audit/)
-- [AI search readiness](https://dominion-fortress.com/tools/ai-search-readiness/)
+## Industry pages
+- https://dominion-fortress.com/industries/construction-engineering/ — Tender and BOQ automation, subcontractor portals, project document control and email security for construction and engineering contractors.
+- https://dominion-fortress.com/industries/wholesale-distribution/ — B2B wholesale ordering portals, customer price lists, inventory and ERP integrations, repeat orders and supplier account security.
+- https://dominion-fortress.com/industries/automotive-parts-distribution/ — Automotive parts catalogues, licensed fitment search, dealer RFQs, price and stock integration and secure ordering workflows.
+- https://dominion-fortress.com/industries/packaging-printing/ — Specification-led packaging and print RFQs, artwork upload and approvals, repeat-order workflows and secure customer portals.
+- https://dominion-fortress.com/industries/import-export-trading/ — Import and export document workflows, supplier payment fraud controls, buyer RFQs, shipment integrations and secure remote IT.
+- https://dominion-fortress.com/industries/manufacturing-supply-chain/ — Protect factory operations with ERP hardening, ransomware controls, email security and vendor questionnaire readiness from a remote IT partner.
+- https://dominion-fortress.com/industries/industrial-equipment-wholesale/ — Build searchable industrial product catalogues, BOQ upload tools and RFQ portals connected to inventory, ERP systems and WhatsApp sales workflows.
+- https://dominion-fortress.com/industries/logistics-freight-forwarders/ — Secure freight operations with supplier email fraud controls, shipment-system integrations, cloud resilience and scoped remote IT maintenance.
+- https://dominion-fortress.com/industries/dental-practices/ — Secure patient intake, staff accounts, email and practice workflows with remote IT, backup reviews and carefully scoped integrations for dental groups.
+- https://dominion-fortress.com/industries/accounting-cpa-firms/ — Secure client tax documents, staff accounts and approval workflows with remote IT, document portals and practical automation for accounting and CPA firms.
+- https://dominion-fortress.com/industries/architecture-engineering/ — Protect project files, CAD/BIM collaboration and tender documents with secure access, document portals and workflow automation for architecture firms.
+- https://dominion-fortress.com/industries/retail-ecommerce/ — Connect ecommerce catalogues, inventory and order workflows while strengthening account security and remote IT for independent retailers and online stores.
+- https://dominion-fortress.com/industries/hvac-mechanical-contractors/ — Streamline dispatch, estimates, service records and parts enquiries with secure mobile workflows and remote IT for HVAC and mechanical contractors.
+- https://dominion-fortress.com/industries/property-management/ — Connect tenant, owner and vendor requests with secure portals, maintenance workflows, access controls and remote IT for property managers.
+- https://dominion-fortress.com/industries/energy-oil-gas-suppliers/ — Protect supplier documents, tender workflows and payment instructions with secure cloud access, workflow automation and remote IT for energy suppliers.
 
-## Guides
-- [All guides](https://dominion-fortress.com/insights/)
+## Core pages
+- https://dominion-fortress.com/ — Remote cybersecurity, custom B2B software, AI automation and managed IT for industrial, professional, dental, retail and field-service businesses.
+- https://dominion-fortress.com/about/ — Company methodology, authorization policy, standards references, sample deliverables and contact information.
+- https://dominion-fortress.com/services/ — Focused service hub for authorized cybersecurity, custom B2B software, AI-assisted document automation and scoped remote IT support.
+- https://dominion-fortress.com/development/ — Custom B2B software and SaaS development for portals, internal business applications, APIs, workflow integrations and secure application foundations.
+- https://dominion-fortress.com/digital-store/ — Curated directory of 44 business software platforms across AI, research, design, productivity, development and cybersecurity, with official provider links and subscription enquiry.
+- https://dominion-fortress.com/solutions/ai-tender-automation/ — Automate tender intake with AI-assisted PDF and Excel BOQ extraction, catalogue matching, exception checks and draft quotations for human review.
+- https://dominion-fortress.com/cybersecurity/ — Core B2B security service hub covering manual penetration testing, web/API, cloud, AI/LLM and multi-tenant SaaS hardening.
+- https://dominion-fortress.com/cybersecurity/penetration-testing/ — Manual web and API penetration testing with chained proof-of-concept evidence, CVSS findings, remediation and retest.
+- https://dominion-fortress.com/cybersecurity/web-application-security/ — Authentication, authorization, session, business-logic and sensitive-data testing.
+- https://dominion-fortress.com/cybersecurity/cloud-security/ — Cloud IAM, storage, public exposure, secrets and configuration review.
+- https://dominion-fortress.com/ai/ai-security/ — AI/LLM model, RAG, agent, prompt-injection, tool and data-boundary security.
+- https://dominion-fortress.com/ai/ai-agents/ — Least-privilege tool access, tenant-aware retrieval, action validation and human approval.
+- https://dominion-fortress.com/tools/ — Automated public DNS, email-authentication and browser-header tools.
+- https://dominion-fortress.com/tools/domain-security-scanner/ — Public DNS, HTTPS, nameserver and domain exposure signals.
+- https://dominion-fortress.com/tools/security-headers-checker/ — Local browser analysis of CSP, HSTS and other response security headers.
+- https://dominion-fortress.com/tools/email-security-checker/ — Public MX, SPF, DKIM-selector and DMARC DNS lookups.
+- https://dominion-fortress.com/sample-ai-security-audit/ — Illustrative AI security findings, remediation diffs and verification steps.
+- https://dominion-fortress.com/sample-web-api-penetration-test/ — Illustrative web/API penetration test findings and manual verification evidence.
+- https://dominion-fortress.com/insights/ — Practical B2B engineering guides for SaaS security and testing scope.
+- https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/ — Supabase RLS, Next.js Server Actions, server-only keys and CSP hardening.
+- https://dominion-fortress.com/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/ — Fixed-scope MVP planning, tenant isolation, workflow and acceptance-test design.
+- https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/ — Penetration test scope, evidence and procurement context for SOC 2 and HIPAA.
 
-## Supabase
-- [Multi-tenant RLS policies](https://dominion-fortress.com/insights/supabase-rls-policies/)
-- [Private Supabase Storage](https://dominion-fortress.com/insights/supabase-storage-security/)
-- [Edge Function security](https://dominion-fortress.com/insights/supabase-edge-functions-security/)
-- [Supabase keys explained](https://dominion-fortress.com/insights/supabase-anon-vs-service-role/)
-- [Supabase and Next.js Production Architecture Review](https://dominion-fortress.com/insights/supabase-rls-nextjs-production-hardening/)
+## Free public tools and sample reports
+- https://dominion-fortress.com/tools/domain-security-scanner/ — public DNS and HTTPS signals.
+- https://dominion-fortress.com/tools/security-headers-checker/ — browser security header review.
+- https://dominion-fortress.com/tools/email-security-checker/ — public MX, SPF, DKIM-selector and DMARC checks.
+- https://dominion-fortress.com/sample-ai-security-audit/ — illustrative AI-app security report.
+- https://dominion-fortress.com/sample-web-api-penetration-test/ — illustrative web/API test report.
 
-## AI-Built Apps
-- [One-hour AI app launch review](https://dominion-fortress.com/insights/ai-app-pre-launch-security/)
-- [LLM, RAG and AI Agent Security Audit Checklist](https://dominion-fortress.com/insights/llm-rag-ai-agent-security-audit-checklist/)
-- [Secure AI Agents | Permissions and Deployment Checklist](https://dominion-fortress.com/insights/secure-ai-agents-checklist/)
-
-## Next.js & API
-- [Next.js App Router security](https://dominion-fortress.com/insights/nextjs-app-router-security/)
-- [OWASP API Top 10](https://dominion-fortress.com/insights/owasp-api-security-top-10/)
-
-## Compliance & Readiness
-- [Vendor questionnaires](https://dominion-fortress.com/insights/vendor-security-questionnaire-without-soc-2/)
-- [SOC 2 and HIPAA Penetration Testing Scope and Cost](https://dominion-fortress.com/insights/soc2-hipaa-penetration-testing-cost-scope/)
-
-## General Security
-- [Owner recovery checklist](https://dominion-fortress.com/insights/account-recovery-owner-checklist/)
-- [Penetration Test vs Vulnerability Assessment](https://dominion-fortress.com/insights/penetration-testing-vs-vulnerability-assessment/)
-
-## Software, operations & search
-- [Automation Consulting Checklist for Business Workflows](https://dominion-fortress.com/insights/automation-consulting-discovery-checklist/)
-- [Business Software Buying Checklist for Teams](https://dominion-fortress.com/insights/business-software-subscription-buying-checklist/)
-- [Cloud Migration Readiness Checklist for Business Systems](https://dominion-fortress.com/insights/cloud-migration-readiness-checklist/)
-- [Data Pipeline Reliability Checklist for Analytics](https://dominion-fortress.com/insights/data-pipeline-reliability-checklist/)
-- [Multi-Tenant SaaS Architecture for a Fixed-Scope MVP](https://dominion-fortress.com/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/)
-- [International B2B SEO for Service Pages](https://dominion-fortress.com/insights/international-b2b-seo-service-pages/)
-- [SaaS MVP Scope Checklist for Product Teams](https://dominion-fortress.com/insights/saas-mvp-scope-checklist/)
-- [Technical SEO checklist](https://dominion-fortress.com/insights/technical-seo-audit-checklist/)
-
-## Other services
-- [Cybersecurity](https://dominion-fortress.com/cybersecurity/)
-- [AI & automation](https://dominion-fortress.com/ai/)
-- [AI workflow automation](https://dominion-fortress.com/ai/workflow-automation/)
-- [Software development](https://dominion-fortress.com/development/)
-- [Data engineering](https://dominion-fortress.com/data/)
-- [Cloud & IT](https://dominion-fortress.com/it/)
-- [Growth](https://dominion-fortress.com/growth/)
-- [Consulting](https://dominion-fortress.com/consulting/)
-- [Digital software store](https://dominion-fortress.com/digital-store/)
+## Engagement and legal identity
+The contracting entity is Dominion Fortress LLC. Applicable contracting details and governing terms are stated in proposals and agreements.
+Prices are indicative ranges for narrowly defined starter scopes. Hosting, licences, third-party services, complex integrations and extra work are separately scoped.
+Standard remote support is business-hours only; no 24/7 SOC monitoring or incident response is implied.
+Active security testing starts only after written authorization and agreed rules of engagement.
+No ISO 27001, SOC 2, HIPAA or PCI certification, independent attestation or guaranteed procurement approval is claimed.
+AI extraction and quote generation produce drafts for human review.
+Public reports are illustrative and are not represented as client outcomes.

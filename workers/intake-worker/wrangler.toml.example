@@ -1,0 +1,19 @@
+name = "dominion-fortress-intake"
+main = "index.js"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+[vars]
+SITE_URL = "https://dominion-fortress.com"
+PRIMARY_EMAIL = "contact.dominionfortress@gmail.com"
+ALLOWED_ORIGIN = "https://dominion-fortress.com"
+# Replace with a sender identity that has been verified by Resend.
+RESEND_FROM = "Dominion Fortress <security@your-verified-domain.example>"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+# Replace with a unique integer namespace ID from your Cloudflare account.
+namespace_id = "1002"
+simple = { limit = 5, period = 60 }
+
+# Optional Turnstile secret: npx wrangler secret put TURNSTILE_SECRET

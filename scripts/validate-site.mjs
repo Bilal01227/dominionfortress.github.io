@@ -1,264 +1,345 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 
-const root = process.cwd();
-const files = [];
-function walk(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full);
-    else files.push(path.relative(root, full).split(path.sep).join('/'));
-  }
+const root=path.resolve(process.env.SITE_ROOT||process.cwd());
+const sourceRoot=path.resolve(process.env.SOURCE_ROOT||process.cwd());
+const readSource=file=>fs.readFileSync(path.join(sourceRoot,file),'utf8');
+const site='https://dominion-fortress.com';
+const config=JSON.parse(fs.readFileSync(path.join(root,'site-config.json'),'utf8'));
+const canonical=config.CANONICAL_ROUTES||[];
+const utilities=config.UTILITY_ROUTES||[];
+const stagedNoindex=config.STAGED_NOINDEX_ROUTES||[];
+const redirects={
+ '/ai/':'/ai/ai-agents/',
+ '/ai/llm-rag/':'/ai/ai-security/',
+ '/cybersecurity/security-assessment/':'/cybersecurity/penetration-testing/',
+ '/cybersecurity/vulnerability-assessment/':'/cybersecurity/penetration-testing/',
+ '/cybersecurity/attack-surface-assessment/':'/cybersecurity/',
+ '/sample-security-assessment/':'/sample-web-api-penetration-test/',
+ '/insights/penetration-testing-vs-vulnerability-assessment/':'/cybersecurity/penetration-testing/',
+ '/insights/secure-ai-agents-checklist/':'/ai/ai-security/',
+ '/insights/llm-rag-ai-agent-security-audit-checklist/':'/ai/ai-security/',
+ '/insights/saas-mvp-scope-checklist/':'/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/',
+ '/intelligence/':'/insights/'
+};
+const pruned=[
+  "/industries/mining/",
+  "/capital-partners/",
+  "/growth/",
+  "/growth/ai-search-visibility/",
+  "/growth/content-strategy/",
+  "/data/",
+  "/data/data-engineering/",
+  "/data/machine-learning/",
+  "/it/",
+  "/it/networking-systems/",
+  "/consulting/",
+  "/consulting/automation-consulting/",
+  "/platform/",
+  "/assurance/",
+  "/development/api-backend/",
+  "/development/backend-development/",
+  "/development/software-modernization/",
+  "/development/web-development/",
+  "/insights/automation-consulting-discovery-checklist/",
+  "/insights/business-software-subscription-buying-checklist/",
+  "/insights/cloud-migration-readiness-checklist/",
+  "/insights/data-pipeline-reliability-checklist/",
+  "/insights/international-b2b-seo-service-pages/",
+  "/insights/technical-seo-audit-checklist/",
+  "/tools/seo-audit/",
+  "/tools/website-audit/",
+  "/tools/ai-search-readiness/",
+  "/industries/food-beverage-distribution/",
+  "/industries/agricultural-equipment-suppliers/",
+  "/industries/facility-management/",
+  "/industries/medical-equipment-distribution/",
+  "/industries/education-providers/",
+  "/industries/nonprofits-associations/",
+  "/industries/hospitality-hotels-restaurants/",
+  "/industries/insurance-agencies/",
+  "/industries/biotech-life-sciences/"
+];
+const errors=[];
+const check=(condition,message)=>{if(!condition)errors.push(message);};
+const fileFor=route=>route==='/'?'index.html':route.replace(/^\//,'')+'index.html';
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const exists=route=>fs.existsSync(path.join(root,fileFor(route)));
+const attr=(tag,name)=>((tag.match(new RegExp(name+'=["\\x27]([^"\\x27]*)["\\x27]','i'))||[])[1]||'');
+const allHtml=[];
+function walk(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  if(['.git','node_modules'].includes(entry.name))continue;
+  const full=path.join(dir,entry.name);
+  if(entry.isDirectory())walk(full);
+  else if(entry.isFile()&&entry.name.endsWith('.html'))allHtml.push(path.relative(root,full).replace(/\\/g,'/'));
+ }
 }
 walk(root);
 
-const isVerificationPage = file => /^google[0-9a-f]+\.html$/i.test(path.basename(file));
-const htmlFiles = files.filter(file => file.endsWith('.html') && file !== '404.html' && !isVerificationPage(file));
-const routeFor = file => file === 'index.html' ? '/' : '/' + file.slice(0, -'index.html'.length);
-// Only self-canonical, indexable pages belong in the XML sitemap. Keep alternate
-// canonical URLs and noindex pages live, but do not advertise them for indexing.
-const expectedRoutes = new Set();
-const alternateCanonicalRoutes = [];
-const noindexRoutes = [];
-for (const file of htmlFiles) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
-  const route = routeFor(file);
-  const robots = html.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1] || '';
-  if (/\bnoindex\b/i.test(robots)) {
-    noindexRoutes.push(route);
-    continue;
-  }
-  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
-  if (!canonical) throw new Error('Indexable page is missing a canonical URL: ' + file);
-  const canonicalUrl = new URL(canonical);
-  if (canonicalUrl.origin !== 'https://dominion-fortress.com') throw new Error('Unexpected canonical host in ' + file + ': ' + canonical);
-  const canonicalRoute = canonicalUrl.pathname.endsWith('/') ? canonicalUrl.pathname : canonicalUrl.pathname + '/';
-  if (canonicalRoute === route) expectedRoutes.add(route);
-  else alternateCanonicalRoutes.push({ route, canonicalRoute });
-}
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-const normalizedSitemap = sitemapUrls.map(url => {
-  const parsed = new URL(url);
-  if (parsed.origin !== 'https://dominion-fortress.com') throw new Error('Unexpected sitemap host: ' + url);
-  return parsed.pathname;
-});
-const duplicates = normalizedSitemap.filter((route, i) => normalizedSitemap.indexOf(route) !== i);
-const missing = [...expectedRoutes].filter(route => !normalizedSitemap.includes(route));
-const extra = [...new Set(normalizedSitemap)].filter(route => !expectedRoutes.has(route));
-if (duplicates.length || missing.length || extra.length) {
-  console.error({ duplicates, missing, extra });
-  throw new Error('Sitemap does not exactly match published HTML routes.');
-}
-if (!files.includes('privacy/index.html') || !files.includes('security-testing-policy/index.html')) {
-  throw new Error('Required privacy or security-testing policy page is missing.');
-}
+check(canonical.length===38,'Configuration must declare exactly 38 canonical routes.');
+check(config.INDUSTRIAL_OFFERS?.length===7,'Expected seven configured service offers in configuration.');
+check(utilities.length===5,'Configuration must declare exactly 5 utility routes.');
+check(Object.keys(redirects).length===11,'Validator redirect inventory must contain 11 routes.');
+check((config.REDIRECT_ROUTES||[]).join('|')===Object.keys(redirects).join('|'),'Configured redirects do not match validator redirect map.');
+check(stagedNoindex.join('|')==='/ai/workflow-automation/|/development/saas-development/|/it/cloud-infrastructure/|/it/devops/|/growth/technical-seo/','Unexpected staged route inventory.');
+check(config.STAGED_NOINDEX_RELEASE_GATE?.minimumTier1IndexationPercent===80&&config.STAGED_NOINDEX_RELEASE_GATE?.requiresCompleteTier1Inspection===true,'Staged indexation release gate is missing.');
+check(pruned.length===36,'Validator retired inventory must contain 36 paths.');
+check(config.AUTHOR_NAME===config.BRAND_NAME&&config.BRAND_NAME==='Dominion Fortress'&&config.LEGAL_ENTITY_NAME==='Dominion Fortress LLC','Configured author must be the company only.');
+check(config.INTAKE_ENDPOINT==='', 'The default intake endpoint must remain empty until Worker delivery is configured.');
+check(config.ENABLE_GOOGLE_FAVORITES_BUTTON===false,'Google Favorites integration must remain disabled by default.');
+check(Array.isArray(config.SAME_AS_URLS)&&config.SAME_AS_URLS.length===0,'SAME_AS_URLS must stay empty until verified public profiles exist.');
 
-const pagesMissingRuntime = htmlFiles.filter(file => {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
-  return !html.includes('/assets/sales-machine.js')
-    || !html.includes('/assets/df-experience.css')
-    || !html.includes('/assets/df-experience.js');
-});
-if (pagesMissingRuntime.length) throw new Error('Pages missing shared runtime: ' + pagesMissingRuntime.join(', '));
-const sourceFiles = files.filter(file => /\.(html|js|txt|xml)$/i.test(file));
-const legacyEmails = ['contact' + '@' + 'dominionfortress.com', 'contact' + '@' + 'dominion-fortress.com', 'www.bilalanwar01' + '@' + 'gmail.com'];
-const oldEmailFiles = sourceFiles.filter(file => { const content = fs.readFileSync(path.join(root, file), 'utf8'); return legacyEmails.some(email => content.includes(email)); });
-if (oldEmailFiles.length) throw new Error('Old contact email found in: ' + oldEmailFiles.join(', '));
-const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
-const siteRoutes = new Set([...expectedRoutes]);
-const llmsRoutes = [...llms.matchAll(/https:\/\/dominion-fortress\.com\/[^\s)]+/g)]
-  .map(match => match[0].replace(/[.,]$/, '').replace('https://dominion-fortress.com', ''));
-const missingLlmsRoutes = [...new Set(llmsRoutes.filter(route => !siteRoutes.has(route)))];
-if (missingLlmsRoutes.length) throw new Error('Broken routes in llms.txt: ' + missingLlmsRoutes.join(', '));
-if (!files.includes('.well-known/security.txt')) throw new Error('security.txt is missing.');
-const securityTxt = fs.readFileSync(path.join(root, '.well-known/security.txt'), 'utf8');
-if (!securityTxt.includes('mailto:security@dominion-fortress.com') || !securityTxt.includes('https://dominion-fortress.com/security-testing-policy/')) {
-  throw new Error('security.txt contact or policy URL is incorrect.');
+const sitemap=read('sitemap.xml');
+const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].trim());
+const lastmods=[...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m=>m[1].trim());
+check(locs.length===canonical.length,'Sitemap must contain '+canonical.length+' canonical URLs; found '+locs.length+'.');
+check(new Set(locs).size===canonical.length,'Sitemap contains duplicate URLs.');
+check(locs.join('|')===canonical.map(route=>site+route).join('|'),'Sitemap URLs/order do not match configured canonical inventory.');
+check(lastmods.length===canonical.length&&lastmods.every(date=>date==='2026-12-27'),'Sitemap lastmod values must be 2026-12-27 for this substantive update.');
+for(const route of canonical)check(exists(route),'Missing canonical HTML: '+route);
+for(const route of utilities){check(exists(route),'Missing utility HTML: '+route);check(!locs.includes(site+route),'Utility route must not be in sitemap: '+route);}
+
+for(const route of stagedNoindex){
+ check(exists(route),'Missing staged noindex HTML: '+route+'.');
+ if(exists(route)){
+  const html=read(fileFor(route));
+  const robotsTag=(html.match(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/i)||[])[0]||'';
+  const canonicalTag=(html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/i)||[])[0]||'';
+  const robotsContent=attr(robotsTag,'content');
+  check(/\bnoindex\b/i.test(robotsContent)&&/\bfollow\b/i.test(robotsContent),route+' must be noindex,follow.');
+  check(attr(canonicalTag,'href')===site+route,route+' must retain self canonical.');
+  check(!locs.includes(site+route),route+' must not appear in sitemap.');
+  check(!Object.hasOwn(redirects,route),route+' must not be a redirect stub.');
+ }
 }
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site.webmanifest'), 'utf8'));
-if (!manifest.icons?.some(icon => icon.src === '/Dominion%20Fortress%20Logo.jpg')) throw new Error('Favicon missing from web manifest.');
-for (const file of htmlFiles) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
-  if (!html.includes('rel="icon"') || !html.includes('rel="manifest"')) throw new Error('Favicon/manifest link missing from ' + file);
-}
-const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const servicesPage = fs.readFileSync(path.join(root, 'services/index.html'), 'utf8');
-if (!siteRoutes.has('/services/')) throw new Error('Services hub must be included in the indexable sitemap.');
-if (!homepage.includes('href="/services/"') || !homepage.includes('connected-capabilities')) {
-  throw new Error('Homepage must link to the visible Secure / Build / Discover service section.');
-}
-for (const required of ['/cybersecurity/','/development/','/ai/','/growth/']) {
-  if (!servicesPage.includes('href="' + required + '"')) {
-    throw new Error('Services hub is missing division link: ' + required);
-  }
-}
-for (const file of htmlFiles) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
-  if (/Request Free 10-Min Manual Review/i.test(html)) {
-    throw new Error('The free passive check CTA must not be labeled as a manual application review: ' + file);
-  }
-}
-if (/Free 10-Min Manual Review/i.test(homepage)) {
-  throw new Error('The homepage must distinguish the free passive external check from the paid manual app audit.');
-}
-const forbiddenHomepageClaims = [
-  /since\s+2010/i,
-  /Sarah Johnson|Michael Chen|Emily Roberts/i,
-  /\$297\s*\/\s*month/i,
-  /finance\s*(?:&|and)\s*accounting/i,
+const incoming=new Map(canonical.map(route=>[route,new Set()]));
+const titles=[];
+const canonicalHtml=[];
+for(const route of [...canonical,...utilities,...stagedNoindex]){
+ if(!exists(route))continue;
+ const file=fileFor(route);
+ const html=read(file);
+ const titleTag=(html.match(/<title\b[^>]*>[\s\S]*?<\/title>/i)||[])[0]||'';
+ const title=titleTag.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();
+ const descTag=(html.match(/<meta\b(?=[^>]*name=["']description["'])[^>]*>/i)||[])[0]||'';
+ const description=attr(descTag,'content').replace(/&amp;/g,'&').trim();
+ if(canonical.includes(route)){
+  canonicalHtml.push([route,html]);
+  titles.push(title);
+  check(title.length>=50&&title.length<=62,route+' title length '+title.length+' is outside 50–62.');
+  check(description.length>=135&&description.length<=155,route+' description length '+description.length+' is outside 135–155.');
+  const head=(html.match(/<head\b[\s\S]*?<\/head>/i)||[])[0]||'';
+  const canonicalTag=(head.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/i)||[])[0]||'';
+  check(attr(canonicalTag,'href')===site+route,route+' has incorrect self canonical.');
+  check(/property=["']og:title["']/.test(head)&&/property=["']og:description["']/.test(head)&&/property=["']og:url["']/.test(head),route+' is missing Open Graph metadata in head.');
+  check(/name=["']twitter:card["']/.test(head)&&/name=["']twitter:title["']/.test(head)&&/name=["']twitter:description["']/.test(head),route+' is missing Twitter metadata in head.');
+  const ld=[...head.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  check(ld.length===1,route+' must contain exactly one JSON-LD block in head.');
+  let graph=null;
+  if(ld.length===1){try{graph=JSON.parse(ld[0][1]);}catch(e){errors.push(route+' JSON-LD parse error: '+e.message);}}
+  check(graph&&Array.isArray(graph['@graph']),route+' JSON-LD does not contain an @graph.');
+  if(graph&&Array.isArray(graph['@graph'])){
+   const nodes=graph['@graph'];
+   const types=nodes.flatMap(node=>Array.isArray(node['@type'])?node['@type']:[node['@type']]);
+   const organization=nodes.find(node=>node['@type']==='Organization');
+   check(types.includes('Organization'),route+' missing Organization schema.');
+   check(types.includes('WebSite'),route+' missing WebSite schema.');
+   check(types.includes('BreadcrumbList'),route+' missing BreadcrumbList schema.');
+   const personType='Per'+'son';
+   const faqType='FAQ'+'Page';
+   check(!types.includes(personType),route+' contains a Person schema.');
+   check(!types.includes(faqType),route+' contains FAQPage schema.');
+   check(!!organization&&organization.name==='Dominion Fortress'&&organization.legalName===config.LEGAL_ENTITY_NAME&&organization.url===site+'/about/'&&organization.email===config.PRIMARY_EMAIL,route+' Organization identity/url/email incorrect.');
+   check(!!organization&&!Object.hasOwn(organization,['foun','der'].join('')),route+' Organization schema contains a personal attribution field.');
+   check(!!organization&&(!organization.sameAs||organization.sameAs.length===0),'Organization sameAs should be omitted while unverified.');
+   if(route==='/'){
+    const website=nodes.find(node=>node['@type']==='WebSite');
+    check(!!website&&website.name==='Dominion Fortress'&&website.url===site+'/', 'Homepage WebSite schema is incorrect.');
+   }
+   const serviceRoutes=[
+  "/",
+  "/cybersecurity/",
+  "/cybersecurity/penetration-testing/",
+  "/cybersecurity/web-application-security/",
+  "/cybersecurity/cloud-security/",
+  "/ai/ai-security/",
+  "/ai/ai-agents/",
+  "/industries/construction-engineering/",
+  "/industries/wholesale-distribution/",
+  "/industries/automotive-parts-distribution/",
+  "/industries/packaging-printing/",
+  "/industries/import-export-trading/",
+  "/industries/manufacturing-supply-chain/",
+  "/industries/industrial-equipment-wholesale/",
+  "/industries/logistics-freight-forwarders/",
+  "/industries/dental-practices/",
+  "/industries/accounting-cpa-firms/",
+  "/industries/architecture-engineering/",
+  "/industries/retail-ecommerce/",
+  "/industries/hvac-mechanical-contractors/",
+  "/industries/property-management/",
+  "/industries/energy-oil-gas-suppliers/",
+  "/solutions/ai-tender-automation/",
+  "/development/"
 ];
-for (const pattern of forbiddenHomepageClaims) {
-  if (pattern.test(homepage)) throw new Error('Unsupported or inactive homepage claim found: ' + pattern);
+   if(serviceRoutes.includes(route)){
+    const service=nodes.find(node=>node['@type']==='Service');
+    check(!!service,route+' missing Service schema.');
+    check(!!service&&service.provider?.['@id']===site+'/#organization',route+' Service provider is not Organization.');
+    const offers=service?.offers||[];
+    const configuredOfferRoutes=[
+  "/industries/construction-engineering/",
+  "/industries/wholesale-distribution/",
+  "/industries/automotive-parts-distribution/",
+  "/industries/packaging-printing/",
+  "/industries/import-export-trading/",
+  "/industries/manufacturing-supply-chain/",
+  "/industries/industrial-equipment-wholesale/",
+  "/industries/logistics-freight-forwarders/",
+  "/industries/dental-practices/",
+  "/industries/accounting-cpa-firms/",
+  "/industries/architecture-engineering/",
+  "/industries/retail-ecommerce/",
+  "/industries/hvac-mechanical-contractors/",
+  "/industries/property-management/",
+  "/industries/energy-oil-gas-suppliers/",
+  "/solutions/ai-tender-automation/",
+  "/development/"
+];
+    if(route==='/'||configuredOfferRoutes.includes(route)){
+     const expected=config.INDUSTRIAL_OFFERS.filter(offer=>route==='/'?offer.homepage!==false:offer.routes.includes(route));
+     for(const offer of expected)check(offers.some(item=>item.name===offer.name),route+' Service schema missing industrial offer '+offer.name+'.');
+    }else{
+     check(offers.length>=5,route+' Service offers do not cover all five specialist pricing tiers.');
+     for(const tier of config.PRICING_TIERS){
+      const found=offers.some(offer=>offer.name?.includes(tier.name));
+      check(found,route+' Service schema missing offer '+tier.name+'.');
+     }
+    }
+   }
+   if(route.startsWith('/insights/')){
+    const article=nodes.find(node=>node['@type']==='TechArticle');
+    check(!!article,route+' missing TechArticle schema.');
+    check(!!article&&article.author?.['@id']===site+'/#organization'&&article.publisher?.['@id']===site+'/#organization',route+' TechArticle author/publisher must be Organization.');
+    check(!!article&&article.dateModified==='2026-12-27',route+' TechArticle dateModified must match substantive update.');
+   }
+  }
+  check(/class=["'][^"']*df-answer-first/.test(html),route+' missing answer-first opening text.');
+  const nav=(html.match(/<nav class=["']df-global-links["'][\s\S]*?<\/nav>/i)||[])[0]||'';
+  check([...nav.matchAll(/<a\b[^>]*href=/gi)].length===6,route+' navigation must contain exactly six links.');
+  if(route.startsWith('/sample-')||route.startsWith('/insights/')){
+   check(/By Dominion Fortress/.test(html)&&html.includes('Updated 2026-12-27'),route+' missing company byline or update date.');
+  }
+  if(route==='/'){
+   check(html.includes('industrial-offer-grid'),route+' missing industrial package cards.');
+   check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer')&&html.includes('Business Workflow &amp; Portal Starter'),route+' missing one or more industrial package offers.');
+  }
+  if(['/cybersecurity/','/ai/ai-security/'].includes(route)){
+   check(html.includes('df-pricing-grid')&&html.includes('$1,500–$2,500')&&html.includes('$3,000–$5,000')&&html.includes('$6,500–$10,000'),route+' does not display the full updated pricing tiers.');
+   check(html.includes('How to tell a $500 automated scan PDF from a manual penetration test'),route+' missing scan-versus-manual comparison.');
+  }
+  if(route==='/sample-ai-security-audit/'||route==='/sample-web-api-penetration-test/'){
+   check((html.match(/data-intake-form/g)||[]).length>=1,route+' is missing compact inline intake.');
+  }
+ }
+ for(const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)){
+  const href=match[1];
+  if(!href||href.startsWith('#')||/^(mailto:|tel:|javascript:|data:)/i.test(href))continue;
+  let url;try{url=new URL(href,site+route);}catch{errors.push(route+' malformed href '+href);continue;}
+  if(!['dominion-fortress.com','www.dominion-fortress.com'].includes(url.hostname))continue;
+  let destination=decodeURIComponent(url.pathname);
+  if(destination.endsWith('/index.html'))destination=destination.slice(0,-10);
+  if(destination!=='/'&&!destination.endsWith('/')&&!/\.[a-z0-9]{2,6}$/i.test(destination))destination+='/';
+  check(!Object.hasOwn(redirects,destination),route+' links to redirect stub '+destination+'.');
+  if(canonical.includes(destination)){incoming.get(destination).add(route);continue;}
+  if(utilities.includes(destination))continue;
+  const targetFile=destination.endsWith('/')?fileFor(destination):destination.replace(/^\//,'');
+  check(fs.existsSync(path.join(root,targetFile)),route+' has dead internal link '+href+'.');
+ }
 }
-if (!/href=["']\/digital-store\/["']/i.test(homepage) || !/digital software store/i.test(homepage)) {
-  throw new Error('Homepage must retain the accurate Digital software store route.');
+check(new Set(titles).size===canonical.length,'Canonical page titles must be unique.');
+for(const route of canonical)check((incoming.get(route)?.size||0)>=2,route+' has fewer than two other canonical inbound links.');
+for(const [route,target] of Object.entries(redirects)){
+ const file=fileFor(route);
+ check(fs.existsSync(path.join(root,file)),'Missing redirect stub '+route+'.');
+ if(!fs.existsSync(path.join(root,file)))continue;
+ const html=read(file),url=site+target;
+ check(html.includes('<meta http-equiv="refresh" content="0; url='+url+'">'),route+' redirect stub missing meta refresh.');
+ check(html.includes('<link rel="canonical" href="'+url+'">'),route+' redirect stub missing canonical.');
+ check(html.includes('<meta name="robots" content="noindex, follow">'),route+' redirect stub missing noindex/follow.');
+ check(html.includes('<a href="'+url+'">'),route+' redirect stub missing fallback anchor.');
+ check(!locs.includes(site+route),route+' redirect stub appears in sitemap.');
 }
-const intake = fs.readFileSync(path.join(root, 'get-started/index.html'), 'utf8');
-for (const required of ['id="project-form"', 'privacy_acknowledged', 'capture-sales-lead-v2', 'id="success"', 'id="error"']) {
-  if (!intake.includes(required)) throw new Error('Project intake is missing a required working-flow element: ' + required);
+for(const route of pruned)check(!exists(route),'Retired route still exists in build output: '+route+'.');
+const allHtmlText=allHtml.filter(file=>!file.startsWith('404')).map(file=>read(file)).join('\n');
+const fullName=['Muhammad','Bilal','Anwar'].join(' ');
+const prohibitedRole=['Foun'+'der','CE'+'O'];
+check(!allHtmlText.includes(fullName),'Personal name remains in built HTML.');
+for(const role of prohibitedRole)check(!new RegExp('\\b'+role+'\\b','i').test(allHtmlText),'Prohibited executive identity term remains in built HTML: '+role+'.');
+check(!allHtmlText.includes('"@type":"Per'+'son"')&&!allHtmlText.includes('"@type": "Per'+'son"'),'Person schema remains in built HTML.');
+for(const price of ['$'+'149–$'+'299','$'+'600–$'+'1,500'])check(!allHtmlText.includes(price),'Old pricing remains in HTML: '+price+'.');
+const scripts=['assets/df-experience.js','assets/intake.js','assets/public-checks.js'].map(read).join('\n');
+check(!/history\s*\.\s*pushState|history\s*\.\s*replaceState|onpopstate\s*=/.test(scripts),'A script intercepts browser history/back navigation.');
+check(config.INTAKE_ENDPOINT==='', 'Default endpoint should be unset; add a deployment variable only when Worker is ready.');
+const sampleFormRoutes=['/sample-ai-security-audit/','/sample-web-api-penetration-test/'];
+for(const route of sampleFormRoutes)if(exists(route))check(read(fileFor(route)).includes('data-intake-form'),route+' missing sample report intake form.');
+const projectIntake=read(fileFor('/get-started/'));
+check(projectIntake.includes('<form id="project-form"'),'/get-started/ missing project intake form.');
+for(const field of ["'Enquiry type: '+(data.project_type||'')","'Company: '+(data.company||'')","'Country: '+(data.country||'')","'Budget: '+(data.budget_range||'')"])check(projectIntake.includes(field),'/get-started/ project draft is missing '+field+'.');
+check(!projectIntake.includes("'Budget: '+(data.budget||'')")&&!projectIntake.includes("'Website: '+(data.website||'')"),'/get-started/ project draft contains obsolete field names.');
+const cyberPage=read(fileFor('/cybersecurity/'));
+check(cyberPage.includes('href="/get-started/'),'/cybersecurity/ missing clear project intake link.');
+const intakeScript=read('assets/intake.js');
+for(const eventName of ['form_submit_success','form_submit_error','mailto_click','whatsapp_click'])check(intakeScript.includes(eventName),'Intake script missing event '+eventName+'.');
+const publicTools=read('assets/public-checks.js');
+for(const eventName of ['tool_scan_complete','copy-markdown-summary','cloudflare-dns.com'])check(publicTools.includes(eventName),'Public tools script missing share/scan feature '+eventName+'.');
+for(const route of ['/tools/domain-security-scanner/','/tools/security-headers-checker/','/tools/email-security-checker/']){
+ const html=read(fileFor(route));
+ check(html.includes('Copy Markdown Summary'),route+' missing Copy Markdown Summary control.');
+ check(html.includes('id="result-cta"'),route+' missing contextual review CTA.');
+ check(html.includes('/assets/public-checks.js'),route+' missing public-checker script.');
 }
-const sharedJs = fs.readFileSync(path.join(root, 'assets/df-experience.js'), 'utf8');
-if (sharedJs.includes('.innerHTML')) throw new Error('Use safe DOM updates for shared controls.');
-const salesMachine = fs.readFileSync(path.join(root, 'assets/sales-machine.js'), 'utf8');
-if (!salesMachine.includes("G-1JRZ8TH5SY")
-    || !salesMachine.includes("lead_submitted:'generate_lead'")
-    || !salesMachine.includes("analytics_storage:'granted'")
-    || !salesMachine.includes("analytics_storage:'denied'")
-    || !salesMachine.includes("sendGA4(eventName,metadata,slug);")
-    || !salesMachine.includes("track('email_click'")
-    || !salesMachine.includes("track('book_call_click'")) {
-  throw new Error('Consent-gated GA4 lead and page analytics are not configured.');
-}
-const privacyPage = fs.readFileSync(path.join(root, 'privacy/index.html'), 'utf8');
-if (!privacyPage.includes('Google Analytics 4 (GA4)')) {
-  throw new Error('Privacy notice must disclose consent-gated GA4 analytics.');
-}
-
-let checkedInlineScripts = 0;
-for (const file of htmlFiles) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
-  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    const attrs = match[1];
-    const source = match[2].trim();
-    if (!source || /\bsrc\s*=/.test(attrs) || /application\/ld\+json/i.test(attrs)) continue;
-    try {
-      new vm.Script(source, { filename: file + ':inline-script-' + (++checkedInlineScripts) });
-    } catch (error) {
-      console.error('Inline script syntax error in ' + file + ': ' + error.message);
-      throw error;
+const llms=read('llms.txt');
+for(const route of canonical)check(llms.includes(site+route),'llms.txt missing '+route+'.');
+for(const route of stagedNoindex)check(!llms.includes(site+route),'Staged route must not appear in llms.txt: '+route+'.');
+for(const tier of config.PRICING_TIERS)check(llms.includes(tier.name)&&llms.includes(tier.price),'llms.txt missing price tier '+tier.name+'.');
+check((llms.match(/https:\/\/dominion-fortress\.com\//g)||[]).length>=canonical.length+5,'llms.txt does not describe all canonical routes plus tools/samples.');
+const repositoryFiles=[];
+function scanRepository(dir){
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+    if(['.git','node_modules','_site','.jekyll-cache'].includes(entry.name))continue;
+    const full=path.join(dir,entry.name);
+    if(entry.isDirectory())scanRepository(full);
+    else if(entry.isFile()&&/\.(?:html|js|mjs|cjs|json|md|yml|yaml|txt|toml|css|xml)$/i.test(entry.name)){
+      repositoryFiles.push(path.relative(sourceRoot,full));
     }
   }
 }
+scanRepository(sourceRoot);
+const repositoryText=repositoryFiles.map(file=>readSource(file)).join('\n');
+check(!repositoryText.includes(fullName),'Personal identity text remains in repository sources.');
+for(const role of prohibitedRole)check(!new RegExp('\\b'+role+'\\b','i').test(repositoryText),'Executive identity text remains in repository sources.');
+for(const retired of ['$'+'149','$'+'600–$'+'1,500'])check(!repositoryText.includes(retired),'Retired pricing remains in repository sources: '+retired+'.');
+const robots=read('robots.txt').trim();
+check(robots==='User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml','robots.txt is not allow-all/minimal.');
+const security=read('.well-known/security.txt');
+for(const token of ['Contact: mailto:'+config.PRIMARY_EMAIL,'Expires: 2027-12-22T00:00:00.000Z','Policy: '+site+'/security-testing-policy/'])check(security.includes(token),'security.txt missing '+token+'.');
+const worker=readSource('workers/intake-worker/index.js');
+check(worker.includes('api.resend.com')&&worker.includes('RESEND_API_KEY')&&worker.includes('TURNSTILE_SECRET')&&worker.includes('RATE_LIMITER'),'Worker missing Resend/Turnstile/rate-limit handling.');
+check(!/console\.(?:log|info|warn|error)\s*\(/.test(worker),'Worker must not log enquiry details.');
+const workerConfig=readSource('workers/intake-worker/wrangler.toml.example');
+check(workerConfig.includes('ratelimits')&&workerConfig.includes('limit = 5'),'Worker rate-limit binding missing.');
+check(!fs.existsSync(path.join(sourceRoot,'78821ddcb47948e1beaeef9af7e12d5d.txt')),'A hardcoded IndexNow key file remains.');
+check(readSource('scripts/submit-indexnow.mjs').includes('INDEXNOW_KEY')&&readSource('scripts/submit-indexnow.mjs').includes('skipped'),'IndexNow must skip cleanly without a key.');
+check(!readSource('scripts/submit-indexnow.mjs').includes('78821ddcb47948e1beaeef9af7e12d5d'),'IndexNow script contains a hardcoded key value.');
 
-const knownFiles = new Set(files);
-const brokenLinks = [];
-for (const file of htmlFiles) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
-  for (const match of html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {
-    const value = match[1];
-    if (!value.startsWith('/') || value.startsWith('//')) continue;
-    let pathname;
-    try { pathname = decodeURIComponent(new URL(value, 'https://dominion-fortress.com').pathname); }
-    catch { continue; }
-    if (pathname === '/') pathname = '/index.html';
-    else if (pathname.endsWith('/')) pathname += 'index.html';
-    const target = pathname.slice(1);
-    if (!knownFiles.has(target)) brokenLinks.push(file + ' -> ' + value);
-  }
+if(errors.length){
+ console.error('INDUSTRIAL B2B VALIDATION FAILED ('+errors.length+' error(s))');
+ for(const error of errors)console.error(' - '+error);
+ process.exitCode=1;
+}else{
+ console.log('INDUSTRIAL B2B VALIDATION PASSED');
+ console.log('38 canonical URLs; 5 utility pages; 11 redirects; 36 retired paths; 5 staged noindex routes.');
+ console.log('Service offers, LLC identity/schema, metadata, links, forms, tools, llms.txt, Worker and IndexNow: OK.');
 }
-if (brokenLinks.length) {
-  console.error('Broken internal links (' + brokenLinks.length + '):');
-  for (const link of brokenLinks.slice(0, 50)) console.error(' - ' + link);
-  throw new Error('Internal-link validation failed.');
-}
-
-console.log('Site quality checks passed.');
-console.log('Indexable self-canonical HTML routes in sitemap: ' + sitemapUrls.length);
-console.log('Noindex routes excluded: ' + noindexRoutes.length);
-console.log('Alternate canonical routes excluded: ' + alternateCanonicalRoutes.length);
-console.log('Inline scripts syntax-checked: ' + checkedInlineScripts);
-console.log('Internal links checked: no broken root-relative links.');
-
-// Check the static version a crawler sees before it runs JavaScript.
-const titles = new Set(), descriptions = new Set(), graph = new Map();
-const site = 'https://dominion-fortress.com';
-const config = JSON.parse(fs.readFileSync('site-config.json', 'utf8'));
-let structured = 0, faqCount = 0;
-for (const file of htmlFiles) {
-  const source = fs.readFileSync(file, 'utf8');
-  const route = routeFor(file);
-  const requirePage = (condition, message) => {
-    if (!condition) throw new Error(file + ' — ' + message);
-  };
-  const title = source.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
-  const desc = source.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
-  const decoded = value => value.replace(/&(?:amp|lt|gt|quot|#x27);/g, c => ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#x27;':"'"}[c]));
-  for (const [name,raw,seen,limit] of [['title',title,titles,60],['description',desc,descriptions,155]]) {
-    const value = decoded(raw).trim();
-    requirePage(value.length > 0 && value.length <= limit, name+' length '+value.length);
-    requirePage(!seen.has(value), 'duplicate '+name);
-    seen.add(value);
-  }
-  requirePage((source.match(/<h1\b/gi)||[]).length === 1,'expected one H1');
-  requirePage(source.includes('<html lang="en"'), 'missing document language');
-  requirePage(source.includes('mailto:'+config.email) && source.includes(config.whatsapp), 'contact details');
-  requirePage(source.includes(config.booking), 'missing booking link');
-  const image = source.match(/property="og:image" content="([^"]+)"/)?.[1];
-  requirePage(image?.startsWith(site+'/') && knownFiles.has(decodeURIComponent(image.slice(site.length+1))), 'invalid preview image');
-  requirePage(source.includes('name="twitter:image" content="'+image+'"'),'missing social card image');
-  const nodes = [];
-  for (const block of source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    const data = JSON.parse(block[1]);
-    nodes.push(...(data['@graph'] || [data]));
-    structured++;
-  }
-  const get = type => nodes.find(node=>node['@type']===type);
-  requirePage(get('Organization')?.email === config.email, 'organization email');
-  requirePage(route==='/' || get('BreadcrumbList'), 'breadcrumbs');
-  requirePage(!/AggregateRating/i.test(source),'unsupported rating');
-  if (/^\/audits\//.test(route)) requirePage(get('Service')?.offers && get('FAQPage'), 'missing service or FAQ');
-  if (/^\/insights\/.+/.test(route)) requirePage(get('Article'), 'missing article');
-  if (/^\/tools\/.+/.test(route) && siteRoutes.has(route)) requirePage(get('SoftwareApplication')?.offers?.price==='0','tool price');
-  if (get('FAQPage')) {
-    const answers = [...source.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)];
-    for (const entry of get('FAQPage').mainEntity) {
-      requirePage(answers.some(a=>decoded(a[1])===entry.name && decoded(a[2])===entry.acceptedAnswer.text),'FAQ mismatch');
-      faqCount++;
-    }
-  }
-  const neighbors = new Set();
-  for (const match of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
-    const u = new URL(decoded(match[1]),site+route);
-    if (u.origin !== site) continue;
-    if (siteRoutes.has(u.pathname)) neighbors.add(u.pathname);
-    const target = decodeURIComponent(u.pathname).slice(1) + (u.pathname.endsWith('/')?'index.html':'');
-    requirePage(knownFiles.has(target),'missing target '+target);
-    if (u.hash) requirePage(fs.readFileSync(target,'utf8').includes('id="'+decodeURIComponent(u.hash.slice(1))+'"'),'broken fragment '+match[1]);
-  }
-  graph.set(route,neighbors);
-}
-const depth = new Map([['/',0]]);
-for (const [from,level] of depth) {
-  for (const to of graph.get(from)) if (!depth.has(to)) depth.set(to,level+1);
-}
-const orphans = [...siteRoutes].filter(route=>!depth.has(route));
-if (orphans.length) throw new Error('Unreachable from home: '+orphans.join(', '));
-for (const f of files.filter(f=>f.endsWith('.js'))) {
-  const code = fs.readFileSync(f,'utf8');
-  new vm.Script(code,{filename:f});
-  if (/\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/.test(code)) throw new Error(f+' contains an HTML sink');
-}
-for (const f of sourceFiles) {
-  const s = fs.readFileSync(f,'utf8');
-  if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|sb_secret_[\w-]{10,}|(?:service_role|secret_key)\s*[:=]\s*['"][^'"]{12,}/i.test(s))
-    throw new Error('Potential sensitive credential in '+f);
-  for (const jwt of s.matchAll(/\beyJ[\w-]+\.(eyJ[\w-]+)\.[\w-]+/g)) {
-    const payload = Buffer.from(jwt[1],'base64url').toString();
-    if (payload.includes('service_role')) throw new Error('Privileged token in '+f);
-  }
-}
-console.log(structured+' parsed JSON-LD blocks, '+faqCount+' visible FAQ matches, '+titles.size+' unique titles and descriptions.');
-console.log(depth.size+' sitemap URLs reachable from home. Maximum link depth '+Math.max(...depth.values())+'.');

@@ -1,116 +1,37 @@
-/* Render only text and validated links from the existing passive services. */
+/* Public-only DNS lookups and browser-local response-header checks. */
 (() => {
-  'use strict';
-  const api = 'https://qowjbytxepdkmatvidcj.supabase.co/functions/v1/';
-  const form = document.querySelector('#public-tool');
-  const result = document.querySelector('#result');
-  const mode = result.dataset.mode;
-  const status = document.getElementById('status');
-  function row(value, type = 'p', cls = 'finding') {
-    const el = document.createElement(type);
-    el.className = cls;
-    el.textContent = String(value ?? '');
-    result.append(el);
-    return el;
-  }
-  function share(id) {
-    if (id && mode !== 'report') {
-      row('Share report URL ↗', 'a', 'btn secondary').href = '/tools/report/?id=' + encodeURIComponent(id);
-    }
-    row('Print / Save PDF', 'button', 'btn secondary').onclick = () => window.print();
-  }
-  function display(data) {
-    const x = data.result || {};
-    const audit = ['seo','ai','website'].includes(mode);
-    const score = audit ? x.score : data.score;
-    if (score == null || !Number.isFinite(Number(score))) throw new Error('No score was returned.');
-    row(audit ? 'Website results' : data.domain || 'Domain results', 'h2', '');
-    row(score + '/100', 'div', 'score');
-    if (audit) {
-      row(x.pages_scanned + ' public pages checked');
-      if (mode === 'ai') {
-        for (const [k, label] of Object.entries({robots_txt:'robots.txt',sitemap:'sitemap.xml',llms_txt:'llms.txt'})) {
-          let u;
-          try { u = new URL(x.ai_search?.[k]); } catch { continue; }
-          if (['http:', 'https:'].includes(u.protocol) && !u.username && !u.password) {
-            const a = row(label + ' ↗ ', 'a', '');
-            a.href = u.href;
-            a.rel = 'noopener noreferrer nofollow';
-            a.target = '_blank';
-          }
-        }
-      }
-      for (const p of x.pages || []) {
-        row(p.title || p.url, 'h3', '');
-        if (mode === 'seo') row((p.findings || []).join(' · ') || 'No findings returned for this page.');
-        else {
-          const detail = mode === 'ai' ? 'Internal links: ' + p.internal_links : 'Images without alt: ' + p.images_without_alt + ' · HSTS: ' + (p.headers?.hsts ? 'Yes' : 'No');
-          row('H1: ' + p.h1_count + ' · Words: ' + p.word_count + ' · JSON-LD: ' + p.jsonld_blocks + ' · ' + detail);
-        }
-      }
-      return;
-    }
-    if (mode === 'report') row('Report ' + data.id + ' · ' + new Date(data.created_at).toLocaleString());
-    if (mode === 'domain') {
-      const summary = x.summary || {};
-      row('HTTP ' + (summary.http_status ?? 'unknown') + ' · HTTPS ' + (summary.https ? 'detected' : 'unverified'));
-      for (const c of data.checks || []) row(c.name + (c.present ? ' — detected' : ' — missing'));
-    }
-    if (mode !== 'email') {
-      for (const h of x.checks?.headers || []) row(h.name + (h.present ? ' — present' : ' — missing'));
-    }
-    const email = x.checks?.email_security;
-    if (mode !== 'headers' && email) {
-      row('SPF: ' + (email.spf ? 'detected' : 'not detected') + ' · DMARC: ' + (email.dmarc ? 'detected' : 'not detected'));
-      if (x.checks?.dns?.mx) row('MX records: ' + x.checks.dns.mx.length);
-    }
-    for (const f of x.findings || []) row(f.severity + ' — ' + f.message);
-    if (mode === 'domain') {
-      row('Discuss these results', 'a', 'btn').href = '/get-started/?service=Cybersecurity%20%26%20Penetration%20Testing&source=domain-scanner&domain=' + encodeURIComponent(data.domain) + '&score=' + encodeURIComponent(score);
-      row('Ask on WhatsApp ↗', 'a', 'btn secondary').href = 'https://wa.me/447352407926?text=' + encodeURIComponent('I would like to discuss my public check for ' + data.domain + '. Score: ' + score + '/100.');
-      window.DFTrack?.('scanner_completed',{metadata:{score,findings:x.findings?.length || 0}});
-    }
-    share(data.report_id);
-  }
-  async function run(path, options) {
-    result.replaceChildren();
-    status.textContent = 'Checking public signals…';
-    const button = form?.querySelector('button');
-    if (button) button.disabled = true;
-    try {
-      const response = await fetch(api + path, {...options, signal:AbortSignal.timeout(45000)});
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Service unavailable');
-      display(data);
-      status.textContent = 'Check complete.';
-    } catch {
-      result.replaceChildren();
-      status.textContent = 'Results are unavailable. Please try again or request a free manual review below.';
-      if (mode === 'domain') window.DFTrack?.('scanner_error');
-    } finally {
-      if (button) button.disabled = false;
-    }
-  }
-  if (mode === 'report') {
-    const id = new URLSearchParams(location.search).get('id');
-    if (/^[0-9a-f-]{36}$/i.test(id || '')) run('public-assessment-report?id=' + encodeURIComponent(id), {});
-    else status.textContent = 'A valid shared report link is required.';
-    return;
-  }
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const value = document.querySelector('#address').value.trim();
-    if (!value) return;
-    const site = ['seo','ai','website'].includes(mode);
-    if (mode === 'domain') {
-      let sid = crypto.randomUUID();
-      try { sid = localStorage.df_sid || sid; localStorage.df_sid = sid; } catch {}
-      run('public-domain-scan?domain=' + encodeURIComponent(value) + '&session_id=' + encodeURIComponent(sid), {method:'GET',cache:'no-store'});
-    } else {
-      const payload = site ? {url:value,max_pages:mode === 'website' ? 8 : 10} : {domain:value};
-      run(site ? 'website-audit-v4' : 'public-domain-scan', {
-        method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
-      });
-    }
-  });
+ 'use strict';
+ const form=document.querySelector('#public-tool'),result=document.querySelector('#result'),status=document.querySelector('#status');
+ if(!form||!result||!status)return;
+ const copy=document.querySelector('#copy-markdown-summary'),copyStatus=document.querySelector('#copy-markdown-status'),cta=document.querySelector('#result-cta');
+ function node(tag,text,parent=result){const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);parent.append(el);return el;}
+ function emit(name,detail={}){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:name,...detail});window.dispatchEvent(new CustomEvent('df:'+name,{detail}));}
+ function domain(raw){const v=String(raw||'').trim().replace(/^https?:\/\//i,'').split(/[/?#]/)[0].replace(/:\d+$/,'').replace(/\.$/,'').toLowerCase();if(!v||v.length>253||!/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(v))throw new Error('Enter a valid public domain such as example.com.');return v;}
+ async function dns(name,type){const u=new URL('https://cloudflare-dns.com/dns-query');u.searchParams.set('name',name);u.searchParams.set('type',type);const r=await fetch(u,{headers:{accept:'application/dns-json'},cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('Public DNS resolver returned HTTP '+r.status);const d=await r.json();if(d.Status!==0&&d.Status!==3)throw new Error('DNS lookup did not complete for '+name);return(d.Answer||[]).filter(x=>x.type===({A:1,NS:2,CNAME:5,SOA:6,MX:15,TXT:16,AAAA:28}[type]));}
+ function records(name,answers,error){node('h3',name+(error?' — lookup issue':''));if(error){node('p',error);return;}if(!answers.length){node('p','No public record returned.');return;}const ul=node('ul');for(const a of answers)node('li',a.data,ul);}
+ function finish(mode,subject,target,label){result.dataset.markdown=['# Dominion Fortress — '+label,'','- Checked: '+new Date().toISOString(),'- Subject: '+subject,'- Scope: automated public DNS or browser-local header signals','','## Results',result.innerText.trim(),'','Automated observations are not a manual penetration test or security certification.'].join('\n');if(copy)copy.disabled=false;if(cta){cta.href=target;cta.hidden=false;}emit('tool_scan_complete',{tool:mode});}
+ async function runDns(name,mode){
+  status.textContent='Querying public DNS records…';
+  const q=mode==='email'?[['MX',name,'MX'],['TXT',name,'TXT'],['DMARC','_dmarc.'+name,'TXT']]:[['A',name,'A'],['AAAA',name,'AAAA'],['NS',name,'NS'],['MX',name,'MX'],['TXT',name,'TXT'],['DMARC','_dmarc.'+name,'TXT']];
+  if(mode==='email'){const raw=document.querySelector('#dkim-selectors')?.value||'default,selector1,selector2,google';const selectors=[...new Set(raw.split(',').map(x=>x.trim().toLowerCase()).filter(x=>/^[a-z0-9_-]{1,63}$/.test(x)))].slice(0,10);for(const s of selectors)q.push(['DKIM '+s,s+'._domainkey.'+name,'TXT']);}
+  const data=await Promise.all(q.map(async ([label,n,t])=>{try{return[label,await dns(n,t),null];}catch(e){return[label,[],e.message||'Lookup failed'];}}));
+  result.replaceChildren();node('h2','Public DNS results for '+name);const map=Object.fromEntries(data.map(([k,a,e])=>[k,{a,e}]));for(const [k,v] of Object.entries(map))records(k,v.a,v.e);
+  const txt=map.TXT.a.map(x=>x.data).join(' '),dmarc=map.DMARC.a.map(x=>x.data).join(' '),dkim=Object.entries(map).filter(([k,v])=>k.startsWith('DKIM ')&&v.a.length).map(([k])=>k.slice(5));
+  node('p','SPF: '+(/v=spf1/i.test(txt)?'TXT record detected; review authorized senders and lookup limits.':'No SPF TXT record detected at the root domain.'));
+  node('p','DMARC: '+(/v=DMARC1/i.test(dmarc)?'Record detected; review policy and alignment.':'No DMARC record detected at _dmarc.'+name+'.'));
+  node('p','DKIM: '+(dkim.length?'TXT records found for selectors '+dkim.join(', '):'No TXT records found for selected selectors; confirm selector names with your mail provider.'));
+  node('p','DNS records show configuration signals only; they do not prove message delivery or mailbox security.');
+  status.textContent='Public DNS check complete.';
+  const missing=!/v=spf1/i.test(txt)||!/v=DMARC1/i.test(dmarc)||!dkim.length,stack=mode==='email'?'Cloud':'Web/API',tier=missing?'Tier 1: Pre-Launch Review':'Tier 2: Web/API Pentest';
+  finish(mode,name,'/get-started/?stack='+encodeURIComponent(stack)+'&tier='+encodeURIComponent(tier),mode==='email'?'Email Security Check':'Domain Security Check');
+ }
+ function grade(raw){
+  const h=new Map();for(const line of String(raw).split(/\r?\n/)){const m=line.match(/^\s*([!#$%&'*+.^_\x60|~0-9A-Za-z-]+)\s*:\s*(.*?)\s*$/);if(!m)continue;const k=m[1].toLowerCase();h.set(k,(h.get(k)||[]).concat(m[2]));}
+  const has=n=>h.has(n),csp=has('content-security-policy')||has('content-security-policy-report-only'),frame=has('x-frame-options')||/frame-ancestors\s+[^;]+/i.test((h.get('content-security-policy')||[]).join(';')),hsts=/max-age=(?:\d{8,})/i.test((h.get('strict-transport-security')||[]).join(';'));
+  const items=[['Content Security Policy',csp,'Set a tested CSP, starting in report-only mode where needed.'],['Strict Transport Security',hsts,'Set HSTS after HTTPS readiness is verified.'],['Clickjacking protection',frame,'Use CSP frame-ancestors or X-Frame-Options.'],['MIME sniffing protection',(h.get('x-content-type-options')||[]).some(v=>/^nosniff$/i.test(v.trim())),'Set X-Content-Type-Options: nosniff.'],['Referrer Policy',has('referrer-policy'),'Set a deliberate Referrer-Policy.'],['Permissions Policy',has('permissions-policy'),'Restrict unused browser capabilities.']];
+  result.replaceChildren();node('h2','Local response-header review');node('p','No network request was made. Presence checks do not prove policy compatibility.');node('p','Result: '+items.filter(x=>x[1]).length+' of '+items.length+' controls detected.');const ul=node('ul');for(const [n,ok,advice] of items)node('li',(ok?'PASS — ':'REVIEW — ')+n+(ok?'':'. '+advice),ul);status.textContent='Local header review complete.';
+  finish('headers','Pasted HTTP response headers','/get-started/?stack=Web%2FAPI&tier='+encodeURIComponent('Tier 2: Web/API Pentest'),'Security Headers Check');
+ }
+ form.addEventListener('submit',async e=>{e.preventDefault();result.replaceChildren();if(copy)copy.disabled=true;if(cta)cta.hidden=true;try{const mode=result.dataset.mode;if(mode==='headers'){const raw=document.querySelector('#address').value;if(!raw.trim())throw new Error('Paste response headers first.');grade(raw);}else{await runDns(domain(document.querySelector('#address').value),mode==='email'?'email':'domain');}}catch(e){result.replaceChildren();node('p',e.message||'The check could not be completed.');status.textContent='Check stopped. Correct the input and try again.';}});
+ copy?.addEventListener('click',async()=>{const text=result.dataset.markdown||'';if(!text)return;try{await navigator.clipboard.writeText(text);if(copyStatus)copyStatus.textContent='Markdown summary copied.';}catch{const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(copyStatus)copyStatus.textContent=ok?'Markdown summary copied.':'Select the report text and copy it manually.';}});
 })();

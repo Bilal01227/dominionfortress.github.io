@@ -1,17 +1,314 @@
 {
-  "purpose": "Reference only. Static pages do not fetch this file. See REBUILD_SUMMARY.md for the synchronized edits.",
-  "email": "contact.dominionfortress@gmail.com",
-  "futureEmail": "security@dominion-fortress.com",
-  "migration": "Verify the new mailbox first. Update every static HTML contact and Organization, llms.txt and validation checks together. The existing security disclosure channel is separate.",
-  "whatsapp": "https://wa.me/447352407926",
-  "availability": "Worldwide",
-  "booking": "https://cal.com/dominion-fortress/discovery",
-  "offers": {
-    "Free 10-Min External Surface Check": "$0",
-    "AI-Built / Supabase Security Audit": "$149–$299",
-    "Remediation Fix Sprint": "$600–$1,500",
-    "Web App & API VAPT": "$2,000–$5,000"
+  "SITE_URL": "https://dominion-fortress.com",
+  "BRAND_NAME": "Dominion Fortress",
+  "AUTHOR_NAME": "Dominion Fortress",
+  "PRIMARY_EMAIL": "contact.dominionfortress@gmail.com",
+  "WHATSAPP_NUMBER": "+44 7352 407926",
+  "SAME_AS_URLS": [],
+  "INTAKE_ENDPOINT": "",
+  "TURNSTILE_SITE_KEY": "",
+  "ENABLE_GOOGLE_FAVORITES_BUTTON": false,
+  "COMMERCIAL_TERMS": "50% on SOW signing, 50% on report delivery. NDA included (BAA available where HIPAA applies). Written rules of engagement required before any active testing. Independent, company-led manual engineering—no agency-overhead markups.",
+  "COHORT_OFFER": "Founding Cohort: 20–30% off for the first 3–5 engagements in exchange for an anonymized case study.",
+  "PRICING_TIERS": [
+    {
+      "id": "tier-0",
+      "name": "Free Surface Check",
+      "price": "$0",
+      "low": 0,
+      "high": 0,
+      "scope": "Automated public check: client-side DNS and headers, plus public MX, SPF, selected DKIM-selector and DMARC signals. No authenticated testing or manual exploitation.",
+      "cta": "Run automated public checks",
+      "tierSelect": "General Scoping"
+    },
+    {
+      "id": "tier-1",
+      "name": "Pre-Launch AI-App & SaaS Security Review",
+      "price": "$1,500–$2,500",
+      "low": 1500,
+      "high": 2500,
+      "scope": "Approximately two manual days. One application, up to two roles and 10 agreed API endpoints. Authentication, authorization, tenant boundaries, exposed secrets and core OWASP checks; concise evidence-led report, remediation priorities, walkthrough and one included retest within 30 days. Not a SOC 2 penetration test.",
+      "cta": "Request a pre-launch review",
+      "tierSelect": "Tier 1: Pre-Launch Review"
+    },
+    {
+      "id": "tier-2",
+      "name": "Web App & API Penetration Test",
+      "price": "$3,000–$5,000",
+      "low": 3000,
+      "high": 5000,
+      "scope": "Approximately three to four manual days. One web application, up to three roles and 25 agreed API endpoints. Includes manual authentication, authorization and business-logic testing, evidence-led findings, developer remediation notes and one included retest within 60 days.",
+      "cta": "Scope a web/API test",
+      "tierSelect": "Tier 2: Web/API Pentest"
+    },
+    {
+      "id": "tier-3",
+      "name": "Full AI-SaaS & Multi-Tenant Security Audit (Compliance-Mapped)",
+      "price": "$6,500–$10,000",
+      "low": 6500,
+      "high": 10000,
+      "scope": "Approximately five to seven manual days. One web/API application, one agreed cloud account and one LLM/RAG/agent flow with up to two tools. Map technical observations to one selected framework for readiness context; include an evidence-led report and one retest within 60 days. Certification, attestation and legal opinions are excluded.",
+      "cta": "Scope a full audit",
+      "tierSelect": "Tier 3: Full AI-SaaS Audit"
+    },
+    {
+      "id": "tier-4",
+      "name": "Continuous Release Gate / Security Retainer",
+      "price": "$299–$699/mo OR $1,250–$2,500/mo",
+      "scope": "Choose automated checks and triage for an agreed application at $299–$699 per month, or a quarterly manual sprint plus pull-request security reviews at $1,250–$2,500 per month. Systems, review volume, service hours and response times are defined in writing.",
+      "cta": "Discuss continuous coverage",
+      "tierSelect": "Tier 4: Retainer",
+      "monthlyOptions": [
+        {
+          "name": "Automated checks + triage",
+          "low": 299,
+          "high": 699
+        },
+        {
+          "name": "Quarterly manual sprint + PR reviews",
+          "low": 1250,
+          "high": 2500
+        }
+      ]
+    }
+  ],
+  "CANONICAL_ROUTES": [
+    "/",
+    "/about/",
+    "/services/",
+    "/development/",
+    "/digital-store/",
+    "/industries/",
+    "/industries/construction-engineering/",
+    "/industries/wholesale-distribution/",
+    "/industries/automotive-parts-distribution/",
+    "/industries/packaging-printing/",
+    "/industries/import-export-trading/",
+    "/industries/manufacturing-supply-chain/",
+    "/industries/industrial-equipment-wholesale/",
+    "/industries/logistics-freight-forwarders/",
+    "/industries/dental-practices/",
+    "/industries/accounting-cpa-firms/",
+    "/industries/architecture-engineering/",
+    "/industries/retail-ecommerce/",
+    "/industries/hvac-mechanical-contractors/",
+    "/industries/property-management/",
+    "/industries/energy-oil-gas-suppliers/",
+    "/solutions/ai-tender-automation/",
+    "/cybersecurity/",
+    "/cybersecurity/penetration-testing/",
+    "/cybersecurity/web-application-security/",
+    "/cybersecurity/cloud-security/",
+    "/ai/ai-security/",
+    "/ai/ai-agents/",
+    "/tools/",
+    "/tools/domain-security-scanner/",
+    "/tools/security-headers-checker/",
+    "/tools/email-security-checker/",
+    "/sample-ai-security-audit/",
+    "/sample-web-api-penetration-test/",
+    "/insights/",
+    "/insights/supabase-rls-nextjs-production-hardening/",
+    "/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/",
+    "/insights/soc2-hipaa-penetration-testing-cost-scope/"
+  ],
+  "UTILITY_ROUTES": [
+    "/privacy/",
+    "/security-testing-policy/",
+    "/get-started/",
+    "/client-experience/",
+    "/methodology/"
+  ],
+  "REDIRECT_ROUTES": [
+    "/ai/",
+    "/ai/llm-rag/",
+    "/cybersecurity/security-assessment/",
+    "/cybersecurity/vulnerability-assessment/",
+    "/cybersecurity/attack-surface-assessment/",
+    "/sample-security-assessment/",
+    "/insights/penetration-testing-vs-vulnerability-assessment/",
+    "/insights/secure-ai-agents-checklist/",
+    "/insights/llm-rag-ai-agent-security-audit-checklist/",
+    "/insights/saas-mvp-scope-checklist/",
+    "/intelligence/"
+  ],
+  "PAGE_SUMMARIES": {
+    "/": "Remote cybersecurity, custom B2B software, AI automation and managed IT for industrial, professional, dental, retail and field-service businesses.",
+    "/about/": "Company methodology, authorization policy, standards references, sample deliverables and contact information.",
+    "/cybersecurity/": "Core B2B security service hub covering manual penetration testing, web/API, cloud, AI/LLM and multi-tenant SaaS hardening.",
+    "/cybersecurity/penetration-testing/": "Manual web and API penetration testing with chained proof-of-concept evidence, CVSS findings, remediation and retest.",
+    "/cybersecurity/web-application-security/": "Authentication, authorization, session, business-logic and sensitive-data testing.",
+    "/cybersecurity/cloud-security/": "Cloud IAM, storage, public exposure, secrets and configuration review.",
+    "/ai/ai-security/": "AI/LLM model, RAG, agent, prompt-injection, tool and data-boundary security.",
+    "/ai/ai-agents/": "Least-privilege tool access, tenant-aware retrieval, action validation and human approval.",
+    "/tools/": "Automated public DNS, email-authentication and browser-header tools.",
+    "/tools/domain-security-scanner/": "Public DNS, HTTPS, nameserver and domain exposure signals.",
+    "/tools/security-headers-checker/": "Local browser analysis of CSP, HSTS and other response security headers.",
+    "/tools/email-security-checker/": "Public MX, SPF, DKIM-selector and DMARC DNS lookups.",
+    "/sample-ai-security-audit/": "Illustrative AI security findings, remediation diffs and verification steps.",
+    "/sample-web-api-penetration-test/": "Illustrative web/API penetration test findings and manual verification evidence.",
+    "/insights/": "Practical B2B engineering guides for SaaS security and testing scope.",
+    "/insights/supabase-rls-nextjs-production-hardening/": "Supabase RLS, Next.js Server Actions, server-only keys and CSP hardening.",
+    "/insights/fixed-scope-b2b-saas-mvp-multitenant-architecture/": "Fixed-scope MVP planning, tenant isolation, workflow and acceptance-test design.",
+    "/insights/soc2-hipaa-penetration-testing-cost-scope/": "Penetration test scope, evidence and procurement context for SOC 2 and HIPAA.",
+    "/industries/manufacturing-supply-chain/": "Protect factory operations with ERP hardening, ransomware controls, email security and vendor questionnaire readiness from a remote IT partner.",
+    "/industries/industrial-equipment-wholesale/": "Build searchable industrial product catalogues, BOQ upload tools and RFQ portals connected to inventory, ERP systems and WhatsApp sales workflows.",
+    "/industries/logistics-freight-forwarders/": "Secure freight operations with supplier email fraud controls, shipment-system integrations, cloud resilience and scoped remote IT maintenance.",
+    "/solutions/ai-tender-automation/": "Automate tender intake with AI-assisted PDF and Excel BOQ extraction, catalogue matching, exception checks and draft quotations for human review.",
+    "/industries/": "Sector-specific cybersecurity, software and workflow automation for manufacturers, distributors, contractors, accountants, dental practices, retailers and field-service businesses.",
+    "/industries/construction-engineering/": "Tender and BOQ automation, subcontractor portals, project document control and email security for construction and engineering contractors.",
+    "/industries/wholesale-distribution/": "B2B wholesale ordering portals, customer price lists, inventory and ERP integrations, repeat orders and supplier account security.",
+    "/industries/automotive-parts-distribution/": "Automotive parts catalogues, licensed fitment search, dealer RFQs, price and stock integration and secure ordering workflows.",
+    "/industries/packaging-printing/": "Specification-led packaging and print RFQs, artwork upload and approvals, repeat-order workflows and secure customer portals.",
+    "/industries/import-export-trading/": "Import and export document workflows, supplier payment fraud controls, buyer RFQs, shipment integrations and secure remote IT.",
+    "/industries/dental-practices/": "Secure patient intake, staff accounts, email and practice workflows with remote IT, backup reviews and carefully scoped integrations for dental groups.",
+    "/industries/accounting-cpa-firms/": "Secure client tax documents, staff accounts and approval workflows with remote IT, document portals and practical automation for accounting and CPA firms.",
+    "/industries/architecture-engineering/": "Protect project files, CAD/BIM collaboration and tender documents with secure access, document portals and workflow automation for architecture firms.",
+    "/industries/retail-ecommerce/": "Connect ecommerce catalogues, inventory and order workflows while strengthening account security and remote IT for independent retailers and online stores.",
+    "/industries/hvac-mechanical-contractors/": "Streamline dispatch, estimates, service records and parts enquiries with secure mobile workflows and remote IT for HVAC and mechanical contractors.",
+    "/industries/property-management/": "Connect tenant, owner and vendor requests with secure portals, maintenance workflows, access controls and remote IT for property managers.",
+    "/industries/energy-oil-gas-suppliers/": "Protect supplier documents, tender workflows and payment instructions with secure cloud access, workflow automation and remote IT for energy suppliers.",
+    "/services/": "Focused service hub for authorized cybersecurity, custom B2B software, AI-assisted document automation and scoped remote IT support.",
+    "/development/": "Custom B2B software and SaaS development for portals, internal business applications, APIs, workflow integrations and secure application foundations.",
+    "/digital-store/": "Curated directory of 44 business software platforms across AI, research, design, productivity, development and cybersecurity, with official provider links and subscription enquiry."
   },
-  "credit": "100% of the audit fee is credited toward a Fix Sprint within 14 days.",
-  "earlyAccess": "Hardening Kits and DF Assurance Monitoring are waitlist only."
+  "INDUSTRIAL_OFFERS": [
+    {
+      "id": "industrial-security-audit",
+      "name": "Industrial Security & Wire-Fraud Audit",
+      "min": 399,
+      "max": 799,
+      "unit": "per engagement",
+      "scope": "A limited five-business-day baseline for one business email tenant, one domain, up to five agreed users or endpoints and one agreed cloud account. Includes an executive summary and prioritised remediation checklist. Authenticated application testing, OT/ICS, forensics and on-site work are excluded.",
+      "routes": [
+        "/industries/construction-engineering/",
+        "/industries/wholesale-distribution/",
+        "/industries/automotive-parts-distribution/",
+        "/industries/packaging-printing/",
+        "/industries/import-export-trading/",
+        "/industries/manufacturing-supply-chain/",
+        "/industries/industrial-equipment-wholesale/",
+        "/industries/logistics-freight-forwarders/"
+      ]
+    },
+    {
+      "id": "b2b-catalog-rfq",
+      "name": "B2B Catalog & RFQ Engine Build",
+      "min": 750,
+      "max": 1800,
+      "unit": "per starter project",
+      "scope": "A starter catalogue with up to 50 approved SKUs, one category structure, template product pages, CSV import and RFQ enquiry intake. Complex ERP/API integration, extensive product data cleanup and custom pricing are separately scoped.",
+      "routes": [
+        "/industries/industrial-equipment-wholesale/",
+        "/industries/construction-engineering/",
+        "/industries/wholesale-distribution/",
+        "/industries/automotive-parts-distribution/",
+        "/industries/packaging-printing/",
+        "/industries/import-export-trading/",
+        "/development/"
+      ]
+    },
+    {
+      "id": "ai-tender-automation",
+      "name": "AI Tender & Quote Automation",
+      "min": 499,
+      "max": 1250,
+      "unit": "initial starter setup",
+      "scope": "A starter workflow for one agreed document family, one approved data source and up to two quotation or response templates. Includes extraction, candidate matching, exception handling and a human-reviewed draft. Hosting, model usage, regulated decisions and custom integrations are separate.",
+      "routes": [
+        "/solutions/ai-tender-automation/",
+        "/industries/construction-engineering/",
+        "/industries/packaging-printing/",
+        "/industries/import-export-trading/",
+        "/industries/logistics-freight-forwarders/",
+        "/development/"
+      ]
+    },
+    {
+      "id": "remote-it-security-retainer",
+      "name": "Remote IT & Security Shield Retainer",
+      "min": 199,
+      "max": 399,
+      "unit": "per month",
+      "scope": "Business-hours scheduled support for a small agreed system set: up to five users or endpoints, one website or cloud tenant, and up to two remote support hours per month. Includes scheduled update coordination, basic availability/SSL checks and backup-status review. Unused hours do not roll over; 24/7 monitoring, incident response, SOC coverage and out-of-hours support are excluded.",
+      "routes": [
+        "/industries/construction-engineering/",
+        "/industries/wholesale-distribution/",
+        "/industries/automotive-parts-distribution/",
+        "/industries/packaging-printing/",
+        "/industries/import-export-trading/",
+        "/industries/manufacturing-supply-chain/",
+        "/industries/industrial-equipment-wholesale/",
+        "/industries/logistics-freight-forwarders/"
+      ]
+    },
+    {
+      "id": "business-workflow-starter",
+      "name": "Business Workflow & Portal Starter",
+      "min": 750,
+      "max": 1800,
+      "unit": "per starter project",
+      "scope": "A limited first release for one business workflow, up to two user roles, one approved source of business data and one notification or handoff. Includes a responsive interface, acceptance checklist and handover notes. Advanced ERP integrations, payment handling, regulated-data hosting and ongoing support are separately scoped.",
+      "routes": [
+        "/industries/dental-practices/",
+        "/industries/accounting-cpa-firms/",
+        "/industries/architecture-engineering/",
+        "/industries/retail-ecommerce/",
+        "/industries/hvac-mechanical-contractors/",
+        "/industries/property-management/",
+        "/industries/energy-oil-gas-suppliers/",
+        "/development/"
+      ],
+      "homepage": true
+    },
+    {
+      "id": "business-security-baseline",
+      "name": "Business Security Baseline Audit",
+      "min": 399,
+      "max": 799,
+      "unit": "per engagement",
+      "scope": "A limited five-business-day baseline for one business email tenant, one domain, up to five agreed users or endpoints and one agreed cloud account. Includes an executive summary and prioritised remediation checklist. Authenticated application testing, forensics and on-site work are excluded.",
+      "routes": [
+        "/industries/dental-practices/",
+        "/industries/accounting-cpa-firms/",
+        "/industries/architecture-engineering/",
+        "/industries/retail-ecommerce/",
+        "/industries/hvac-mechanical-contractors/",
+        "/industries/property-management/",
+        "/industries/energy-oil-gas-suppliers/"
+      ],
+      "homepage": false
+    },
+    {
+      "id": "business-it-security-support",
+      "name": "Remote IT & Security Support",
+      "min": 199,
+      "max": 399,
+      "unit": "per month",
+      "scope": "Business-hours scheduled support for up to five users or endpoints, one website or cloud tenant and up to two remote support hours per month. Includes update coordination, basic availability checks and backup-status review. No 24/7 SOC or incident response.",
+      "routes": [
+        "/industries/dental-practices/",
+        "/industries/accounting-cpa-firms/",
+        "/industries/architecture-engineering/",
+        "/industries/retail-ecommerce/",
+        "/industries/hvac-mechanical-contractors/",
+        "/industries/property-management/",
+        "/industries/energy-oil-gas-suppliers/"
+      ],
+      "homepage": false
+    }
+  ],
+  "LEGAL_ENTITY_NAME": "Dominion Fortress LLC",
+  "STAGED_NOINDEX_ROUTES": [
+    "/ai/workflow-automation/",
+    "/development/saas-development/",
+    "/it/cloud-infrastructure/",
+    "/it/devops/",
+    "/growth/technical-seo/"
+  ],
+  "STAGED_NOINDEX_RELEASE_GATE": {
+    "minimumTier1IndexationPercent": 80,
+    "requiresCompleteTier1Inspection": true,
+    "instruction": "Keep staged routes noindex and outside the sitemap until the complete Tier-1 URL set has been inspected and at least 80% is indexed."
+  }
 }
