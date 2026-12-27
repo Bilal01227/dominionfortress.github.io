@@ -9,7 +9,7 @@ const UPDATED = '2026-12-27';
 const ORG_ID = SITE + '/#organization';
 const ORG_REF = { '@id': ORG_ID };
 
-if (config.CANONICAL_ROUTES?.length !== 22) throw new Error('Expected exactly 22 canonical routes.');
+if (config.CANONICAL_ROUTES?.length !== 32) throw new Error('Expected exactly 32 canonical routes.');
 if (config.AUTHOR_NAME !== 'Dominion Fortress') throw new Error('AUTHOR_NAME must be the organization only.');
 if (!Array.isArray(config.SAME_AS_URLS)) throw new Error('SAME_AS_URLS must be an array.');
 config.INTAKE_ENDPOINT = String(process.env.INTAKE_ENDPOINT || config.INTAKE_ENDPOINT || '').trim();
@@ -17,11 +17,21 @@ config.ENABLE_GOOGLE_FAVORITES_BUTTON = false;
 fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
 
 const answerFirst = {
-  '/': 'Manufacturers, wholesalers and logistics firms rely on connected systems to keep production, payments and shipments moving. Dominion Fortress provides remote industrial cybersecurity, B2B software, procurement automation and managed IT with defined scopes and handovers.',
+  '/': 'Manufacturers, distributors, contractors and trade suppliers rely on connected systems to keep orders, projects, payments and customer service moving. Dominion Fortress provides remote cybersecurity, B2B software, AI automation and managed IT with defined scopes.',
+  '/industries/': 'The industry directory maps cybersecurity, B2B software, AI workflow automation and managed remote IT to the operational needs of manufacturers, distributors, contractors and specialist suppliers.',
   '/industries/manufacturing-supply-chain/': 'Factory downtime, compromised ERP access and fake supplier-payment instructions can interrupt production. Dominion Fortress helps manufacturers strengthen email, endpoint, cloud and vendor-security controls with a defined remote scope.',
   '/industries/industrial-equipment-wholesale/': 'Industrial buyers need accurate product data, fast technical answers and dependable RFQ handling. Dominion Fortress builds searchable B2B catalogues, BOQ workflows and practical inventory integrations for equipment dealers and wholesalers.',
   '/industries/logistics-freight-forwarders/': 'Freight operators depend on trusted shipment instructions, accessible systems and reliable communication. Dominion Fortress helps secure shared mailboxes, cloud infrastructure, shipment integrations and remote teams.',
   '/solutions/ai-tender-automation/': 'AI tender automation converts incoming PDF and Excel requirements into structured line items, catalogue matches and draft quotes for a human to approve—reducing repetitive procurement work without handing pricing authority to an unattended model.',
+  '/industries/construction-engineering/': 'Construction and engineering contractors coordinate tenders, BOQs, subcontractors and project files across many teams. Dominion Fortress helps secure those workflows and automate quote preparation.',
+  '/industries/wholesale-distribution/': 'Wholesale distributors manage repeat orders, customer price lists, inventory and supplier information. Dominion Fortress builds B2B portals and integrations while improving the security of business accounts.',
+  '/industries/food-beverage-distribution/': 'Food and beverage distributors need dependable trade catalogues, customer ordering, batch data visibility and delivery updates. Dominion Fortress connects those workflows to agreed business systems and secure cloud services.',
+  '/industries/automotive-parts-distribution/': 'Automotive parts distributors need accurate part-number search, licensed fitment data, dealer RFQs and stock visibility. Dominion Fortress builds the catalogue and enquiry workflows around approved data.',
+  '/industries/packaging-printing/': 'Packaging and printing suppliers quote work from detailed specifications, artwork and delivery requirements. Dominion Fortress builds structured RFQ, proof-approval and repeat-order workflows.',
+  '/industries/agricultural-equipment-suppliers/': 'Agricultural equipment suppliers coordinate parts data, dealer enquiries, seasonal stock and service requests. Dominion Fortress builds catalogues and workflows around approved manufacturer information.',
+  '/industries/facility-management/': 'Facility management providers coordinate work orders, assets, subcontractors and service evidence across sites. Dominion Fortress builds scoped portals and secures the systems supporting service delivery.',
+  '/industries/medical-equipment-distribution/': 'Medical equipment distributors manage product specifications, tenders, warranties and service records. Dominion Fortress builds non-clinical business workflows with defined access and human review.',
+  '/industries/import-export-trading/': 'Importers and exporters handle supplier offers, buyer RFQs, trade documents and payment instructions. Dominion Fortress helps organise those records and strengthen email and shipment workflows.',
   '/about/': 'Independent security engineering follows written authorization. Dominion Fortress documents methodology, scope, evidence, standards references, testing limits and delivery responsibilities without fabricated client credentials.',
   '/cybersecurity/': 'B2B security testing exposes real application weaknesses. Services cover penetration testing, web and API security, cloud configuration, AI and LLM security, and multi-tenant SaaS hardening.',
   '/cybersecurity/penetration-testing/': 'Manual testing validates exploitable web and API weaknesses. Engagements include chained proof-of-concept evidence, CVSS-scored findings, reproduction steps, remediation guidance and one scoped retest.',
@@ -225,7 +235,16 @@ function walk(dir) {
           '/industries/manufacturing-supply-chain/',
           '/industries/industrial-equipment-wholesale/',
           '/industries/logistics-freight-forwarders/',
-          '/solutions/ai-tender-automation/'
+          '/solutions/ai-tender-automation/',
+          '/industries/construction-engineering/',
+          '/industries/wholesale-distribution/',
+          '/industries/food-beverage-distribution/',
+          '/industries/automotive-parts-distribution/',
+          '/industries/packaging-printing/',
+          '/industries/agricultural-equipment-suppliers/',
+          '/industries/facility-management/',
+          '/industries/medical-equipment-distribution/',
+          '/industries/import-export-trading/'
         ];
         if (serviceRoutes.includes(route)) {
           let service = graph['@graph'].find(node => node['@type'] === 'Service');
@@ -245,7 +264,16 @@ function walk(dir) {
             '/industries/manufacturing-supply-chain/',
             '/industries/industrial-equipment-wholesale/',
             '/industries/logistics-freight-forwarders/',
-            '/solutions/ai-tender-automation/'
+            '/solutions/ai-tender-automation/',
+            '/industries/construction-engineering/',
+            '/industries/wholesale-distribution/',
+            '/industries/food-beverage-distribution/',
+            '/industries/automotive-parts-distribution/',
+            '/industries/packaging-printing/',
+            '/industries/agricultural-equipment-suppliers/',
+            '/industries/facility-management/',
+            '/industries/medical-equipment-distribution/',
+            '/industries/import-export-trading/'
           ];
           const industrialOffers = (config.INDUSTRIAL_OFFERS || [])
             .filter(offer => route === '/' || offer.routes?.includes(route))
