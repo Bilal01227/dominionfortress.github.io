@@ -60,3 +60,20 @@ This file records dated, reproducible Search Console baselines and source change
 - Added a release gate: do not promote a staged route into the index until the complete Tier-1 URL set has been inspected and at least 80% is indexed. A rotating 10-URL sample is not sufficient.
 - The AI workflow route is a substantive page, not a redirect stub. The redirect inventory is 11 routes; the genuinely retired inventory is 36 paths; the canonical sitemap remains exactly 38 URLs.
 - The consolidated PR33 release candidate must pass the complete Jekyll build, generated-output validator, Worker mocks and Playwright browser checks before merge or production deployment.
+
+
+## 2026-12-29 — weekly review and homepage discovery fix
+
+- **Mode:** A — indexing and architecture unblock. Rotating 10-URL inspection returned 5 indexed, 3 discovered-not-indexed and 2 unknown to Google. Full 22-page Tier-1 coverage is not established; do not promote Tier-2 URLs to index.
+- **Current complete 28 days:** 2026-11-29 to 2026-12-26 — 5 clicks / 105 impressions / 4.76% CTR / impression-weighted position 9.26.
+- **Previous complete 28 days:** 2026-11-01 to 2026-11-28 — 4 clicks / 92 impressions / 4.35% CTR / impression-weighted position 3.63. Impressions +14.1%; clicks +25%; CTR +0.41 percentage points; position weakened 5.63 places.
+- **Three months:** 2026-09-27 to 2026-12-26 — 14 clicks / 287 impressions / 4.88% CTR / impression-weighted position 6.21.
+- **Brand split:** GSC brandedClassification returned no rows. Current visible query set is 15 rows, all brand/typo/adjacent by explicit regex; 50 visible impressions and 2 clicks. “dominion fortress” 5 impressions/2 clicks; “dominion” 33 impressions. No priority non-brand query is visible. Query privacy means the full hidden query set cannot be classified with certainty.
+- **AI Search:** 0 clicks / 17 impressions over three months, 5.92% of organic impressions and 0% of organic clicks. AI feature report is a subset, not additive. Nov 9–11, 2026 GSC generative AI impression logging anomaly noted.
+- **Page rows, current 28d:** homepage 5 clicks/102 impressions/4.90% CTR/position 8; about 2 impressions/position 49; account recovery 3/position 28.7; AI security 1/position 1; audits, insights, services and tools hubs each 2 impressions/position 4.5; cybersecurity hub 3/position 7.
+- **Country rows, current 28d:** Pakistan 1 click/58 impressions; USA 1/15; India 2/7; Denmark 1/4; UK 0/2; Canada 0/1; UAE no row. Target US/UK/Canada/UAE; do not optimize Pakistan as primary buyer market.
+- **URL inspection (10):** homepage indexed, last crawl Dec 23, successful/mobile, sitemap and canonicals match; cybersecurity indexed Dec 21; AI agents indexed Dec 22; AI security indexed Nov 25. Services and development unknown to Google. Penetration testing, web application security and cloud security discovered-not-indexed, sitemap-listed, no crawl time. Get-started unknown. All mobile usability verdicts unspecified; not a verified mobile pass.
+- **Source fix in existing PR #33 branch:** homepage title/description aligned to industrial B2B cybersecurity and automation positioning; added a compact “Core Services” section linking cybersecurity, penetration testing, cloud security, services, methodology and project intake with descriptive anchors. This strengthens first-party crawl paths and buyer routing without adding thin pages, changing URLs, expanding sitemap, making unsupported proof claims or altering DF Assurance prototype status.
+- **PR decision:** updated existing review branch `seo/thin-content-cleanup-2026-12-28`; no new PR stacked. Commit `18dfedb89271da60f34e9bf1a4e0167a25b9d6ba`. No merge or production deployment. Build/validator/browser CI remains the required next validation.
+- **Next check:** CI build and route validation on PR #33; check title/description and new links in generated HTML; rotate remaining Tier-1 URL inspection; measure non-brand query growth and qualified US/UK/Canada/UAE enquiries.
+- **Guardrails:** zero paid OpenSEO credits, paid keyword research or rank tracking; no test leads/messages; no merge/deploy.
