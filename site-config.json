@@ -137,7 +137,7 @@
     "/development/api-backend/"
   ],
   "PAGE_SUMMARIES": {
-    "/": "Remote cybersecurity, custom B2B software, AI automation and managed IT for industrial, professional, dental, retail and field-service businesses.",
+    "/": "Industrial cybersecurity, B2B catalogues and RFQ portals, AI-assisted tender workflows and scoped remote IT for manufacturers, distributors and logistics businesses.",
     "/about/": "Company methodology, authorization policy, standards references, sample deliverables and contact information.",
     "/cybersecurity/": "Core B2B security service hub covering manual penetration testing, web/API, cloud, AI/LLM and multi-tenant SaaS hardening.",
     "/cybersecurity/penetration-testing/": "Manual web and API penetration testing with chained proof-of-concept evidence, CVSS findings, remediation and retest.",
