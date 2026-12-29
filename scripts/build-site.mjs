@@ -19,7 +19,7 @@ config.ENABLE_GOOGLE_FAVORITES_BUTTON = false;
 fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
 
 const answerFirst = {
-'/': 'Industrial, professional, healthcare, education, retail and service businesses rely on secure systems and dependable workflows. Dominion Fortress provides remote cybersecurity, software, AI automation and managed IT with defined scopes.',
+'/': 'Manufacturers, distributors, freight and export businesses rely on secure business systems and dependable workflows. Dominion Fortress provides industrial cybersecurity, B2B catalogues and RFQ portals, AI-assisted tender workflows and scoped remote IT.',
   '/industries/': 'The industry directory maps cybersecurity, software, AI workflow automation and managed remote IT to the operational needs of industrial companies, healthcare practices, professional firms, schools, retailers and service businesses.',
   '/industries/manufacturing-supply-chain/': 'Factory downtime, compromised ERP access and fake supplier-payment instructions can interrupt production. Dominion Fortress helps manufacturers strengthen email, endpoint, cloud and vendor-security controls with a defined remote scope.',
   '/industries/industrial-equipment-wholesale/': 'Industrial buyers need accurate product data, fast technical answers and dependable RFQ handling. Dominion Fortress builds searchable B2B catalogues, BOQ workflows and practical inventory integrations for equipment dealers and wholesalers.',
@@ -373,12 +373,15 @@ if (locs.length !== config.CANONICAL_ROUTES.length || locs.some((url, index) => 
   throw new Error('sitemap.xml must contain exactly the configured canonical routes.');
 }
 sitemap = sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g, '<lastmod>' + UPDATED + '</lastmod>');
+const homeEntry = '<url><loc>' + SITE + '/</loc><lastmod>' + UPDATED + '</lastmod></url>';
+if (!sitemap.includes(homeEntry)) throw new Error('Homepage sitemap entry is missing or was not generated from the canonical route.');
+sitemap = sitemap.replace(homeEntry, '<url><loc>' + SITE + '/</loc><lastmod>2026-12-29</lastmod></url>');
 fs.writeFileSync(sitemapPath, sitemap);
 
 const llms = [
   '# Dominion Fortress',
   '',
-  '> Remote-first technology and cybersecurity partner for industrial, distribution, professional, dental, retail, property and field-service businesses.',
+  '> Remote-first industrial and trade technology and cybersecurity partner for manufacturers, distributors, contractors and logistics businesses, with adjacent professional and service-sector capabilities.',
   '',
   'Company: ' + config.BRAND_NAME,
   'Legal entity: ' + config.LEGAL_ENTITY_NAME,
@@ -386,6 +389,8 @@ const llms = [
   'About: ' + SITE + '/about/',
   'Contact: ' + config.PRIMARY_EMAIL,
   'WhatsApp: https://wa.me/447352407926',
+  '',
+  'Primary focus: Industrial cybersecurity and payment-risk controls; B2B catalogues and RFQ portals; AI-assisted tender and quote workflows; scoped remote IT and cloud maintenance.',
   '',
   '## Industrial & trade offers (USD)',
   ...(config.INDUSTRIAL_OFFERS || []).map(offer => '- ' + offer.name + ': $' + offer.min.toLocaleString('en-US') + '–$' + offer.max.toLocaleString('en-US') + ' ' + offer.unit + ' — ' + offer.scope),
