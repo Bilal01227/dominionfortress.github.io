@@ -97,7 +97,7 @@ const lastmods=[...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m=>m[1]
 check(locs.length===canonical.length,'Sitemap must contain '+canonical.length+' canonical URLs; found '+locs.length+'.');
 check(new Set(locs).size===canonical.length,'Sitemap contains duplicate URLs.');
 check(locs.join('|')===canonical.map(route=>site+route).join('|'),'Sitemap URLs/order do not match configured canonical inventory.');
-check(lastmods.length===canonical.length&&lastmods.every(date=>date==='2026-12-27'),'Sitemap lastmod values must be 2026-12-27 for this substantive update.');
+check(lastmods.length===canonical.length&&lastmods.every((date,index)=>date===(canonical[index]==='/'?'2026-12-29':'2026-12-27')),'Sitemap lastmod values must match the verified substantive update dates: homepage 2026-12-29, remaining canonical routes 2026-12-27.');
 for(const route of canonical)check(exists(route),'Missing canonical HTML: '+route);
 for(const route of utilities){check(exists(route),'Missing utility HTML: '+route);check(!locs.includes(site+route),'Utility route must not be in sitemap: '+route);}
 
@@ -155,6 +155,16 @@ for(const route of [...canonical,...utilities,...stagedNoindex]){
    check(!!organization&&!Object.hasOwn(organization,['foun','der'].join('')),route+' Organization schema contains a personal attribution field.');
    check(!!organization&&(!organization.sameAs||organization.sameAs.length===0),'Organization sameAs should be omitted while unverified.');
    if(route==='/'){
+    const webpage=nodes.find(node=>node['@type']==='WebPage');
+    check(!!webpage&&webpage.name===title&&webpage.description===description,'Homepage WebPage schema must match the visible title and meta description.');
+    const ogTitle=(head.match(/<meta\\b(?=[^>]*property=[\"']og:title[\"'])[^>]*>/i)||[])[0]||'';
+    const ogDescription=(head.match(/<meta\\b(?=[^>]*property=[\"']og:description[\"'])[^>]*>/i)||[])[0]||'';
+    const twitterTitle=(head.match(/<meta\\b(?=[^>]*name=[\"']twitter:title[\"'])[^>]*>/i)||[])[0]||'';
+    const twitterDescription=(head.match(/<meta\\b(?=[^>]*name=[\"']twitter:description[\"'])[^>]*>/i)||[])[0]||'';
+    check(attr(ogTitle,'content').replace(/&amp;/g,'&')===title,'Homepage Open Graph title must match the HTML title.');
+    check(attr(ogDescription,'content').replace(/&amp;/g,'&')===description,'Homepage Open Graph description must match the meta description.');
+    check(attr(twitterTitle,'content').replace(/&amp;/g,'&')===title,'Homepage Twitter title must match the HTML title.');
+    check(attr(twitterDescription,'content').replace(/&amp;/g,'&')===description,'Homepage Twitter description must match the meta description.');
     const website=nodes.find(node=>node['@type']==='WebSite');
     check(!!website&&website.name==='Dominion Fortress'&&website.url===site+'/', 'Homepage WebSite schema is incorrect.');
    }
@@ -233,6 +243,10 @@ for(const route of [...canonical,...utilities,...stagedNoindex]){
    check(/By Dominion Fortress/.test(html)&&html.includes('Updated 2026-12-27'),route+' missing company byline or update date.');
   }
   if(route==='/'){
+   const homepageH1=(html.match(/<main\\b[\\s\\S]*?<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i)||[])[1]||'';
+   const homepageH1Text=homepageH1.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim();
+   check(/industrial cybersecurity/i.test(homepageH1Text)&&/B2B automation/i.test(homepageH1Text),route+' H1 must state the primary industrial cybersecurity and B2B automation offer.');
+   check(/<a\\b[^>]*href=[\"']\\/services\\/[\"'][^>]*>\\s*Explore services\\s*<\\/a>/i.test(html),route+' hero must link to the Services hub.');
    check(html.includes('industrial-offer-grid'),route+' missing industrial package cards.');
    check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer')&&html.includes('Business Workflow &amp; Portal Starter'),route+' missing one or more industrial package offers.');
   }
