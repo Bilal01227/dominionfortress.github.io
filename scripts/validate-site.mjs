@@ -157,10 +157,10 @@ for(const route of [...canonical,...utilities,...stagedNoindex]){
    if(route==='/'){
     const webpage=nodes.find(node=>node['@type']==='WebPage');
     check(!!webpage&&webpage.name===title&&webpage.description===description,'Homepage WebPage schema must match the visible title and meta description.');
-    const ogTitle=(head.match(/<meta\\b(?=[^>]*property=[\"']og:title[\"'])[^>]*>/i)||[])[0]||'';
-    const ogDescription=(head.match(/<meta\\b(?=[^>]*property=[\"']og:description[\"'])[^>]*>/i)||[])[0]||'';
-    const twitterTitle=(head.match(/<meta\\b(?=[^>]*name=[\"']twitter:title[\"'])[^>]*>/i)||[])[0]||'';
-    const twitterDescription=(head.match(/<meta\\b(?=[^>]*name=[\"']twitter:description[\"'])[^>]*>/i)||[])[0]||'';
+    const ogTitle=(head.match(/<meta\b(?=[^>]*property=["']og:title["'])[^>]*>/i)||[])[0]||'';
+    const ogDescription=(head.match(/<meta\b(?=[^>]*property=["']og:description["'])[^>]*>/i)||[])[0]||'';
+    const twitterTitle=(head.match(/<meta\b(?=[^>]*name=["']twitter:title["'])[^>]*>/i)||[])[0]||'';
+    const twitterDescription=(head.match(/<meta\b(?=[^>]*name=["']twitter:description["'])[^>]*>/i)||[])[0]||'';
     check(attr(ogTitle,'content').replace(/&amp;/g,'&')===title,'Homepage Open Graph title must match the HTML title.');
     check(attr(ogDescription,'content').replace(/&amp;/g,'&')===description,'Homepage Open Graph description must match the meta description.');
     check(attr(twitterTitle,'content').replace(/&amp;/g,'&')===title,'Homepage Twitter title must match the HTML title.');
@@ -243,10 +243,10 @@ for(const route of [...canonical,...utilities,...stagedNoindex]){
    check(/By Dominion Fortress/.test(html)&&html.includes('Updated 2026-12-27'),route+' missing company byline or update date.');
   }
   if(route==='/'){
-   const homepageH1=(html.match(/<main\\b[\\s\\S]*?<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i)||[])[1]||'';
-   const homepageH1Text=homepageH1.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim();
+   const homepageH1=(html.match(/<main\b[\s\S]*?<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||'';
+   const homepageH1Text=homepageH1.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
    check(/industrial cybersecurity/i.test(homepageH1Text)&&/B2B automation/i.test(homepageH1Text),route+' H1 must state the primary industrial cybersecurity and B2B automation offer.');
-   check(/<a\\b[^>]*href=[\"']\\/services\\/[\"'][^>]*>\\s*Explore services\\s*<\\/a>/i.test(html),route+' hero must link to the Services hub.');
+   check(/<a\b[^>]*href=["']\/services\/["'][^>]*>\s*Explore services\s*<\/a>/i.test(html),route+' hero must link to the Services hub.');
    check(html.includes('industrial-offer-grid'),route+' missing industrial package cards.');
    check(html.includes('Industrial Security & Wire-Fraud Audit')&&html.includes('B2B Catalog & RFQ Engine Build')&&html.includes('AI Tender & Quote Automation')&&html.includes('Remote IT & Security Shield Retainer')&&html.includes('Business Workflow &amp; Portal Starter'),route+' missing one or more industrial package offers.');
   }
