@@ -101,3 +101,9 @@ This file records dated, reproducible Search Console baselines and source change
 - **PR:** #38 (“Align homepage SEO with industrial B2B positioning”) remains open, non-draft and mergeable, head branch seo/homepage-industrial-intent-alignment-20261229, 10 commits. No competing PR opened. This changelog entry was appended to the existing PR branch; CI will need to rerun. No merge or production deployment.
 - **Next check:** rotate the remaining 12 Tier-1 inspections; reconcile Tier-2 sitemap/noindex evidence; recheck account-recovery and Tier-3 index status; validate the email route and production mobile/theme/form behavior; measure non-brand and target-market service-page demand.
 - **Guardrails:** zero paid OpenSEO credits; no paid keyword data/rank tracking/AI visibility checks; no lead submissions or outbound messages; no merge/deployment.
+
+
+### 2027-01-01 — three-month query and snippet addendum
+
+- Three-month query dimension (Sep 29–Dec 28) returned 31 visible rows / 139 visible impressions / 5 clicks; every visible row is branded or brand-adjacent under the explicit dominion/fortress/misspelling/company-intent regex. The 5 clicks are on “dominion fortress” (11 impressions). No visible priority non-brand query theme. GSC brandedClassification returned no rows; query-level omissions mean the remaining 155 impressions and 12 clicks cannot be classified from visible query rows.
+- Public live search result currently displays “B2B Cybersecurity & Software for Business | Dominion Fortress”. The Dec 27 stored crawl metadata title was “Dominion Fortress | SaaS, API & Supabase Security Audits”. Google URL Inspection last crawled the homepage Dec 23, so a recrawl is needed before concluding the new title is reflected in Google's indexed snippet.
