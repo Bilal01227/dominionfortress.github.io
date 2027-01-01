@@ -1,6 +1,6 @@
 # Dominion Fortress
 
-> Remote-first B2B technology and cybersecurity partner for industrial, professional, dental, retail and field-service businesses.
+> Remote-first industrial and trade technology and cybersecurity partner for manufacturers, distributors, contractors and logistics businesses, with adjacent professional and service-sector capabilities.
 
 Company: Dominion Fortress
 Legal entity: Dominion Fortress LLC
@@ -12,6 +12,8 @@ Digital Store: https://dominion-fortress.com/digital-store/
 About: https://dominion-fortress.com/about/
 Contact: contact.dominionfortress@gmail.com
 WhatsApp: https://wa.me/447352407926
+
+Primary focus: Industrial cybersecurity and payment-risk controls; B2B catalogues and RFQ portals; AI-assisted tender and quote workflows; scoped remote IT and cloud maintenance.
 
 ## Starter offers (USD)
 - Industrial Security & Wire-Fraud Audit: $399–$799 per engagement — A limited five-business-day baseline for one business email tenant, one domain, up to five agreed users or endpoints and one agreed cloud account. Includes an executive summary and prioritised remediation checklist. Authenticated application testing, OT/ICS, forensics and on-site work are excluded.
